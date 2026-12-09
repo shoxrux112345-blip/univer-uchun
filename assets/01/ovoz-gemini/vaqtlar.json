@@ -1,0 +1,565 @@
+{
+ "davomiylik": 282.371,
+ "bolaklar": [
+  {
+   "bolak": 1,
+   "bolim": 0,
+   "sarlavha": "Kirish",
+   "boshi": 0.335,
+   "oxiri": 34.873
+  },
+  {
+   "bolak": 2,
+   "bolim": 1,
+   "sarlavha": "Oddiy dastur va sun'iy intellekt farqi",
+   "boshi": 35.873,
+   "oxiri": 81.742
+  },
+  {
+   "bolak": 3,
+   "bolim": 2,
+   "sarlavha": "Neyron tarmoq: milliardlab \"murvat\"",
+   "boshi": 82.842,
+   "oxiri": 119.153
+  },
+  {
+   "bolak": 4,
+   "bolim": 3,
+   "sarlavha": "O'rganish: taxmin, xato, tuzatish",
+   "boshi": 120.137,
+   "oxiri": 166.296
+  },
+  {
+   "bolak": 5,
+   "bolim": 4,
+   "sarlavha": "ChatGPT qanday javob beradi",
+   "boshi": 167.373,
+   "oxiri": 200.357
+  },
+  {
+   "bolak": 6,
+   "bolim": 5,
+   "sarlavha": "Nega o'zbek tilida yomonroq?",
+   "boshi": 201.4,
+   "oxiri": 247.001
+  },
+  {
+   "bolak": 7,
+   "bolim": 6,
+   "sarlavha": "Xulosa",
+   "boshi": 247.983,
+   "oxiri": 281.55
+  }
+ ],
+ "paragraflar": [
+  {
+   "bolim": 0,
+   "paragraf": 0,
+   "sarlavha": "Kirish",
+   "vizual": "V16",
+   "ekran": "bir xil savol, ikki xil til: inglizcha ✓, o'zbekcha ?",
+   "boshi": 0.335,
+   "oxiri": 10.921
+  },
+  {
+   "bolim": 0,
+   "paragraf": 1,
+   "sarlavha": "Kirish",
+   "vizual": "V1",
+   "ekran": "kitoblar tog'i, ustida \"6 000 000 000 so'z\" yozuvi",
+   "boshi": 10.921,
+   "oxiri": 34.873
+  },
+  {
+   "bolim": 1,
+   "paragraf": 0,
+   "sarlavha": "Oddiy dastur va sun'iy intellekt farqi",
+   "vizual": "V2",
+   "ekran": "chapda qo'lda yozilgan qoidalar ro'yxati, o'ngda misollar to'plami",
+   "boshi": 35.873,
+   "oxiri": 48.238
+  },
+  {
+   "bolim": 1,
+   "paragraf": 1,
+   "sarlavha": "Oddiy dastur va sun'iy intellekt farqi",
+   "vizual": "V11",
+   "ekran": "\"Mushukning qoidasi?\" va o'chirilgan qoidalar ro'yxati",
+   "boshi": 48.238,
+   "oxiri": 64.879
+  },
+  {
+   "bolim": 1,
+   "paragraf": 2,
+   "sarlavha": "Oddiy dastur va sun'iy intellekt farqi",
+   "vizual": "V12",
+   "ekran": "mushuk va boshqa hayvonlar rasmlari to'plami, yaqin plan",
+   "boshi": 64.879,
+   "oxiri": 81.742
+  },
+  {
+   "bolim": 2,
+   "paragraf": 0,
+   "sarlavha": "Neyron tarmoq: milliardlab \"murvat\"",
+   "vizual": "V3",
+   "ekran": "bir-biriga chiziqlar bilan ulangan nuqtalar, har bir chiziqda kichik murvat",
+   "boshi": 82.842,
+   "oxiri": 101.707
+  },
+  {
+   "bolim": 2,
+   "paragraf": 1,
+   "sarlavha": "Neyron tarmoq: milliardlab \"murvat\"",
+   "vizual": "V4",
+   "ekran": "murvatlar soni o'sib boradi: 1 000 → 1 000 000 → 1 000 000 000+",
+   "boshi": 101.707,
+   "oxiri": 119.153
+  },
+  {
+   "bolim": 3,
+   "paragraf": 0,
+   "sarlavha": "O'rganish: taxmin, xato, tuzatish",
+   "vizual": "V5",
+   "ekran": "uch qadamli aylana: \"Taxmin\" → \"Xato\" → \"Tuzatish\"",
+   "boshi": 120.137,
+   "oxiri": 127.04
+  },
+  {
+   "bolim": 3,
+   "paragraf": 1,
+   "sarlavha": "O'rganish: taxmin, xato, tuzatish",
+   "vizual": "V6",
+   "ekran": "\"Toshkent O'zbekistonning ___\" va variantlar: \"olmasi\" ❌, \"poytaxti\" ✅",
+   "boshi": 127.04,
+   "oxiri": 139.956
+  },
+  {
+   "bolim": 3,
+   "paragraf": 2,
+   "sarlavha": "O'rganish: taxmin, xato, tuzatish",
+   "vizual": null,
+   "ekran": null,
+   "boshi": 139.956,
+   "oxiri": 147.615
+  },
+  {
+   "bolim": 3,
+   "paragraf": 3,
+   "sarlavha": "O'rganish: taxmin, xato, tuzatish",
+   "vizual": "V13",
+   "ekran": "murvatlar yaqin planda, biri sekin buriladi",
+   "boshi": 147.615,
+   "oxiri": 166.296
+  },
+  {
+   "bolim": 4,
+   "paragraf": 0,
+   "sarlavha": "ChatGPT qanday javob beradi",
+   "vizual": "V7",
+   "ekran": "chat oynasi, javob so'zma-so'z paydo bo'ladi",
+   "boshi": 167.373,
+   "oxiri": 184.583
+  },
+  {
+   "bolim": 4,
+   "paragraf": 1,
+   "sarlavha": "ChatGPT qanday javob beradi",
+   "vizual": "V14",
+   "ekran": "\"Eng ehtimolli ≠ eng to'g'ri\", gallyutsinatsiya",
+   "boshi": 184.583,
+   "oxiri": 200.357
+  },
+  {
+   "bolim": 5,
+   "paragraf": 0,
+   "sarlavha": "Nega o'zbek tilida yomonroq?",
+   "vizual": "V8",
+   "ekran": "ikki ustun: ingliz tilidagi matnlar tog'i va o'zbekcha matnlarning kichik uyumi",
+   "boshi": 201.4,
+   "oxiri": 217.465
+  },
+  {
+   "bolim": 5,
+   "paragraf": 1,
+   "sarlavha": "Nega o'zbek tilida yomonroq?",
+   "vizual": "V9",
+   "ekran": "korpus tarkibi diagrammasi: Milliy kutubxona 30%, kitoblar, internet sahifalari, arxiv hujjatlari",
+   "boshi": 217.465,
+   "oxiri": 247.001
+  },
+  {
+   "bolim": 6,
+   "paragraf": 0,
+   "sarlavha": "Xulosa",
+   "vizual": "V15",
+   "ekran": "uchta asosiy fikr kollaji: misollar, murvatlar, taxmin-xato-tuzatish",
+   "boshi": 247.983,
+   "oxiri": 264.345
+  },
+  {
+   "bolim": 6,
+   "paragraf": 1,
+   "sarlavha": "Xulosa",
+   "vizual": null,
+   "ekran": null,
+   "boshi": 264.345,
+   "oxiri": 268.621
+  },
+  {
+   "bolim": 6,
+   "paragraf": 2,
+   "sarlavha": "Xulosa",
+   "vizual": "V10",
+   "ekran": "kanal logotipi, Telegram QR kodi, \"Obuna bo'ling\"",
+   "boshi": 268.621,
+   "oxiri": 281.55
+  }
+ ],
+ "gaplar": [
+  {
+   "boshi": 0.335,
+   "oxiri": 4.347,
+   "matn": "ChatGPT'dan inglizcha so'rasangiz, odatda aniq javob beradi."
+  },
+  {
+   "boshi": 4.347,
+   "oxiri": 7.508,
+   "matn": "O'zbekcha so'rasangiz, ba'zan g'alati xato qiladi."
+  },
+  {
+   "boshi": 7.508,
+   "oxiri": 8.663,
+   "matn": "Nega shunday?"
+  },
+  {
+   "boshi": 8.663,
+   "oxiri": 10.921,
+   "matn": "Javob bitta raqamda yashiringan."
+  },
+  {
+   "boshi": 10.921,
+   "oxiri": 19.307,
+   "matn": "Noyabr oyida O'zbekiston sun'iy intellekt uchun juda katta \"kutubxona\" ochdi: 6 milliard so'zdan iborat o'zbekcha matnlar bazasi."
+  },
+  {
+   "boshi": 19.307,
+   "oxiri": 22.25,
+   "matn": "Bu taxminan 60 ming qalin kitob degani."
+  },
+  {
+   "boshi": 22.25,
+   "oxiri": 24.913,
+   "matn": "Nega sun'iy intellektga buncha ko'p kitob kerak?"
+  },
+  {
+   "boshi": 24.913,
+   "oxiri": 27.76,
+   "matn": "Chunki u xuddi odamga o'xshab o'qib o'rganadi."
+  },
+  {
+   "boshi": 27.76,
+   "oxiri": 29.207,
+   "matn": "Faqat boshqacha usulda."
+  },
+  {
+   "boshi": 29.207,
+   "oxiri": 34.873,
+   "matn": "Hozir buni oddiy tilda tushuntiraman, oxirida esa nega u o'zbekchada ko'proq xato qilishini bilib olasiz."
+  },
+  {
+   "boshi": 35.873,
+   "oxiri": 38.095,
+   "matn": "Avval oddiy dasturni olaylik."
+  },
+  {
+   "boshi": 38.095,
+   "oxiri": 46.043,
+   "matn": "Kalkulyatorga \"ikki qo'shuv ikki\" desangiz, u to'rt deydi, chunki dasturchi unga qo'shish qoidasini yozib qo'ygan."
+  },
+  {
+   "boshi": 46.043,
+   "oxiri": 48.238,
+   "matn": "Har bir qoidani odam yozadi."
+  },
+  {
+   "boshi": 48.238,
+   "oxiri": 53.157,
+   "matn": "Endi kompyuterga rasmdagi mushukni tanishni o'rgatmoqchisiz, deylik."
+  },
+  {
+   "boshi": 53.157,
+   "oxiri": 55.315,
+   "matn": "Mushukning qoidasini qanday yozasiz?"
+  },
+  {
+   "boshi": 55.315,
+   "oxiri": 56.647,
+   "matn": "\"Ikki qulog'i bor\"?"
+  },
+  {
+   "boshi": 56.647,
+   "oxiri": 58.435,
+   "matn": "Itning ham ikki qulog'i bor."
+  },
+  {
+   "boshi": 58.435,
+   "oxiri": 59.833,
+   "matn": "\"Mo'ylovi bor\"?"
+  },
+  {
+   "boshi": 59.833,
+   "oxiri": 62.454,
+   "matn": "Ba'zi rasmlarda mo'ylov ko'rinmaydi."
+  },
+  {
+   "boshi": 62.454,
+   "oxiri": 64.879,
+   "matn": "Qoidalarni yozib tugatib bo'lmaydi."
+  },
+  {
+   "boshi": 64.879,
+   "oxiri": 70.097,
+   "matn": "Sun'iy intellekt boshqa yo'ldan boradi: unga qoida emas, misollar beriladi."
+  },
+  {
+   "boshi": 70.097,
+   "oxiri": 72.955,
+   "matn": "Minglab mushuk va minglab boshqa rasmlar."
+  },
+  {
+   "boshi": 72.955,
+   "oxiri": 74.757,
+   "matn": "U farqni o'zi topadi."
+  },
+  {
+   "boshi": 74.757,
+   "oxiri": 81.742,
+   "matn": "Xuddi kichkina bolaga o'xshab: bolaga hech kim mushukning ta'rifini o'qib bermaydi, u shunchaki ko'p mushuk ko'radi."
+  },
+  {
+   "boshi": 82.842,
+   "oxiri": 86.727,
+   "matn": "Sun'iy intellektning \"miyasi\" neyron tarmoq deb ataladi."
+  },
+  {
+   "boshi": 86.727,
+   "oxiri": 92.452,
+   "matn": "Uni bir-biriga ulangan juda ko'p nuqtalar, ya'ni sun'iy neyronlar deb tasavvur qiling."
+  },
+  {
+   "boshi": 92.452,
+   "oxiri": 97.859,
+   "matn": "Har bir ulanishda kichkina murvat bor, xuddi radioning ovoz murvatiga o'xshash."
+  },
+  {
+   "boshi": 97.859,
+   "oxiri": 101.707,
+   "matn": "Murvat burilsa, signal kuchayadi yoki susayadi."
+  },
+  {
+   "boshi": 101.707,
+   "oxiri": 106.088,
+   "matn": "Zamonaviy katta modellarda bunday murvatlar milliardlab bo'ladi."
+  },
+  {
+   "boshi": 106.088,
+   "oxiri": 108.396,
+   "matn": "Ularni parametrlar deyishadi."
+  },
+  {
+   "boshi": 108.396,
+   "oxiri": 113.817,
+   "matn": "Boshida murvatlar tasodifiy holatda turadi, shuning uchun model hech narsani bilmaydi."
+  },
+  {
+   "boshi": 113.817,
+   "oxiri": 119.153,
+   "matn": "O'rganish degani esa shu milliardlab murvatni to'g'ri holatga keltirish degani."
+  },
+  {
+   "boshi": 120.137,
+   "oxiri": 122.287,
+   "matn": "Murvatlar qanday to'g'rilanadi?"
+  },
+  {
+   "boshi": 122.287,
+   "oxiri": 127.04,
+   "matn": "Uch qadam bilan, va bu qadamlar milliardlab marta takrorlanadi."
+  },
+  {
+   "boshi": 127.04,
+   "oxiri": 129.069,
+   "matn": "Birinchi qadam: taxmin."
+  },
+  {
+   "boshi": 129.069,
+   "oxiri": 136.147,
+   "matn": "Modelga gap beriladi, masalan: \"Toshkent O'zbekistonning...\" Model keyingi so'zni taxmin qiladi."
+  },
+  {
+   "boshi": 136.147,
+   "oxiri": 139.956,
+   "matn": "Boshida u bema'ni so'z aytishi mumkin, masalan \"olmasi\"."
+  },
+  {
+   "boshi": 139.956,
+   "oxiri": 141.162,
+   "matn": "Ikkinchi qadam: xato."
+  },
+  {
+   "boshi": 141.162,
+   "oxiri": 144.282,
+   "matn": "To'g'ri javob matnda yozilgan, u \"poytaxti\"."
+  },
+  {
+   "boshi": 144.282,
+   "oxiri": 147.615,
+   "matn": "Dastur model qanchalik adashganini hisoblaydi."
+  },
+  {
+   "boshi": 147.615,
+   "oxiri": 149.686,
+   "matn": "Uchinchi qadam: tuzatish."
+  },
+  {
+   "boshi": 149.686,
+   "oxiri": 155.671,
+   "matn": "Murvatlar biroz buriladi, shunda keyingi safar to'g'ri javob ehtimoli oshadi."
+  },
+  {
+   "boshi": 155.671,
+   "oxiri": 157.809,
+   "matn": "Har bir burilish juda kichik."
+  },
+  {
+   "boshi": 157.809,
+   "oxiri": 166.296,
+   "matn": "Lekin bu jarayon trillionlab so'z bo'lagi ustida takrorlangandan keyin model tilni, faktlarni, hatto mantiqni ham \"tushuna\" boshlaydi."
+  },
+  {
+   "boshi": 167.373,
+   "oxiri": 181.07,
+   "matn": "ChatGPT, Gemini yoki Claude bilan gaplashganingizda ichkarida xuddi shu narsa yuz beradi: model sizning savolingizdan keyin eng mos keladigan so'zni taxmin qiladi, keyin yana bittasini, yana bittasini."
+  },
+  {
+   "boshi": 181.07,
+   "oxiri": 184.583,
+   "matn": "Shu sababli javob ekranda so'zma-so'z paydo bo'ladi."
+  },
+  {
+   "boshi": 184.583,
+   "oxiri": 190.539,
+   "matn": "Lekin muhim narsa bor: model \"eng ehtimolli\" so'zni tanlaydi, \"eng to'g'ri\" so'zni emas."
+  },
+  {
+   "boshi": 190.539,
+   "oxiri": 194.05,
+   "matn": "Shuning uchun u ba'zan ishonch bilan noto'g'ri gap aytadi."
+  },
+  {
+   "boshi": 194.05,
+   "oxiri": 196.06,
+   "matn": "Buni \"gallyutsinatsiya\" deyishadi."
+  },
+  {
+   "boshi": 196.06,
+   "oxiri": 200.357,
+   "matn": "Shu sababli sun'iy intellekt aytgan muhim faktlarni har doim tekshiring."
+  },
+  {
+   "boshi": 201.4,
+   "oxiri": 206.693,
+   "matn": "Endi asosiy savol: nega sun'iy intellekt o'zbekchada ko'proq xato qiladi?"
+  },
+  {
+   "boshi": 206.693,
+   "oxiri": 211.67,
+   "matn": "Javob oddiy: u o'qigan matnlarning juda katta qismi ingliz tilida."
+  },
+  {
+   "boshi": 211.67,
+   "oxiri": 213.97,
+   "matn": "Internetda o'zbekcha matn kam."
+  },
+  {
+   "boshi": 213.97,
+   "oxiri": 217.465,
+   "matn": "Model qancha kam o'qisa, shuncha kam o'rganadi."
+  },
+  {
+   "boshi": 217.465,
+   "oxiri": 221.044,
+   "matn": "Aynan shu uchun yangi o'zbek tili korpusi muhim."
+  },
+  {
+   "boshi": 221.044,
+   "oxiri": 229.525,
+   "matn": "Uning eng katta qismi, taxminan 30 foizi, Milliy kutubxona materiallari: 1 milliard 830 million so'z."
+  },
+  {
+   "boshi": 229.525,
+   "oxiri": 233.565,
+   "matn": "Qolgani kitoblar, internet sahifalari va arxiv hujjatlari."
+  },
+  {
+   "boshi": 233.565,
+   "oxiri": 243.234,
+   "matn": "Baza ochiq litsenziya bilan Hugging Face saytida e'lon qilingan, ya'ni dunyodagi sun'iy intellekt ishlab chiquvchilari undan foydalana oladi."
+  },
+  {
+   "boshi": 243.234,
+   "oxiri": 247.001,
+   "matn": "Qancha ko'p model bu matnlarni o'qisa, ular o'zbekchani shuncha yaxshi tushunadi."
+  },
+  {
+   "boshi": 247.983,
+   "oxiri": 252.892,
+   "matn": "Qisqacha: sun'iy intellekt qoidalarni yodlamaydi, misollardan o'rganadi."
+  },
+  {
+   "boshi": 252.892,
+   "oxiri": 256.181,
+   "matn": "Uning miyasi milliardlab murvatdan iborat."
+  },
+  {
+   "boshi": 256.181,
+   "oxiri": 259.966,
+   "matn": "Ular \"taxmin, xato, tuzatish\" usuli bilan to'g'rilanadi."
+  },
+  {
+   "boshi": 259.966,
+   "oxiri": 264.345,
+   "matn": "O'zbekchani yaxshi bilishi uchun esa unga ko'proq o'zbekcha matn kerak."
+  },
+  {
+   "boshi": 264.345,
+   "oxiri": 268.621,
+   "matn": "Aytgancha, bu videoni tayyorlashda ham sun'iy intellekt yordam berdi."
+  },
+  {
+   "boshi": 268.621,
+   "oxiri": 272.965,
+   "matn": "Keyingi videoda sun'iy intellekt rasmni qanday chizishini ko'rsataman."
+  },
+  {
+   "boshi": 272.965,
+   "oxiri": 276.329,
+   "matn": "Qanday mavzuni tushuntirib berishimni xohlaysiz?"
+  },
+  {
+   "boshi": 276.329,
+   "oxiri": 276.678,
+   "matn": "Izohda yozing."
+  },
+  {
+   "boshi": 276.678,
+   "oxiri": 280.818,
+   "matn": "Qisqa faktlar va yangiliklar esa Telegram kanalimizda, havola tavsifda."
+  },
+  {
+   "boshi": 280.818,
+   "oxiri": 281.55,
+   "matn": "Obuna bo'ling!"
+  }
+ ]
+}
