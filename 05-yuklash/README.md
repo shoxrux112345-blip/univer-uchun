@@ -2,6 +2,8 @@
 
 Har bir video uchun matnlar (sarlavha, tavsif, teglar, Instagram izohi) skript faylida turadi, masalan `04-skriptlar/01-suniy-intellekt-qanday-organadi.md`. Bu yerda faqat tugmalar va sozlamalar.
 
+Kanal nomi, foydalanuvchi nomi, bio, kanal tavsifi, logotip va banner: [`profil-malumotlari.md`](profil-malumotlari.md). Profillarni birinchi videodan **oldin** to'ldiring: yangi kelgan tomoshabin profilga kirib, nima haqida ekanini darhol tushunishi kerak.
+
 Ilova tili har xil bo'lishi mumkin, shuning uchun tugma nomlari qavs ichida inglizcha ham yozilgan.
 
 ---
@@ -35,7 +37,7 @@ Ilova tili har xil bo'lishi mumkin, shuning uchun tugma nomlari qavs ichida ingl
 Kompyuterdan qulayroq: thumbnail, subtitr, yakuniy ekran va Test & Compare telefonda to'liq ishlamaydi.
 
 ### Bir martalik tayyorgarlik
-1. **Kanal:** youtube.com → profil rasmi → "Kanal yaratish" (Create a channel). Nomi, logotip, banner.
+1. **Kanal:** youtube.com → profil rasmi → "Kanal yaratish" (Create a channel). Nom, taxallus (@handle), logotip, banner, tavsif: [`profil-malumotlari.md`](profil-malumotlari.md).
 2. **Telefon raqamini tasdiqlash:** youtube.com/verify. Busiz o'z thumbnail'ingizni qo'yib bo'lmaydi.
 3. **Kanal sozlamalari:** Studio → Sozlamalar (Settings) → Kanal → Asosiy ma'lumotlar: mamlakat **O'zbekiston**; "Yuklash sukutlari" (Upload defaults): til **o'zbek**, toifa **Fan va texnologiya** (Science & Technology).
 

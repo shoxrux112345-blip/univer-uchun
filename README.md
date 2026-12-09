@@ -10,12 +10,12 @@
 | [`02-ai-vositalar/ishlab-chiqarish.md`](02-ai-vositalar/ishlab-chiqarish.md) | Qaysi AI nima qiladi: ovoz, rasm, video, subtitr, montaj. Narxlar va bepul limitlar |
 | [`03-reja/30-kunlik-reja.md`](03-reja/30-kunlik-reja.md) | 8 ta uzun video va 30 ta Shorts mavzusi, haftalik tartib |
 | [`04-skriptlar/`](04-skriptlar/) | Tayyor video skriptlari, thumbnail, tavsif, teglar, rasm va ovoz buyruqlari |
-| [`05-yuklash/`](05-yuklash/) | Instagram Reels, YouTube va Shorts'ga yuklash: qadamma-qadam tugmalar va sozlamalar |
+| [`05-yuklash/`](05-yuklash/) | Instagram Reels, YouTube va Shorts'ga yuklash qadamlari; kanal nomi, bio, tavsif, logotip va banner |
 | [`reports/`](reports/) | To'liq tadqiqot hisoboti (manbalar bilan) |
 | [`research_notes/`](research_notes/) | Tadqiqotning xom eslatmalari |
 | [`tools/ovoz/`](tools/ovoz/) | Skriptdan tabiiy ovoz va subtitr: raqamlarni so'zga aylantirish, pauzalar, mastering (-14 LUFS) |
 | [`tools/video/`](tools/video/) | Ovoz, rasmlar va slaydlardan tayyor MP4: silliq harakat, o'tishlar, yakuniy kadr |
-| [`tools/`](tools/) | Thumbnail va slaydlarni yaratadigan skriptlar |
+| [`tools/`](tools/) | Thumbnail, slaydlar, logotip va banner (`brend.py`), Reels (`video/vertikal.py`) yaratadigan skriptlar |
 | [`assets/01/`](assets/01/) | 1-video materiallari: rasmlar, subtitr, vaqtlar (katta media fayllar gitda saqlanmaydi) |
 | [`arxiv/`](arxiv/) | Rad etilgan grant varianti (ma'lumot uchun saqlangan) |
 
