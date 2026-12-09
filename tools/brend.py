@@ -153,7 +153,7 @@ def banner(yol, nom, shior, izoh):
 def main():
     nom = sys.argv[1] if len(sys.argv) > 1 else "Nega va Qanday"
     shior = sys.argv[2] if len(sys.argv) > 2 else "Ilm-fan va texnologiya o‘zbek tilida"
-    izoh = sys.argv[3] if len(sys.argv) > 3 else "Har hafta yangi video"
+    izoh = sys.argv[3] if len(sys.argv) > 3 else "Har kuni yangi video"
     papka = os.path.join(ILDIZ, "assets", "brend")
     os.makedirs(papka, exist_ok=True)
     print(logotip(os.path.join(papka, "logotip-800.png")))

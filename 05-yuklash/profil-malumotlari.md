@@ -44,7 +44,7 @@ Nom o'zgarsa, logotip va banner bitta buyruq bilan qayta chiziladi: `python3 too
 ```
 🔬 Dunyo qanday ishlaydi? O'zbek tilida, oddiy tilda
 🤖 Sun'iy intellekt, koinot, inson tanasi
-🎬 Har hafta yangi video 👇
+🎬 Har kuni yangi video 👇
 ```
 
 ---
@@ -77,7 +77,7 @@ Murakkab narsalarni animatsiya va hayotiy misollar bilan tushuntiramiz:
 🌍 "Agar...?" savollari: agar Yer aylanishdan to'xtasa nima bo'ladi?
 🧠 Inson tanasi va miya: uyqu, xotira, sezgilar
 
-Har hafta yangi video. Har bir fakt manbalar bilan tekshiriladi.
+Har kuni yangi video. Har bir fakt manbalar bilan tekshiriladi.
 
 🔔 Obuna bo'ling va qo'ng'iroqchani bosing: yangi video chiqqanda birinchi bo'lib ko'rasiz.
 📌 Qisqa faktlar va yangiliklar Telegram kanalimizda: t.me/negavaqanday
@@ -141,6 +141,6 @@ Instagram: instagram.com/negavaqanday
 | Matn | Uzunligi | Limit |
 |---|---|---|
 | Instagram ismi | 24 | 30 |
-| Instagram bio | 118 | 150 |
-| YouTube kanal tavsifi | 712 | 1000 |
+| Instagram bio | 117 | 150 |
+| YouTube kanal tavsifi | 711 | 1000 |
 | Telegram tavsifi | 179 | 255 |
