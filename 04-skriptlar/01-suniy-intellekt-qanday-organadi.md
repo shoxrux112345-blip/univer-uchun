@@ -1,6 +1,6 @@
 # 1-video: Sun'iy intellekt qanday o'rganadi? (va nega o'zbekchani yomonroq biladi)
 
-- **Format:** uzun video, taxminan 7 daqiqa, ovoz ortida (yuz ko'rinmaydi), flat-vektor illyustratsiyalar
+- **Format:** uzun video, taxminan 4,5 daqiqa, ovoz ortida (yuz ko'rinmaydi), flat-vektor illyustratsiyalar
 - **Nega birinchi video shu:** mavzu hamma uchun qiziq (ChatGPT, Gemini'dan ko'pchilik foydalanadi). Bundan tashqari, noyabrda chiqqan 6 milliard so'zli o'zbek tili korpusi haqidagi yangilik mahalliy va dolzarb kirish beradi. Xorijiy kanallarda bunday mahalliy burchak yo'q.
 - **Faktlar tekshirilgan sana:** 2026-yil 9-dekabr. Manbalar oxirida, faqat ichki foydalanish uchun: **videoda manba ko'rsatilmaydi.**
 
@@ -172,7 +172,7 @@ Matn maydoniga faqat ovozda o'qiladigan matnni qo'ying: `[EKRAN: ...]` qatorlari
 ## YouTube tavsifi
 
 ```
-Sun'iy intellekt qanday o'rganadi? Nega ChatGPT va Gemini o'zbekchada ko'proq xato qiladi? 7 daqiqada oddiy tilda tushuntiramiz.
+ChatGPT inglizchada aniq javob beradi, o'zbekchada esa ba'zan g'alati xato qiladi. Nega? Sun'iy intellekt qanday o'rganishini oddiy tilda, misollar bilan tushuntiramiz: neyron tarmoq, milliardlab "murvat", taxmin va tuzatish. Oxirida 6 milliard so'zli o'zbek tili korpusi bu muammoni qanday hal qilishini bilib olasiz.
 
 📌 Qisqa ilmiy faktlar va yangiliklar: [TELEGRAM HAVOLA]
 
