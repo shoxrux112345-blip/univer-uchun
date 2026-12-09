@@ -4,6 +4,9 @@ from PIL import Image, ImageDraw, ImageFont
 import os, sys
 
 W, H = 1920, 1080
+# Subtitr xavfsiz hududi: kuydirilgan subtitr kadrning pastki ~20% ini egallaydi (y > ~870).
+# Slayd mazmuni shu chiziqdan yuqorida tugaydi, yaqin rakursda ham to'silmaydi.
+PAST = 830
 NAVY, NAVY2 = (15, 39, 71), (6, 16, 34)
 TEXT, TEXT2 = (239, 239, 239), (156, 172, 196)   # matn tokenlari: asosiy va ikkinchi darajali
 HILITE, SERIES = "#d28e05", "#338ced"             # validator: ALL CHECKS PASS (dark, surface #0F2747)
@@ -32,7 +35,7 @@ def v9_korpus(path):
     rows = [("Milliy kutubxona", 1.83, True), ("Tahrirchi kitoblari", 1.28, False),
             ("Internet sahifalari", 1.00, False), ("Uzarxiv hujjatlari", 0.889, False),
             ("Boshqa manbalar", 1.06, False)]
-    base_x, max_len, thick, step, top = 700, 980, 72, 122, 300
+    base_x, max_len, thick, step, top = 700, 860, 68, 112, 290
     label_f, value_f = font("Inter-SemiBold.otf", 44), font("Inter-Bold.otf", 46)
     d.line([(base_x, top - 30), (base_x, top + step * len(rows) - 40)], fill=(60, 82, 118), width=2)
     for i, (name, val, hi) in enumerate(rows):
@@ -41,9 +44,11 @@ def v9_korpus(path):
         d.text((base_x - 36 - lw, y + 10), name, font=label_f, fill=TEXT)
         length = max_len * val / 1.83
         bar(d, base_x + 2, y, length, thick, HILITE if hi else SERIES)
-        d.text((base_x + length + 28, y + 9), f"{val:.2f}".replace(".", ","), font=value_f, fill=TEXT)
-    d.text((base_x + 2, top + step * len(rows) + 4),
-           "Milliy kutubxona: umumiy hajmning 30%", font=font("Inter-SemiBold.otf", 38), fill=TEXT2)
+        qiymat = f"{val:.2f}".replace(".", ",")
+        d.text((base_x + length + 28, y + 7), qiymat, font=value_f, fill=TEXT)
+        if hi:  # eng katta ulush: foizi yonida, ikkinchi darajali rangda
+            qx = base_x + length + 28 + d.textlength(qiymat, font=value_f) + 18
+            d.text((qx, y + 9), "· 30%", font=font("Inter-SemiBold.otf", 46), fill=TEXT2)
     img.save(path)
 
 def v6_taxmin(path):
@@ -56,12 +61,12 @@ def v6_taxmin(path):
     x0 = (W - (2 * cw + gap)) // 2
     for i, (word, verdict, col, mark) in enumerate(cards):
         x = x0 + i * (cw + gap)
-        y = 470
+        y = 430
         d.rounded_rectangle([x, y, x + cw, y + ch], radius=28, fill=(24, 52, 92))
         d.rounded_rectangle([x, y, x + cw, y + 18], radius=9, fill=col)
         d.text((x + cw // 2, y + 125), word, font=font("Inter-Black.otf", 92), fill=TEXT, anchor="mm")
         d.text((x + cw // 2, y + 225), f"{mark}  {verdict}", font=font("Inter-Bold.otf", 48), fill=col, anchor="mm")
-    d.text((W // 2, 900), "Taxmin → Xato → Tuzatish", font=font("Inter-Bold.otf", 56), fill=(255, 200, 61), anchor="mm")
+    d.text((W // 2, 800), "Taxmin → Xato → Tuzatish", font=font("Inter-Bold.otf", 56), fill=(255, 200, 61), anchor="mm")
     img.save(path)
 
 def v8_tillar(path):
@@ -69,7 +74,7 @@ def v8_tillar(path):
     aniq nisbat modelga qarab farq qiladi; rasm faqat "ko'p va kam" farqini ko'rsatadi."""
     img, d = background()
     d.text((W // 2, 130), "Model qaysi tilda ko‘proq o‘qigan?", font=font("Inter-Bold.otf", 76), fill=TEXT, anchor="mm")
-    base, sheet_w, sheet_h, step = 900, 420, 26, 34
+    base, sheet_w, sheet_h, step = 720, 420, 21, 27
 
     def stack(cx, n, col, edge):
         for i in range(n):
@@ -113,74 +118,74 @@ def _joylash(img, im, x, y, w, h, r=28):
 def v16_ilgak(path):
     """Kirish: bir xil savol, ikki tilda ikki xil natija (sifat ko'rinishi, raqamsiz)."""
     img, d = background()
-    d.text((W // 2, 170), "Bir xil savol, ikki xil til", font=font("Inter-Bold.otf", 80), fill=TEXT, anchor="mm")
-    cw, ch, gap = 640, 460, 120
+    d.text((W // 2, 140), "Bir xil savol, ikki xil til", font=font("Inter-Bold.otf", 80), fill=TEXT, anchor="mm")
+    cw, ch, gap = 640, 430, 120
     x0 = (W - (2 * cw + gap)) // 2
     kartalar = [("Inglizcha", "Aniq javob", GREEN, "✓"), ("O‘zbekcha", "Ba’zan xato", RED, "?")]
     for i, (til, holat, rang, belgi) in enumerate(kartalar):
-        x, y = x0 + i * (cw + gap), 330
+        x, y = x0 + i * (cw + gap), 255
         d.rounded_rectangle([x, y, x + cw, y + ch], radius=32, fill=CARD)
         d.rounded_rectangle([x, y, x + cw, y + 18], radius=9, fill=rang)
         d.text((x + cw // 2, y + 95), til, font=font("Inter-Bold.otf", 60), fill=TEXT, anchor="mm")
-        d.ellipse([x + cw // 2 - 95, y + 160, x + cw // 2 + 95, y + 350], outline=rang, width=10)
-        d.text((x + cw // 2, y + 253), belgi, font=font("Inter-Black.otf", 120) if belgi == "?" else
+        d.ellipse([x + cw // 2 - 95, y + 150, x + cw // 2 + 95, y + 340], outline=rang, width=10)
+        d.text((x + cw // 2, y + 243), belgi, font=font("Inter-Black.otf", 120) if belgi == "?" else
                ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 120), fill=rang, anchor="mm")
-        d.text((x + cw // 2, y + 405), holat, font=font("Inter-SemiBold.otf", 46), fill=TEXT2, anchor="mm")
-    d.text((W // 2, 920), "Nega?", font=font("Inter-Bold.otf", 64), fill=HILITE, anchor="mm")
+        d.text((x + cw // 2, y + 385), holat, font=font("Inter-SemiBold.otf", 46), fill=TEXT2, anchor="mm")
+    d.text((W // 2, 780), "Nega?", font=font("Inter-Bold.otf", 64), fill=HILITE, anchor="mm")
     img.save(path)
 
 
 def v11_qoidalar(path):
     img, d = background()
-    d.text((120, 120), "Mushukning qoidasi?", font=font("Inter-Bold.otf", 84), fill=TEXT)
+    d.text((120, 95), "Mushukning qoidasi?", font=font("Inter-Bold.otf", 84), fill=TEXT)
     qatorlar = [("Ikki qulog‘i bor", "itda ham bor"), ("Mo‘ylovi bor", "har doim ko‘rinmaydi"),
                 ("Dumi bor", "rasmda yashiringan bo‘lishi mumkin")]
-    y = 330
+    y = 270
     for qoida, sabab in qatorlar:
         d.text((120, y), qoida, font=font("Inter-Bold.otf", 60), fill=TEXT)
         lw = d.textlength(qoida, font=font("Inter-Bold.otf", 60))
         d.line([(115, y + 38), (130 + lw, y + 38)], fill=RED, width=8)
         d.text((122, y + 82), "✗ " + sabab, font=ImageFont.truetype(
             "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 40), fill=RED)
-        y += 200
-    d.text((120, 930), "Qoidalarni yozib tugatib bo‘lmaydi", font=font("Inter-SemiBold.otf", 46), fill=HILITE)
-    _joylash(img, _rasm("V2.jpg", (0.615, 0.0, 0.79, 0.33)), 1180, 250, 620, 620)
+        y += 165
+    d.text((120, 770), "Qoidalarni yozib tugatib bo‘lmaydi", font=font("Inter-SemiBold.otf", 46), fill=HILITE)
+    _joylash(img, _rasm("V2.jpg", (0.615, 0.0, 0.79, 0.33)), 1200, 230, 560, 560)
     img.save(path)
 
 
 def v14_ehtimol(path):
     img, d = background()
-    d.text((W // 2, 190), "Model nimani tanlaydi?", font=font("Inter-Bold.otf", 76), fill=TEXT, anchor="mm")
-    cw, ch = 640, 300
+    d.text((W // 2, 160), "Model nimani tanlaydi?", font=font("Inter-Bold.otf", 76), fill=TEXT, anchor="mm")
+    cw, ch = 640, 280
     for x, sarlavha, izoh, rang in ((170, "Eng ehtimolli", "model tanlaydi", SERIES),
                                     (1110, "Eng to‘g‘ri", "har doim emas", GREEN)):
-        d.rounded_rectangle([x, 360, x + cw, 360 + ch], radius=30, fill=CARD)
-        d.rounded_rectangle([x, 360, x + cw, 378], radius=9, fill=rang)
-        d.text((x + cw // 2, 480), sarlavha, font=font("Inter-Black.otf", 70), fill=TEXT, anchor="mm")
-        d.text((x + cw // 2, 575), izoh, font=font("Inter-SemiBold.otf", 44), fill=TEXT2, anchor="mm")
-    d.text((W // 2, 510), "≠", font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 130),
+        d.rounded_rectangle([x, 300, x + cw, 300 + ch], radius=30, fill=CARD)
+        d.rounded_rectangle([x, 300, x + cw, 318], radius=9, fill=rang)
+        d.text((x + cw // 2, 410), sarlavha, font=font("Inter-Black.otf", 70), fill=TEXT, anchor="mm")
+        d.text((x + cw // 2, 500), izoh, font=font("Inter-SemiBold.otf", 44), fill=TEXT2, anchor="mm")
+    d.text((W // 2, 440), "≠", font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 130),
            fill=HILITE, anchor="mm")
-    d.text((W // 2, 800), "Gallyutsinatsiya: ishonch bilan aytilgan xato", font=font("Inter-Bold.otf", 56),
+    d.text((W // 2, 680), "Gallyutsinatsiya: ishonch bilan aytilgan xato", font=font("Inter-Bold.otf", 56),
            fill=TEXT, anchor="mm")
-    d.text((W // 2, 890), "Muhim faktlarni har doim tekshiring", font=font("Inter-SemiBold.otf", 46),
+    d.text((W // 2, 770), "Muhim faktlarni har doim tekshiring", font=font("Inter-SemiBold.otf", 46),
            fill=HILITE, anchor="mm")
     img.save(path)
 
 
 def v15_xulosa(path):
     img, d = background()
-    d.text((W // 2, 130), "Qisqacha", font=font("Inter-Bold.otf", 84), fill=TEXT, anchor="mm")
+    d.text((W // 2, 110), "Qisqacha", font=font("Inter-Bold.otf", 84), fill=TEXT, anchor="mm")
     plitkalar = [("V2.jpg", (0.5, 0, 1, 1), "Misollardan o‘rganadi"),
                  ("V3.jpg", None, "Milliardlab murvat"),
                  ("V5.jpg", (0.2, 0, 0.8, 1), "Taxmin → Xato → Tuzatish")]
-    tw, th, gap = 520, 420, 60
+    tw, th, gap = 520, 380, 60
     x0 = (W - (3 * tw + 2 * gap)) // 2
     for i, (nom, quti, matn) in enumerate(plitkalar):
         x = x0 + i * (tw + gap)
-        _joylash(img, _rasm(nom, quti), x, 260, tw, th)
-        d.text((x + 24, 720), f"{i + 1}", font=font("Inter-Black.otf", 72), fill=HILITE)
-        d.text((x + 80, 738), matn, font=font("Inter-SemiBold.otf", 36), fill=TEXT)
-    d.text((W // 2, 900), "O‘zbekcha uchun esa ko‘proq o‘zbekcha matn kerak",
+        _joylash(img, _rasm(nom, quti), x, 210, tw, th)
+        d.text((x + 24, 615), f"{i + 1}", font=font("Inter-Black.otf", 72), fill=HILITE)
+        d.text((x + 80, 633), matn, font=font("Inter-SemiBold.otf", 36), fill=TEXT)
+    d.text((W // 2, 770), "O‘zbekcha uchun esa ko‘proq o‘zbekcha matn kerak",
            font=font("Inter-Bold.otf", 50), fill=HILITE, anchor="mm")
     img.save(path)
 

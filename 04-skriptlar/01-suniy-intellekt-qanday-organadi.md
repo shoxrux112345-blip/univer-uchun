@@ -177,13 +177,13 @@ ChatGPT inglizchada aniq javob beradi, o'zbekchada esa ba'zan g'alati xato qilad
 📌 Qisqa ilmiy faktlar va yangiliklar: [TELEGRAM HAVOLA]
 
 ⏱ Bo'limlar:
-0:00 6 milliard so'zli o'zbek korpusi
+0:00 ChatGPT nega o'zbekchada xato qiladi?
 0:35 Oddiy dastur va sun'iy intellekt farqi
-1:40 Neyron tarmoq: milliardlab "murvat"
-3:00 O'rganish: taxmin, xato, tuzatish
-4:20 ChatGPT, Gemini, Claude qanday javob beradi
-5:20 Nega o'zbek tilida yomonroq?
-6:30 Xulosa
+1:22 Neyron tarmoq: milliardlab "murvat"
+2:00 O'rganish: taxmin, xato, tuzatish
+2:47 ChatGPT qanday javob beradi
+3:21 Nega o'zbek tilida yomonroq?
+4:07 Xulosa
 
 ℹ️ Video tayyorlashda sun'iy intellekt vositalaridan foydalanildi.
 

@@ -32,6 +32,9 @@ HARAKATLAR = {
     "ongga":     lambda e: (1.08, e, 0.5),
     "chapga":    lambda e: (1.08, 1 - e, 0.5),
     "slayd":     lambda e: (1 + 0.025 * e, 0.5, 0.5),   # matnli slayd: juda yengil
+    # Uzun slaydning ikkinchi rakursi: yengil "yaqinlashib kesish" (matn chetdan kesilmaydi,
+    # pastki mazmun subtitr hududiga tushmaydi: slaydlar_01.PAST bilan mos)
+    "slayd_yaqin": lambda e: (1.07 + 0.025 * e, 0.5, 0.42),
     "turg'un":   lambda e: (1.0, 0.5, 0.5),
     # Yaqin plan: rasmning bir qismiga "kamera" yaqinlashadi (uzun sahnani jonlantiradi)
     "detal_chap": lambda e: (1.32 + 0.06 * e, 0.18, 0.45),
@@ -119,12 +122,21 @@ def yozuv_vaqtlari(jadval, gaplar):
 
 
 def rakurslarga_bolish(seg, rasm_turi):
-    """Uzun rasm sahnasini bir nechta rakursga bo'ladi: tomoshabin ko'zi har ~10 s yangilanadi."""
+    """Uzun sahnani bir nechta rakursga bo'ladi: tomoshabin ko'zi har ~10 s yangilanadi.
+    Rasmda kamera detallarga yaqinlashadi; slaydda umumiy va yaqin plan almashadi.
+    Oxirgi sahna (yakuniy karta) bo'linmaydi: YouTube yakuniy ekran elementlari uchun turg'un qoladi."""
     natija = []
     for i, s in enumerate(seg):
         dav = s["oxiri"] - s["boshi"]
-        if rasm_turi[i] != "rasm" or dav <= BOLAK_MAX:
+        if dav <= BOLAK_MAX or i == len(seg) - 1:
             natija.append(dict(s, asosiy=True))
+            continue
+        if rasm_turi[i] != "rasm":
+            k = math.ceil(dav / (BOLAK_UZ + 1.5))
+            for j in range(k):
+                q = dict(s, boshi=s["boshi"] + dav * j / k, oxiri=s["boshi"] + dav * (j + 1) / k, asosiy=(j == 0))
+                q["rakurs"] = None if j % 2 == 0 else "slayd_yaqin"
+                natija.append(q)
             continue
         k = math.ceil(dav / BOLAK_UZ)
         for j in range(k):

@@ -7,7 +7,7 @@ Bitta buyruq skript faylini o'qiydi va tayyor ovoz (`ovoz.wav`), subtitr (`subti
 | Bosqich | Nima qilinadi | Nega |
 |---|---|---|
 | 1. Matn | Raqamlar o'zbekcha so'z bilan yoziladi: "1,83" → "bir butun yuzdan sakson uch", "2026-yil" → "ikki ming yigirma oltinchi yil", "30%" → "o'ttiz foiz" | TTS raqamlarni ko'pincha noto'g'ri o'qiydi |
-| 2. Uslub | Gemini'ga "hikoya qilayotgan tirik odam" uslubi beriladi: iliq, qiziquvchan, tabiiy ritm, raqamlarda sekinroq | Diktor yoki robot ohangini oldini oladi |
+| 2. Til | Gemini'ga uslub matni berilmaydi, faqat til kodi `uz-UZ` beriladi | Uzun uslub ko'rsatmasi ba'zan ovoz chiqarib o'qib yuboriladi (audio ikki baravar uzayadi), tilsiz esa talaffuz xorijiy chiqadi |
 | 3. Pauzalar | Paragraflar orasida ~0,6 s, bo'limlar orasida ~1,1 s, har safar biroz farq qiladi | Bir xil pauzalar robotga xos |
 | 4. Xona shovqini | Pauzalarga juda past (-62 dB) tabiiy fon qo'shiladi | Raqamli "o'lik" jimlik sun'iy eshitiladi |
 | 5. Mastering | EQ (loyqalikni olib tashlash, aniqlik qo'shish), de-esser, yengil kompressor | Studiya mikrofonidagidek toza ovoz |
@@ -25,7 +25,7 @@ python3 -m tools.ovoz.pipeline 04-skriptlar/01-suniy-intellekt-qanday-organadi.m
 
 # 2. To'liq ovoz va subtitr
 python3 -m tools.ovoz.pipeline 04-skriptlar/01-suniy-intellekt-qanday-organadi.md \
-    --backend gemini --ovoz Kore --chiqish assets/01/ovoz
+    --backend gemini --ovoz Charon --chiqish assets/01/ovoz
 
 # Bepul limit kam bo'lsa: har bo'lim bitta so'rov (17 o'rniga 7 so'rov)
 ... --bolim-boyicha
@@ -52,6 +52,8 @@ python3 -m tools.ovoz.pipeline SKRIPT --backend sinov --chiqish /tmp/sinov
 - **ffmpeg** (bu muhitda o'rnatilgan).
 - **Gemini:** API kaliti (aistudio.google.com) va `generativelanguage.googleapis.com` ga tarmoq ruxsati. Bulut muhitida kalitni proksi qo'shadi. O'z kompyuteringizda `GEMINI_API_KEY` muhit o'zgaruvchisini o'rnating.
 - **Model:** sukut bo'yicha `gemini-3.8-flash-tts`. Boshqa modelni `GEMINI_TTS_MODEL` muhit o'zgaruvchisi bilan tanlash mumkin.
+- **Bepul limit (2026-yil dekabr):** har bir TTS modelining kunlik so'rov limiti alohida va kichik (masalan, `gemini-3.8-flash-tts` uchun kuniga 10 ta). Bitta video uchun `--bolim-boyicha` (7 so'rov) ishlating. Limit tugasa (`429` xatosi), boshqa modelni tanlang: `GEMINI_TTS_MODEL=gemini-3.1-flash-tts-preview`. 1-video shu model va `Charon` ovozi bilan yaratilgan. `pro` TTS modeli bepul tarifda ishlamaydi.
+- **Tezlikni tekshirish:** tabiiy o'zbekcha nutq soniyasiga ~13–17 belgi. Bo'lak bundan ancha sekin bo'lsa (masalan, 8), model ortiqcha matn o'qigan: o'sha `xom/NN.wav` faylini o'chirib, qayta yarating.
 - **Edge (kalitsiz):** `edge-tts` kutubxonasi va `speech.platform.bing.com` ga tarmoq ruxsati (bu muhitda ochilgan). Microsoft Edge brauzerining "ovozli o'qish" xizmatidan foydalanadi. Bu rasmiy pullik API emas, shuning uchun qoralama va sinov uchun qulay. Monetizatsiya qilinadigan yakuniy videolar uchun Gemini yoki Azure (rasmiy API, bepul limiti bor) xavfsizroq.
 - **Azure:** `AZURE_SPEECH_KEY` va `AZURE_SPEECH_REGION`.
 

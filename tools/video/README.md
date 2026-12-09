@@ -9,9 +9,13 @@
 | Kesish | Rasm almashinuvi gaplar o'rtasida emas, paragraflar orasidagi pauza o'rtasida bo'ladi |
 | Harakat | Har bir rasmga sekin harakat (Ken Burns): yaqinlashish, uzoqlashish, chapga yoki o'ngga surilish, navbat bilan. Matnli slaydlarda harakat juda yengil, o'qishga xalaqit bermaydi |
 | O'tish | Rasmlar orasida 0,6 soniyalik silliq o'tish (crossfade), boshida va oxirida qorong'ilikdan chiqish va qorong'ilikka kirish |
+| Rakurslar | 14 soniyadan uzun sahna bir nechta "kamera rakursi"ga bo'linadi, shunda ko'z har ~10 soniyada yangi narsa ko'radi. Rasmda kamera detallarga yaqinlashadi (chap, o'ng, past), slaydda umumiy va yaqin plan almashadi. Yakuniy karta bo'linmaydi: YouTube yakuniy ekran elementlari uchun turg'un qoladi |
+| Ekran yozuvlari | Skriptdagi "## Ekran yozuvlari" jadvalidan: kalit ibora ovozda aytilgan gap paytida sariq yozuv (masalan "6 000 000 000 SO'Z") chapdan siljib chiqadi. Faqat rasm sahnalarida: slaydlarda matn allaqachon bor |
+| Musiqa va effektlar | Fon musiqasi (`--musiqa fayl.mp3` yoki avtomatik sintez) ovoz paytida pasayadi (ducking). Sahna almashganda yengil "vush", yozuv chiqqanda "tiq". Oxirida butun ovoz -14 LUFS ga keltiriladi (YouTube me'yori) |
+| Boblar | `<chiqish>-boblar.txt`: bo'lim sarlavhalari va vaqtlari, YouTube tavsifiga qo'yiladi (videoda boblar paydo bo'ladi) |
 | Yetishmagan rasm | O'rniga "QORALAMA" belgili karta qo'yiladi va oxirida ro'yxati chiqadi |
 | Yakuniy kadr | V10 (logotip/QR) rasmi bo'lmasa, "Obuna bo'ling!" kadri avtomatik chiziladi. `--telegram` berilsa, QR kod qo'shiladi |
-| Subtitr | `.srt` video yoniga nusxalanadi, YouTube'ga alohida yuklanadi. `--subtitr-kuydirish` subtitrni kadrga yozadi (Shorts uchun) |
+| Subtitr | `.srt` video yoniga nusxalanadi, YouTube'ga alohida yuklanadi. `--subtitr-kuydirish` subtitrni kadrning pastki qismiga yozadi: ko'pchilik videoni ovozsiz ko'radi |
 
 ## Buyruqlar (repozitoriy ildizidan)
 ```bash
@@ -38,3 +42,7 @@ python3 -m tools.video.montaj --ovoz assets/01/ovoz \
 |---|---|
 | `montaj.py` | Asosiy buyruq: segmentlar, Ken Burns kliplari, crossfade bilan ulash, ovoz, subtitr |
 | `kartalar.py` | Qoralama karta, yakuniy "Obuna bo'ling" kadri, rasmni 16:9 ga moslash |
+| `musiqa.py` | Fon musiqasi sintezi (litsenziya muammosi yo'q), "vush" va "tiq" effektlari, effektlar yo'lagi |
+
+## Slaydlar uchun qoida: subtitr hududi
+Kuydirilgan subtitr kadrning pastki ~20% ini egallaydi (1080 kadrda y > ~870). Slayd mazmuni **830-pikseldan yuqorida** tugashi kerak, aks holda subtitr uni to'sadi. Chetlardan ham ~90 px bo'sh joy qoldiring: yaqin rakursda kadr shuncha kesiladi. Namuna: `tools/slaydlar_01.py` (`PAST = 830`).
