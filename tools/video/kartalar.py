@@ -137,3 +137,24 @@ def moslash(kirish, chiqish):
         im = im.resize((W, H), Image.LANCZOS)
     im.save(chiqish)
     return chiqish
+
+
+def yozuv(matn, yol):
+    """Ekran yozuvi (shaffof PNG): urg'u rangidagi "tabletka", ichida qalin to'q yozuv, yumshoq soya.
+    Raqamlar va asosiy fikrlar aytilayotgan paytda ekranning chap yuqorisida chiqadi."""
+    from PIL import ImageFilter
+    matn = _chiroyli(matn).upper()
+    f = shrift("qalin", 64)
+    olch = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    x0, y0, x1, y1 = olch.textbbox((0, 0), matn, font=f)
+    px, py, soya = 40, 22, 18
+    w, h = (x1 - x0) + 2 * px, (y1 - y0) + 2 * py
+    img = Image.new("RGBA", (w + 2 * soya, h + 2 * soya), (0, 0, 0, 0))
+    s = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(s).rounded_rectangle([soya, soya + 6, soya + w, soya + h + 6], radius=22, fill=(0, 0, 0, 120))
+    img = Image.alpha_composite(img, s.filter(ImageFilter.GaussianBlur(10)))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([soya, soya, soya + w, soya + h], radius=22, fill=URGU + (255,))
+    d.text((soya + px - x0, soya + py - y0), matn, font=f, fill=NAVY2 + (255,))
+    img.save(yol)
+    return yol

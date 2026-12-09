@@ -99,6 +99,18 @@ def mastering(kirish, chiqish, lufs=-14.0, tp=-1.5, zanjir="standart"):
     ffmpeg("-i", kirish, "-af", f"{MASTER_ZANJIR},{ln}", "-ar", str(SR), "-ac", "1", chiqish)
 
 
+def balandlik(kirish, chiqish, lufs=-14.0, tp=-1.5, kanal=2):
+    """Tayyor aralashmani (ovoz+musiqa+effekt) ikki bosqichda aniq LUFS ga keltiradi, tembrga tegmaydi."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", kirish, "-af",
+                        f"loudnorm=I={lufs}:TP={tp}:LRA=11:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True, check=True)
+    o = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+    ffmpeg("-i", kirish, "-af",
+           f"loudnorm=I={lufs}:TP={tp}:LRA=11:measured_I={o['input_i']}:measured_TP={o['input_tp']}:"
+           f"measured_LRA={o['input_lra']}:measured_thresh={o['input_thresh']}:offset={o['target_offset']}:linear=true",
+           "-ar", str(SR), "-ac", str(kanal), chiqish)
+
+
 def musiqa_bilan(ovoz, musiqa, chiqish, musiqa_db=-20, lufs=-14.0):
     """Fon musiqasi: ovoz bo'lganda 8-10 dB pasayadi, oxirida sekin so'nadi."""
     d = davomiylik(ovoz)

@@ -127,7 +127,9 @@ def ishga_tushir(a):
     subtitr.srt_yozish(yozuvlar, os.path.join(a.chiqish, "subtitr.srt"))
     with open(os.path.join(a.chiqish, "vaqtlar.json"), "w", encoding="utf-8") as f:
         json.dump({"davomiylik": round(ishlov.davomiylik(yakuniy), 3), "bolaklar": vaqtlar,
-                   "paragraflar": paragraf_vaqtlari}, f, ensure_ascii=False, indent=1)
+                   "paragraflar": paragraf_vaqtlari,
+                   "gaplar": [{"boshi": round(b, 3), "oxiri": round(o, 3), "matn": g} for b, o, g in yozuvlar]},
+                  f, ensure_ascii=False, indent=1)
     print("Tayyor:", json.dumps(ishlov.olchash(yakuniy), ensure_ascii=False))
 
 

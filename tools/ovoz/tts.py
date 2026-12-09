@@ -9,14 +9,11 @@ import base64, json, os, re, subprocess, time, urllib.error, urllib.request, wav
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta"
 GEMINI_MODEL = os.environ.get("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
 
-# Ovoz uslubi: tabiiylik uchun eng muhim qism. Gemini TTS tabiiy tildagi ko'rsatmani tushunadi.
-USLUB = (
-    "Read the following Uzbek text aloud as a real person would narrate a popular-science video: "
-    "warm, curious and confident, like a friendly teacher who loves the topic. Natural conversational "
-    "rhythm with small variations in pace; slightly slower on numbers and key ideas; short natural "
-    "pauses at commas and full stops; questions sound like genuine questions. Do not sound like an "
-    "announcer or a robot. Do not read these instructions. Text:\n"
-)
+# Ovoz uslubi. DIQQAT: TTS modeli uzun ko'rsatmani matnning bir qismi deb, OVOZ CHIQARIB O'QIB YUBORADI
+# (sinovda: ko'rsatma bilan 52-68 s, ko'rsatmasiz 26-28 s, ya'ni ko'rsatma ham o'qilgan). Shuning uchun
+# sukut bo'yicha ko'rsatma yo'q: tabiiylikni til kodi (uz-UZ) va matnning o'zi (tinish belgilari, savollar) beradi.
+USLUB = ""
+GEMINI_TIL = os.environ.get("GEMINI_TTS_TIL", "uz-UZ")   # til kodi: aksentni o'zbekchaga bog'laydi
 
 
 class TTSXato(RuntimeError):
@@ -70,7 +67,8 @@ def gemini(matn, yol, ovoz="Kore", model=None, uslub=USLUB):
         "contents": [{"parts": [{"text": uslub + matn}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
-            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": ovoz}}},
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": ovoz}},
+                             **({"languageCode": GEMINI_TIL} if GEMINI_TIL else {})},
         },
     }
     javob, _ = _post(f"{GEMINI_URL}/models/{model}:generateContent",

@@ -7,9 +7,11 @@
 ---
 
 ## Sarlavha variantlari
-1. Sun'iy intellekt qanday o'rganadi? 7 daqiqada oddiy tilda
-2. ChatGPT nega o'zbekchani yomon biladi? (6 milliard so'z sirlari)
+1. **ChatGPT nega o'zbekchada xato qiladi? Sun'iy intellekt qanday o'rganadi** (asosiy: savol + qiziqish)
+2. Sun'iy intellekt qanday o'rganadi? Oddiy tilda tushuntiraman
 3. Sun'iy intellekt "miyasi" ichida nima bor?
+
+YouTube "Test & Compare" funksiyasi 3 ta thumbnail'ni sinab ko'radi: `01-thumbnail.png` va `01-thumbnail-b.png`.
 
 ## Thumbnail
 - Fayl: [`01-thumbnail.png`](01-thumbnail.png)
@@ -21,17 +23,25 @@
 
 > `[EKRAN: ...]` qatorlari ovozda o'qilmaydi, ular vizual uchun ko'rsatma. Har bir vizual uchun AI rasm buyrug'i pastdagi "Vizuallar" bo'limida.
 
-### 0:00–0:35 | Kirish (hook)
+### 0:00–0:40 | Kirish
+`[EKRAN: bir xil savol, ikki xil til: inglizcha ✓, o'zbekcha ?]` (V16)
+
+ChatGPT'dan inglizcha so'rasangiz, odatda aniq javob beradi. O'zbekcha so'rasangiz, ba'zan g'alati xato qiladi. Nega shunday? Javob bitta raqamda yashiringan.
+
 `[EKRAN: kitoblar tog'i, ustida "6 000 000 000 so'z" yozuvi]` (V1)
 
-Noyabr oyida O'zbekiston sun'iy intellekt uchun juda katta "kutubxona" ochdi: 6 milliard so'zdan iborat o'zbekcha matnlar bazasi. Bu taxminan 60 ming qalin kitob degani. Nega sun'iy intellektga buncha ko'p kitob kerak? Chunki u xuddi odamga o'xshab o'qib o'rganadi. Faqat boshqacha usulda. Bugun 7 daqiqada sun'iy intellekt qanday o'rganishini oddiy tilda tushuntiraman. Oxirida esa nega u o'zbekchada ingliz tilidagidan ko'ra ko'proq xato qilishini bilib olasiz.
+Noyabr oyida O'zbekiston sun'iy intellekt uchun juda katta "kutubxona" ochdi: 6 milliard so'zdan iborat o'zbekcha matnlar bazasi. Bu taxminan 60 ming qalin kitob degani. Nega sun'iy intellektga buncha ko'p kitob kerak? Chunki u xuddi odamga o'xshab o'qib o'rganadi. Faqat boshqacha usulda. Hozir buni oddiy tilda tushuntiraman, oxirida esa nega u o'zbekchada ko'proq xato qilishini bilib olasiz.
 
 ### 0:35–1:40 | Oddiy dastur va sun'iy intellekt farqi
 `[EKRAN: chapda qo'lda yozilgan qoidalar ro'yxati, o'ngda misollar to'plami]` (V2)
 
 Avval oddiy dasturni olaylik. Kalkulyatorga "ikki qo'shuv ikki" desangiz, u to'rt deydi, chunki dasturchi unga qo'shish qoidasini yozib qo'ygan. Har bir qoidani odam yozadi.
 
+`[EKRAN: "Mushukning qoidasi?" va o'chirilgan qoidalar ro'yxati]` (V11)
+
 Endi kompyuterga rasmdagi mushukni tanishni o'rgatmoqchisiz, deylik. Mushukning qoidasini qanday yozasiz? "Ikki qulog'i bor"? Itning ham ikki qulog'i bor. "Mo'ylovi bor"? Ba'zi rasmlarda mo'ylov ko'rinmaydi. Qoidalarni yozib tugatib bo'lmaydi.
+
+`[EKRAN: mushuk va boshqa hayvonlar rasmlari to'plami, yaqin plan]` (V12)
 
 Sun'iy intellekt boshqa yo'ldan boradi: unga qoida emas, misollar beriladi. Minglab mushuk va minglab boshqa rasmlar. U farqni o'zi topadi. Xuddi kichkina bolaga o'xshab: bolaga hech kim mushukning ta'rifini o'qib bermaydi, u shunchaki ko'p mushuk ko'radi.
 
@@ -49,18 +59,22 @@ Zamonaviy katta modellarda bunday murvatlar milliardlab bo'ladi. Ularni parametr
 
 Murvatlar qanday to'g'rilanadi? Uch qadam bilan, va bu qadamlar milliardlab marta takrorlanadi.
 
-Birinchi qadam: taxmin. Modelga gap beriladi, masalan: "Toshkent O'zbekistonning..." Model keyingi so'zni taxmin qiladi. Boshida u bema'ni so'z aytishi mumkin, masalan "olmasi".
-
 `[EKRAN: "Toshkent O'zbekistonning ___" va variantlar: "olmasi" ❌, "poytaxti" ✅]` (V6)
+
+Birinchi qadam: taxmin. Modelga gap beriladi, masalan: "Toshkent O'zbekistonning..." Model keyingi so'zni taxmin qiladi. Boshida u bema'ni so'z aytishi mumkin, masalan "olmasi".
 
 Ikkinchi qadam: xato. To'g'ri javob matnda yozilgan, u "poytaxti". Dastur model qanchalik adashganini hisoblaydi.
 
+`[EKRAN: murvatlar yaqin planda, biri sekin buriladi]` (V13)
+
 Uchinchi qadam: tuzatish. Murvatlar biroz buriladi, shunda keyingi safar to'g'ri javob ehtimoli oshadi. Har bir burilish juda kichik. Lekin bu jarayon trillionlab so'z bo'lagi ustida takrorlangandan keyin model tilni, faktlarni, hatto mantiqni ham "tushuna" boshlaydi.
 
-### 4:20–5:20 | ChatGPT, Gemini, Claude qanday javob beradi
+### 4:20–5:20 | ChatGPT qanday javob beradi
 `[EKRAN: chat oynasi, javob so'zma-so'z paydo bo'ladi]` (V7)
 
 ChatGPT, Gemini yoki Claude bilan gaplashganingizda ichkarida xuddi shu narsa yuz beradi: model sizning savolingizdan keyin eng mos keladigan so'zni taxmin qiladi, keyin yana bittasini, yana bittasini. Shu sababli javob ekranda so'zma-so'z paydo bo'ladi.
+
+`[EKRAN: "Eng ehtimolli ≠ eng to'g'ri", gallyutsinatsiya]` (V14)
 
 Lekin muhim narsa bor: model "eng ehtimolli" so'zni tanlaydi, "eng to'g'ri" so'zni emas. Shuning uchun u ba'zan ishonch bilan noto'g'ri gap aytadi. Buni "gallyutsinatsiya" deyishadi. Shu sababli sun'iy intellekt aytgan muhim faktlarni har doim tekshiring.
 
@@ -73,16 +87,38 @@ Endi asosiy savol: nega sun'iy intellekt o'zbekchada ko'proq xato qiladi? Javob 
 
 Aynan shu uchun yangi o'zbek tili korpusi muhim. Uning eng katta qismi, taxminan 30 foizi, Milliy kutubxona materiallari: 1 milliard 830 million so'z. Qolgani kitoblar, internet sahifalari va arxiv hujjatlari. Baza ochiq litsenziya bilan Hugging Face saytida e'lon qilingan, ya'ni dunyodagi sun'iy intellekt ishlab chiquvchilari undan foydalana oladi. Qancha ko'p model bu matnlarni o'qisa, ular o'zbekchani shuncha yaxshi tushunadi.
 
-### 6:30–7:10 | Xulosa va chaqiriq
-`[EKRAN: kanal logotipi, Telegram QR kodi]` (V10)
+### 6:30–7:10 | Xulosa
+`[EKRAN: uchta asosiy fikr kollaji: misollar, murvatlar, taxmin-xato-tuzatish]` (V15)
 
 Qisqacha: sun'iy intellekt qoidalarni yodlamaydi, misollardan o'rganadi. Uning miyasi milliardlab murvatdan iborat. Ular "taxmin, xato, tuzatish" usuli bilan to'g'rilanadi. O'zbekchani yaxshi bilishi uchun esa unga ko'proq o'zbekcha matn kerak.
 
 Aytgancha, bu videoni tayyorlashda ham sun'iy intellekt yordam berdi.
 
+`[EKRAN: kanal logotipi, Telegram QR kodi, "Obuna bo'ling"]` (V10)
+
 Keyingi videoda sun'iy intellekt rasmni qanday chizishini ko'rsataman. Qanday mavzuni tushuntirib berishimni xohlaysiz? Izohda yozing. Qisqa faktlar va yangiliklar esa Telegram kanalimizda, havola tavsifda. Obuna bo'ling!
 
 ---
+
+## Ekran yozuvlari
+
+Kalit so'z aytilayotgan paytda ekranning chap yuqorisida yozuv chiqadi (faqat rasm sahnalarida, slaydlarda matn allaqachon bor). Montaj bu jadvalni avtomatik o'qiydi: `tools/video/montaj.py --skript`.
+
+| Gapdagi kalit so'z | Ekranda |
+|---|---|
+| 6 milliard so'z | 6 000 000 000 so'z |
+| 60 ming | ≈ 60 000 kitob |
+| o'qib o'rganadi | O'qib o'rganadi |
+| qoida emas, misollar | Qoida emas, misol |
+| bolaga hech kim | Xuddi bola kabi |
+| neyron tarmoq deb | Neyron tarmoq |
+| radioning ovoz murvati | Har ulanishda murvat |
+| parametrlar deyishadi | Murvat = parametr |
+| tasodifiy holatda | Boshida: tasodifiy |
+| milliardlab marta | × milliardlab marta |
+| trillionlab | Trillionlab so'z bo'lagi |
+| eng mos keladigan so'zni | Keyingi so'zni taxmin |
+| so'zma-so'z | So'zma-so'z |
 
 ## Vizuallar (AI rasm buyruqlari)
 
@@ -104,7 +140,13 @@ deep navy blue background with subtle stars, warm yellow and teal accents, frien
 | V7 | Chat | A friendly chat window on a laptop screen with message bubbles appearing one by one, sparkles |
 | V8 | Tillar farqi | Two piles of documents side by side: one enormous mountain, one small pile, a small person comparing them |
 | V9 | Korpus diagrammasi | **Tayyor:** [`01-slaydlar/V9-korpus.png`](01-slaydlar/V9-korpus.png). Ranglar rang ko'rishda muammosi bor odamlar uchun tekshirilgan. Manba qatori yo'q |
-| V10 | Yakun | Telegram QR va logotip slayd sifatida chiziladi |
+| V10 | Yakun | "Obuna bo'ling" kadri avtomatik chiziladi (Telegram berilsa, QR bilan). YouTube yakuniy ekrani uchun 15-20 s |
+| V11 | Mushuk qoidalari | **Tayyor:** slayd `01-slaydlar/V11-qoidalar.png` (V2 dagi mushuk rasmi bilan) |
+| V12 | Misollar | **Tayyor:** V2 ning yaqin plani `assets/01/rasmlar/V12-mushuklar.jpg` |
+| V13 | Tuzatish | **Tayyor:** V4 ning yaqin plani `assets/01/rasmlar/V13-murvatlar.jpg` |
+| V14 | Gallyutsinatsiya | **Tayyor:** slayd `01-slaydlar/V14-ehtimol.png` |
+| V15 | Xulosa | **Tayyor:** kollaj slayd `01-slaydlar/V15-xulosa.png` |
+| V16 | Kirish ilgagi | **Tayyor:** slayd `01-slaydlar/V16-ilgak.png` |
 
 **Tayyor rasmlar:** [`assets/01/rasmlar/`](../assets/01/rasmlar/) (Canva AI, 2720×1536). Video shu papkadan avtomatik yig'iladi: [`tools/video/README.md`](../tools/video/README.md).
 

@@ -1,4 +1,5 @@
-"""1-video uchun matnli slaydlar (1920x1080): V6 (keyingi so'zni taxmin qilish), V8 (tillar farqi) va V9 (korpus tarkibi)."""
+"""1-video uchun slaydlar (1920x1080): V6 taxmin, V8 tillar, V9 korpus, V11 qoidalar, V14 ehtimol, V15 xulosa, V16 ilgak;
+va Canva rasmlarining yaqin planlari (V12, V13)."""
 from PIL import Image, ImageDraw, ImageFont
 import os, sys
 
@@ -87,9 +88,125 @@ def v8_tillar(path):
     d.line([(160, base + 4), (W - 160, base + 4)], fill=(60, 82, 118), width=3)
     img.save(path)
 
+RASMLAR = os.path.join(os.path.dirname(__file__), "..", "assets", "01", "rasmlar")
+CARD = (24, 52, 92)
+
+
+def _rasm(nom, quti=None):
+    im = Image.open(os.path.join(RASMLAR, nom)).convert("RGB")
+    if quti:  # nisbiy (x0, y0, x1, y1)
+        w, h = im.size
+        im = im.crop((int(quti[0] * w), int(quti[1] * h), int(quti[2] * w), int(quti[3] * h)))
+    return im
+
+
+def _joylash(img, im, x, y, w, h, r=28):
+    k = max(w / im.width, h / im.height)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    ox, oy = (im.width - w) // 2, (im.height - h) // 2
+    im = im.crop((ox, oy, ox + w, oy + h))
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w, h], radius=r, fill=255)
+    img.paste(im, (x, y), mask)
+
+
+def v16_ilgak(path):
+    """Kirish: bir xil savol, ikki tilda ikki xil natija (sifat ko'rinishi, raqamsiz)."""
+    img, d = background()
+    d.text((W // 2, 170), "Bir xil savol, ikki xil til", font=font("Inter-Bold.otf", 80), fill=TEXT, anchor="mm")
+    cw, ch, gap = 640, 460, 120
+    x0 = (W - (2 * cw + gap)) // 2
+    kartalar = [("Inglizcha", "Aniq javob", GREEN, "✓"), ("O‘zbekcha", "Ba’zan xato", RED, "?")]
+    for i, (til, holat, rang, belgi) in enumerate(kartalar):
+        x, y = x0 + i * (cw + gap), 330
+        d.rounded_rectangle([x, y, x + cw, y + ch], radius=32, fill=CARD)
+        d.rounded_rectangle([x, y, x + cw, y + 18], radius=9, fill=rang)
+        d.text((x + cw // 2, y + 95), til, font=font("Inter-Bold.otf", 60), fill=TEXT, anchor="mm")
+        d.ellipse([x + cw // 2 - 95, y + 160, x + cw // 2 + 95, y + 350], outline=rang, width=10)
+        d.text((x + cw // 2, y + 253), belgi, font=font("Inter-Black.otf", 120) if belgi == "?" else
+               ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 120), fill=rang, anchor="mm")
+        d.text((x + cw // 2, y + 405), holat, font=font("Inter-SemiBold.otf", 46), fill=TEXT2, anchor="mm")
+    d.text((W // 2, 920), "Nega?", font=font("Inter-Bold.otf", 64), fill=HILITE, anchor="mm")
+    img.save(path)
+
+
+def v11_qoidalar(path):
+    img, d = background()
+    d.text((120, 120), "Mushukning qoidasi?", font=font("Inter-Bold.otf", 84), fill=TEXT)
+    qatorlar = [("Ikki qulog‘i bor", "itda ham bor"), ("Mo‘ylovi bor", "har doim ko‘rinmaydi"),
+                ("Dumi bor", "rasmda yashiringan bo‘lishi mumkin")]
+    y = 330
+    for qoida, sabab in qatorlar:
+        d.text((120, y), qoida, font=font("Inter-Bold.otf", 60), fill=TEXT)
+        lw = d.textlength(qoida, font=font("Inter-Bold.otf", 60))
+        d.line([(115, y + 38), (130 + lw, y + 38)], fill=RED, width=8)
+        d.text((122, y + 82), "✗ " + sabab, font=ImageFont.truetype(
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 40), fill=RED)
+        y += 200
+    d.text((120, 930), "Qoidalarni yozib tugatib bo‘lmaydi", font=font("Inter-SemiBold.otf", 46), fill=HILITE)
+    _joylash(img, _rasm("V2.jpg", (0.615, 0.0, 0.79, 0.33)), 1180, 250, 620, 620)
+    img.save(path)
+
+
+def v14_ehtimol(path):
+    img, d = background()
+    d.text((W // 2, 190), "Model nimani tanlaydi?", font=font("Inter-Bold.otf", 76), fill=TEXT, anchor="mm")
+    cw, ch = 640, 300
+    for x, sarlavha, izoh, rang in ((170, "Eng ehtimolli", "model tanlaydi", SERIES),
+                                    (1110, "Eng to‘g‘ri", "har doim emas", GREEN)):
+        d.rounded_rectangle([x, 360, x + cw, 360 + ch], radius=30, fill=CARD)
+        d.rounded_rectangle([x, 360, x + cw, 378], radius=9, fill=rang)
+        d.text((x + cw // 2, 480), sarlavha, font=font("Inter-Black.otf", 70), fill=TEXT, anchor="mm")
+        d.text((x + cw // 2, 575), izoh, font=font("Inter-SemiBold.otf", 44), fill=TEXT2, anchor="mm")
+    d.text((W // 2, 510), "≠", font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 130),
+           fill=HILITE, anchor="mm")
+    d.text((W // 2, 800), "Gallyutsinatsiya: ishonch bilan aytilgan xato", font=font("Inter-Bold.otf", 56),
+           fill=TEXT, anchor="mm")
+    d.text((W // 2, 890), "Muhim faktlarni har doim tekshiring", font=font("Inter-SemiBold.otf", 46),
+           fill=HILITE, anchor="mm")
+    img.save(path)
+
+
+def v15_xulosa(path):
+    img, d = background()
+    d.text((W // 2, 130), "Qisqacha", font=font("Inter-Bold.otf", 84), fill=TEXT, anchor="mm")
+    plitkalar = [("V2.jpg", (0.5, 0, 1, 1), "Misollardan o‘rganadi"),
+                 ("V3.jpg", None, "Milliardlab murvat"),
+                 ("V5.jpg", (0.2, 0, 0.8, 1), "Taxmin → Xato → Tuzatish")]
+    tw, th, gap = 520, 420, 60
+    x0 = (W - (3 * tw + 2 * gap)) // 2
+    for i, (nom, quti, matn) in enumerate(plitkalar):
+        x = x0 + i * (tw + gap)
+        _joylash(img, _rasm(nom, quti), x, 260, tw, th)
+        d.text((x + 24, 720), f"{i + 1}", font=font("Inter-Black.otf", 72), fill=HILITE)
+        d.text((x + 80, 738), matn, font=font("Inter-SemiBold.otf", 36), fill=TEXT)
+    d.text((W // 2, 900), "O‘zbekcha uchun esa ko‘proq o‘zbekcha matn kerak",
+           font=font("Inter-Bold.otf", 50), fill=HILITE, anchor="mm")
+    img.save(path)
+
+
+def yaqin_planlar():
+    """Mavjud Canva rasmlarining yaqin planlari: qo'shimcha kadrlar (rasmlar papkasiga)."""
+    for nom, manba, quti in (("V12-mushuklar.jpg", "V2.jpg", (0.5, 0.0, 1.0, 1.0)),
+                             ("V13-murvatlar.jpg", "V4.jpg", (0.0, 0.35, 0.62, 1.0))):
+        im = _rasm(manba, quti)
+        w = im.width
+        h = round(w * 9 / 16)
+        if h > im.height:
+            h = im.height
+            w = round(h * 16 / 9)
+        ox, oy = (im.width - w) // 2, (im.height - h) // 2
+        im.crop((ox, oy, ox + w, oy + h)).save(os.path.join(RASMLAR, nom), quality=93, subsampling=0)
+
+
 out = sys.argv[1] if len(sys.argv) > 1 else "."
 os.makedirs(out, exist_ok=True)
 v9_korpus(os.path.join(out, "V9-korpus.png"))
 v6_taxmin(os.path.join(out, "V6-taxmin.png"))
 v8_tillar(os.path.join(out, "V8-tillar.png"))
+v16_ilgak(os.path.join(out, "V16-ilgak.png"))
+v11_qoidalar(os.path.join(out, "V11-qoidalar.png"))
+v14_ehtimol(os.path.join(out, "V14-ehtimol.png"))
+v15_xulosa(os.path.join(out, "V15-xulosa.png"))
+yaqin_planlar()
 print("saved to", out)
