@@ -16,7 +16,8 @@ Ishlatish (repozitoriy ildizidan):
 Rasmlar nomi: V1.png, V2.jpg, V6-taxmin.png ... (kod bilan boshlanadi). Topilmagan rasm o'rniga
 "QORALAMA" belgili vaqtinchalik karta qo'yiladi va oxirida ro'yxati chiqariladi.
 """
-import argparse, glob, json, os, shutil, subprocess, sys
+import argparse, glob, json, math, os, shutil, subprocess, sys
+from concurrent.futures import ProcessPoolExecutor
 
 from . import kartalar
 
@@ -24,14 +25,14 @@ FPS = 30
 OTISH = 0.6          # o'tish (crossfade) davomiyligi, soniya
 RASM_KENG = (".png", ".jpg", ".jpeg", ".webp")
 
-# Ken Burns harakatlari: e = 0..1 silliq (ease-in-out) vaqt
+# Ken Burns harakatlari: (kattalashtirish, gorizontal joy 0..1, vertikal joy 0..1), e = 0..1 silliq vaqt
 HARAKATLAR = {
-    "yaqinlash":  ("1+0.10*E", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),
-    "uzoqlash":   ("1.10-0.10*E", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),
-    "ongga":      ("1.08", "(iw-iw/zoom)*E", "ih/2-(ih/zoom/2)"),
-    "chapga":     ("1.08", "(iw-iw/zoom)*(1-E)", "ih/2-(ih/zoom/2)"),
-    "slayd":      ("1+0.025*E", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),   # matnli slayd: juda yengil
-    "turg'un":    ("1", "0", "0"),
+    "yaqinlash": lambda e: (1 + 0.10 * e, 0.5, 0.5),
+    "uzoqlash":  lambda e: (1.10 - 0.10 * e, 0.5, 0.5),
+    "ongga":     lambda e: (1.08, e, 0.5),
+    "chapga":    lambda e: (1.08, 1 - e, 0.5),
+    "slayd":     lambda e: (1 + 0.025 * e, 0.5, 0.5),   # matnli slayd: juda yengil
+    "turg'un":   lambda e: (1.0, 0.5, 0.5),
 }
 TARTIB = ["yaqinlash", "ongga", "uzoqlash", "chapga"]
 
@@ -67,13 +68,50 @@ def segmentlar(vaqtlar):
 
 
 def klip(rasm, harakat, kadrlar, chiqish, tez):
-    z, x, y = HARAKATLAR[harakat]
-    e = f"((1-cos(PI*on/{max(kadrlar - 1, 1)}))/2)"
-    z, x, y = (v.replace("E", e) for v in (z, x, y))
-    filtr = (f"scale=3840:2160:flags=lanczos,"
-             f"zoompan=z='{z}':x='{x}':y='{y}':d={kadrlar}:s=1920x1080:fps={FPS},format=yuv420p")
-    ffmpeg("-loop", "1", "-i", rasm, "-vf", filtr, "-frames:v", str(kadrlar),
-           "-c:v", "libx264", "-preset", "ultrafast" if tez else "veryfast", "-crf", "14", chiqish)
+    """Ken Burns klipi. Har kadr piksel ichidagi aniqlik bilan kesiladi, shuning uchun ffmpeg
+    zoompan'dagi kabi butun pikselga yaxlitlashdan kelib chiqadigan titrash bo'lmaydi.
+    OpenCV bo'lsa u ishlatiladi (tez), bo'lmasa PIL (sekinroq, natija bir xil)."""
+    try:
+        import cv2, numpy as np
+    except ImportError:
+        cv2 = None
+    from PIL import Image
+    im = Image.open(rasm).convert("RGB")
+    # Manbani eng katta kattalashtirishga yetadigan o'lchamga bir marta sifatli kichraytiramiz:
+    # keyin har kadrda deyarli 1:1 namuna olinadi (aliasing bo'lmaydi)
+    eng_z = max(HARAKATLAR[harakat](e)[0] for e in (0, 0.5, 1))
+    k = min(1.0, (1920 * eng_z * 1.02) / im.width)
+    if k < 1.0:
+        im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    W, H = im.size
+    manba = np.asarray(im) if cv2 else im
+    jarayon = subprocess.Popen(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+         "-s", "1920x1080", "-r", str(FPS), "-i", "-", "-c:v", "libx264",
+         "-preset", "ultrafast" if tez else "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", chiqish],
+        stdin=subprocess.PIPE)
+    n = max(kadrlar - 1, 1)
+    for i in range(kadrlar):
+        e = (1 - math.cos(math.pi * i / n)) / 2
+        z, px, py = HARAKATLAR[harakat](e)
+        bw, bh = W / z, H / z
+        x0, y0 = (W - bw) * px, (H - bh) * py
+        if cv2:
+            m = 1920 / bw
+            M = np.float32([[m, 0, -x0 * m], [0, m, -y0 * m]])
+            kadr = cv2.warpAffine(manba, M, (1920, 1080), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+            jarayon.stdin.write(kadr.tobytes())
+        else:
+            kadr = manba.transform((1920, 1080), Image.EXTENT, (x0, y0, x0 + bw, y0 + bh), Image.BILINEAR)
+            jarayon.stdin.write(kadr.tobytes())
+    jarayon.stdin.close()
+    if jarayon.wait() != 0:
+        raise RuntimeError(f"ffmpeg klip xatosi: {chiqish}")
+
+
+def _klip_ish(args):
+    klip(*args)
+    return args[3]
 
 
 def _srt_yol(yol):
@@ -95,7 +133,7 @@ def yig(a):
     T = round(OTISH * FPS)
     h = T // 2
     B = [round(s["boshi"] * FPS) for s in seg] + [jami]
-    yoq, klip_fayllar = [], []
+    yoq, klip_fayllar, vazifalar = [], [], []
     for i, s in enumerate(seg):
         manba = rasm_top(s["kod"], a.rasmlar)
         oxirgi = i == len(seg) - 1
@@ -116,8 +154,11 @@ def yig(a):
         chiq = os.path.join(ish, f"klip_{i:02}.mp4")
         print(f"[{i + 1}/{len(seg)}] {s['kod'] or '-':4} {harakat:9} {(oxiri - boshi) / FPS:6.1f}s  "
               f"{os.path.basename(manba)}")
-        klip(kadr, harakat, oxiri - boshi, chiq, a.tez)
+        vazifalar.append((kadr, harakat, oxiri - boshi, chiq, a.tez))
         klip_fayllar.append(chiq)
+    with ProcessPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) - 1)) as ijro:
+        for tayyor in ijro.map(_klip_ish, vazifalar):
+            print("  klip tayyor:", os.path.basename(tayyor))
 
     # Kliplarni crossfade bilan ulash: i-o'tish B[i] atrofida markazlashgan
     kirishlar, filtr, oldingi = [], [], "0:v"

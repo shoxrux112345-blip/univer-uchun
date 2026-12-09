@@ -49,9 +49,9 @@
 |---|---|---|---|
 | 1 | Claude | Mavzu tadqiqoti, skript, rasm buyruqlari, thumbnail, tavsif (videoda manba ko'rsatilmaydi) | 1 sessiya |
 | 2 | Siz | Skriptni o'qib, o'zgartirish so'raysiz | 15 daqiqa |
-| 3 | Siz | Ovoz: o'zingiz yozasiz yoki Gemini/Azure'da yaratasiz → `assets/NN/ovoz/` | 30–60 daqiqa |
-| 4 | Claude + siz | Claude Canva'da rasmlarni yaratadi, siz yuklab olasiz → `assets/NN/rasmlar/` | 20 daqiqa |
-| 5 | Claude | Slaydlar, rasmlarga zoom va harakat, ovoz, subtitr → tayyor MP4 va SRT | 1 sessiya |
+| 3 | Claude | Ovoz: `tools/ovoz` (Edge kalitsiz yoki Gemini) → `assets/NN/ovoz/`. Xohlasangiz o'z ovozingizni yozasiz | 2 daqiqa |
+| 4 | Claude | Canva AI'da rasmlarni yaratadi va o'zi yuklab oladi → `assets/NN/rasmlar/` | 10–20 daqiqa |
+| 5 | Claude | `tools/video`: slaydlar, silliq harakat, o'tishlar, ovoz, subtitr → tayyor MP4 va SRT | 5 daqiqa |
 | 6 | Siz | Ko'rib chiqasiz, YouTube'ga yuklaysiz, tavsifni qo'yasiz, SRT yuklaysiz | 20 daqiqa |
 | 7 | Claude | Shu videodan 3 ta Shorts kesadi (9:16) | 1 sessiya |
 
@@ -71,9 +71,18 @@
 - **Rasman ochiq:** Google AI obunalari (USD'da) va Azure bepul akkaunti O'zbekistonni qabul qiladi.
 - **Xorijiy karta ishlamasa:** mahalliy TTS servislari (Aisha, Muxlisa) so'mda to'lanadi.
 
-## 8. Avtomatlashtirish (keyingi qadam)
-Hozir ovoz va rasmlarni siz yaratib, menga yuborasiz. Ovozni ham men yaratishim uchun ikki narsa kerak:
-1. **API kaliti:** Gemini uchun aistudio.google.com'dan yoki Azure kaliti. Kalitni chatga yozmang, men xavfsiz forma ochaman.
-2. **Tarmoq ruxsati:** bu muhitdan Google va Microsoft ovoz serverlariga ulanish. Ruxsat so'rovini ham men yuboraman, siz tasdiqlaysiz.
+## 8. Avtomatlashtirish (ishlayapti)
+Skriptdan tayyor videogacha bo'lgan jarayon endi to'liq Claude tomonida:
 
-Shundan keyin skriptdan tayyor videogacha bo'lgan jarayonni bitta buyruq bilan bajarish mumkin bo'ladi.
+```bash
+# 1. Ovoz + subtitr (kalitsiz Edge; Gemini kaliti qo'shilgach: --backend gemini --ovoz Kore)
+python3 -m tools.ovoz.pipeline 04-skriptlar/01-suniy-intellekt-qanday-organadi.md \
+    --backend edge --ovoz uz-UZ-MadinaNeural --chiqish assets/01/ovoz
+# 2. Video
+python3 -m tools.video.montaj --ovoz assets/01/ovoz \
+    --rasmlar assets/01/rasmlar 04-skriptlar/01-slaydlar --chiqish assets/01/video.mp4
+```
+
+Batafsil: [`tools/ovoz/README.md`](../tools/ovoz/README.md) va [`tools/video/README.md`](../tools/video/README.md).
+
+**Ochiq qolgan qadam:** Gemini kaliti. Gemini ovozi Edge'dan jonliroq, chunki uslubni ("iliq, qiziquvchan hikoyachi") tushunadi. Kalitni qo'shish yo'riqnomasi [`tools/ovoz/README.md`](../tools/ovoz/README.md) da. Kalit faqat sizning Google hisobingizda yaratiladi, shuning uchun bu qadamni o'zingiz bajarasiz.

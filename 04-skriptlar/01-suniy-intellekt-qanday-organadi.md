@@ -106,6 +106,8 @@ deep navy blue background with subtle stars, warm yellow and teal accents, frien
 | V9 | Korpus diagrammasi | **Tayyor:** [`01-slaydlar/V9-korpus.png`](01-slaydlar/V9-korpus.png). Ranglar rang ko'rishda muammosi bor odamlar uchun tekshirilgan. Manba qatori yo'q |
 | V10 | Yakun | Telegram QR va logotip slayd sifatida chiziladi |
 
+**Tayyor rasmlar:** [`assets/01/rasmlar/`](../assets/01/rasmlar/) (Canva AI, 2720×1536). Video shu papkadan avtomatik yig'iladi: [`tools/video/README.md`](../tools/video/README.md).
+
 **Qayerda yaratiladi:** Canva AI (ulangan, sinovdan o'tdi) yoki Gemini. Rasmlarda matn bo'lmasligi kerak: o'zbekcha yozuvlarni AI ko'pincha xato yozadi, shuning uchun matnlarni Claude slayd ustiga alohida qo'yadi.
 
 ---

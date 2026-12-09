@@ -126,10 +126,14 @@ def yakuniy_karta(yol, kanal=None, telegram=None, keyingi=None):
 
 
 def moslash(kirish, chiqish):
-    """Rasmni 16:9 ga markazdan kesib, 1920x1080 ga keltiradi (cho'zmasdan)."""
+    """Rasmni 16:9 ga markazdan kesadi (cho'zmasdan). Katta rasm asl o'lchamida qoladi:
+    Ken Burns kattalashtirganda tiniqlik saqlanadi. 1920x1080 dan kichigi kattalashtiriladi."""
     im = Image.open(kirish).convert("RGB")
-    k = max(W / im.width, H / im.height)
-    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
-    x, y = (im.width - W) // 2, (im.height - H) // 2
-    im.crop((x, y, x + W, y + H)).save(chiqish)
+    eni = min(im.width, round(im.height * 16 / 9))
+    boyi = round(eni * 9 / 16)
+    x, y = (im.width - eni) // 2, (im.height - boyi) // 2
+    im = im.crop((x, y, x + eni, y + boyi))
+    if eni < W:
+        im = im.resize((W, H), Image.LANCZOS)
+    im.save(chiqish)
     return chiqish

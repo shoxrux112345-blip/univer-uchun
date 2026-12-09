@@ -1,4 +1,4 @@
-"""1-video uchun matnli slaydlar (1920x1080): V6 (keyingi so'zni taxmin qilish) va V9 (korpus tarkibi)."""
+"""1-video uchun matnli slaydlar (1920x1080): V6 (keyingi so'zni taxmin qilish), V8 (tillar farqi) va V9 (korpus tarkibi)."""
 from PIL import Image, ImageDraw, ImageFont
 import os, sys
 
@@ -63,8 +63,33 @@ def v6_taxmin(path):
     d.text((W // 2, 900), "Taxmin → Xato → Tuzatish", font=font("Inter-Bold.otf", 56), fill=(255, 200, 61), anchor="mm")
     img.save(path)
 
+def v8_tillar(path):
+    """Sifat ko'rinishi: model o'qigan matnlarning katta qismi ingliz tilida. Raqam yo'q, chunki
+    aniq nisbat modelga qarab farq qiladi; rasm faqat "ko'p va kam" farqini ko'rsatadi."""
+    img, d = background()
+    d.text((W // 2, 130), "Model qaysi tilda ko‘proq o‘qigan?", font=font("Inter-Bold.otf", 76), fill=TEXT, anchor="mm")
+    base, sheet_w, sheet_h, step = 900, 420, 26, 34
+
+    def stack(cx, n, col, edge):
+        for i in range(n):
+            y = base - (i + 1) * step
+            off = (8 if i % 2 else -8)
+            d.rounded_rectangle([cx - sheet_w // 2 + off, y, cx + sheet_w // 2 + off, y + sheet_h],
+                                radius=6, fill=col, outline=edge, width=2)
+        return base - n * step
+
+    top_en = stack(620, 19, (51, 140, 237), (24, 52, 92))      # #338ced: seriya rangi
+    top_uz = stack(1300, 2, (210, 142, 5), (24, 52, 92))       # #d28e05: urg'u rangi
+    lab = font("Inter-Bold.otf", 54)
+    d.text((620, base + 60), "Ingliz tilida", font=lab, fill=TEXT, anchor="mm")
+    d.text((1300, base + 60), "O‘zbek tilida", font=lab, fill=TEXT, anchor="mm")
+    d.text((1300, top_uz - 60), "juda kam", font=font("Inter-SemiBold.otf", 44), fill=TEXT2, anchor="mm")
+    d.line([(160, base + 4), (W - 160, base + 4)], fill=(60, 82, 118), width=3)
+    img.save(path)
+
 out = sys.argv[1] if len(sys.argv) > 1 else "."
 os.makedirs(out, exist_ok=True)
 v9_korpus(os.path.join(out, "V9-korpus.png"))
 v6_taxmin(os.path.join(out, "V6-taxmin.png"))
+v8_tillar(os.path.join(out, "V8-tillar.png"))
 print("saved to", out)
