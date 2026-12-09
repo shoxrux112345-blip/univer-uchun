@@ -25,7 +25,7 @@
 | Statistika tahlili, keyingi reja | Izohlarga javob, homiylar bilan gaplashish |
 
 ## Qoidalar
-1. Har bir fakt manba bilan. Manbalar tavsifda yoziladi.
+1. Har bir fakt manba bilan tekshiriladi. **Manbalar videoda ham, tavsifda ham ko'rsatilmaydi**, ular faqat skript faylida ichki foydalanish uchun saqlanadi.
 2. Har bir video yangi savolga javob beradi, shablon takrorlanmaydi (YouTube monetizatsiya qoidasi).
 3. AI ishlatilgani tavsifda ochiq yoziladi.
 4. Pullik post doim "reklama" deb belgilanadi.

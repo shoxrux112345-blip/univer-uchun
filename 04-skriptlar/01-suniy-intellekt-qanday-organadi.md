@@ -2,7 +2,7 @@
 
 - **Format:** uzun video, taxminan 7 daqiqa, ovoz ortida (yuz ko'rinmaydi), flat-vektor illyustratsiyalar
 - **Nega birinchi video shu:** mavzu hamma uchun qiziq (ChatGPT, Gemini'dan ko'pchilik foydalanadi). Bundan tashqari, noyabrda chiqqan 6 milliard so'zli o'zbek tili korpusi haqidagi yangilik mahalliy va dolzarb kirish beradi. Xorijiy kanallarda bunday mahalliy burchak yo'q.
-- **Faktlar tekshirilgan sana:** 2026-yil 9-dekabr. Manbalar oxirida.
+- **Faktlar tekshirilgan sana:** 2026-yil 9-dekabr. Manbalar oxirida, faqat ichki foydalanish uchun: **videoda manba ko'rsatilmaydi.**
 
 ---
 
@@ -78,7 +78,7 @@ Aynan shu uchun yangi o'zbek tili korpusi muhim. Uning eng katta qismi, taxminan
 
 Qisqacha: sun'iy intellekt qoidalarni yodlamaydi, misollardan o'rganadi. Uning miyasi milliardlab murvatdan iborat. Ular "taxmin, xato, tuzatish" usuli bilan to'g'rilanadi. O'zbekchani yaxshi bilishi uchun esa unga ko'proq o'zbekcha matn kerak.
 
-Aytgancha, bu videoni tayyorlashda ham sun'iy intellekt yordam berdi: rasmlar va matn qoralamasi SI yordamida, faktlar esa manbalar bilan tekshirildi.
+Aytgancha, bu videoni tayyorlashda ham sun'iy intellekt yordam berdi.
 
 Keyingi videoda sun'iy intellekt rasmni qanday chizishini ko'rsataman. Qanday mavzuni tushuntirib berishimni xohlaysiz? Izohda yozing. Qisqa faktlar va yangiliklar esa Telegram kanalimizda, havola tavsifda. Obuna bo'ling!
 
@@ -103,7 +103,7 @@ deep navy blue background with subtle stars, warm yellow and teal accents, frien
 | V6 | Misol | **Tayyor:** [`01-slaydlar/V6-taxmin.png`](01-slaydlar/V6-taxmin.png). Bu slayd AI rasm emas, chunki o'zbekcha matnni AI noto'g'ri yozadi |
 | V7 | Chat | A friendly chat window on a laptop screen with message bubbles appearing one by one, sparkles |
 | V8 | Tillar farqi | Two piles of documents side by side: one enormous mountain, one small pile, a small person comparing them |
-| V9 | Korpus diagrammasi | **Tayyor:** [`01-slaydlar/V9-korpus.png`](01-slaydlar/V9-korpus.png). Ranglar rang ko'rishda muammosi bor odamlar uchun tekshirilgan |
+| V9 | Korpus diagrammasi | **Tayyor:** [`01-slaydlar/V9-korpus.png`](01-slaydlar/V9-korpus.png). Ranglar rang ko'rishda muammosi bor odamlar uchun tekshirilgan. Manba qatori yo'q |
 | V10 | Yakun | Telegram QR va logotip slayd sifatida chiziladi |
 
 **Qayerda yaratiladi:** Canva AI (ulangan, sinovdan o'tdi) yoki Gemini. Rasmlarda matn bo'lmasligi kerak: o'zbekcha yozuvlarni AI ko'pincha xato yozadi, shuning uchun matnlarni Claude slayd ustiga alohida qo'yadi.
@@ -141,11 +141,7 @@ Sun'iy intellekt qanday o'rganadi? Nega ChatGPT va Gemini o'zbekchada ko'proq xa
 5:20 Nega o'zbek tilida yomonroq?
 6:30 Xulosa
 
-🔎 Manbalar:
-O'zbek tili korpusi (Hugging Face, ochiq litsenziya): spot.uz/oz/2026/11/20/uzbek-language-corpus
-Korpus tarkibi: uz.kursiv.media
-
-ℹ️ Video tayyorlashda sun'iy intellekt vositalaridan foydalanildi (rasmlar, ovoz, matn qoralamasi). Faktlar manbalar bilan tekshirildi.
+ℹ️ Video tayyorlashda sun'iy intellekt vositalaridan foydalanildi.
 
 #suniyintellekt #ChatGPT #Gemini #ilmfan #texnologiya #ozbektilida
 ```

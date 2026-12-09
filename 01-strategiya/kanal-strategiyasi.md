@@ -43,7 +43,7 @@ Bulardan pastda kichik va tashlab ketilgan kanallar ko'p. Telegramdagi "Texnolog
 
 **Bizning himoyamiz:**
 - Har bir video yangi savol, yangi tadqiqot va yangi vizual bilan tayyorlanadi. Takrorlanadigan narsa faqat uslub, mazmun takrorlanmaydi.
-- Faktlar manbalar bilan beriladi, manbalar tavsifda yoziladi.
+- Faktlar manbalar bilan tekshiriladi. Manbalar videoda ko'rsatilmaydi, ular ichki faylda saqlanadi.
 - Inson tanasi mavzusida faqat ilmiy tushuntirish beriladi, tibbiy maslahat berilmaydi. AI "shifokor" personaji ishlatilmaydi.
 - Ovoz: imkon bo'lsa sizning ovozingiz. Gemini ovozi ishlatilsa ham, mazmun va tahrir sizniki bo'ladi.
 - **"Altered or synthetic content" belgisi:** faqat realistik AI kontent uchun majburiy (haqiqiy odam yoki joyga o'xshash kadrlar). Flat-vektor illyustratsiyalar uchun shart emas. Realistik AI video ishlatsak, belgini qo'yamiz. Belgi ko'rishlar soniga ham, daromadga ham ta'sir qilmaydi, belgilamaslik uchun esa jazo bor.

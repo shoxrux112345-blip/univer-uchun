@@ -47,7 +47,7 @@
 
 | # | Kim | Nima qiladi | Vaqt |
 |---|---|---|---|
-| 1 | Claude | Mavzu tadqiqoti, skript, rasm buyruqlari, thumbnail, tavsif | 1 sessiya |
+| 1 | Claude | Mavzu tadqiqoti, skript, rasm buyruqlari, thumbnail, tavsif (videoda manba ko'rsatilmaydi) | 1 sessiya |
 | 2 | Siz | Skriptni o'qib, o'zgartirish so'raysiz | 15 daqiqa |
 | 3 | Siz | Ovoz: o'zingiz yozasiz yoki Gemini/Azure'da yaratasiz → `assets/NN/ovoz/` | 30–60 daqiqa |
 | 4 | Claude + siz | Claude Canva'da rasmlarni yaratadi, siz yuklab olasiz → `assets/NN/rasmlar/` | 20 daqiqa |

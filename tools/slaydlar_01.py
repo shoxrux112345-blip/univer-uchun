@@ -43,8 +43,6 @@ def v9_korpus(path):
         d.text((base_x + length + 28, y + 9), f"{val:.2f}".replace(".", ","), font=value_f, fill=TEXT)
     d.text((base_x + 2, top + step * len(rows) + 4),
            "Milliy kutubxona: umumiy hajmning 30%", font=font("Inter-SemiBold.otf", 38), fill=TEXT2)
-    d.text((120, 1018), "Manba: o‘zbek tili korpusi v1.3 (Hugging Face, ODC-By); kursiv.media, talimxabarlari.uz. "
-           "“Boshqa manbalar” umumiy 6,06 mlrd dan hisoblangan.", font=font("Inter-Regular.otf", 26), fill=TEXT2)
     img.save(path)
 
 def v6_taxmin(path):
