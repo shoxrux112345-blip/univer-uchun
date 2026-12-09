@@ -12,7 +12,10 @@
 | [`04-skriptlar/`](04-skriptlar/) | Tayyor video skriptlari, thumbnail, tavsif, teglar, rasm va ovoz buyruqlari |
 | [`reports/`](reports/) | To'liq tadqiqot hisoboti (manbalar bilan) |
 | [`research_notes/`](research_notes/) | Tadqiqotning xom eslatmalari |
+| [`tools/ovoz/`](tools/ovoz/) | Skriptdan tabiiy ovoz va subtitr: raqamlarni so'zga aylantirish, pauzalar, mastering (-14 LUFS) |
+| [`tools/video/`](tools/video/) | Ovoz, rasmlar va slaydlardan tayyor MP4: silliq harakat, o'tishlar, yakuniy kadr |
 | [`tools/`](tools/) | Thumbnail va slaydlarni yaratadigan skriptlar |
+| [`assets/01/`](assets/01/) | 1-video materiallari: rasmlar, subtitr, vaqtlar (katta media fayllar gitda saqlanmaydi) |
 | [`arxiv/`](arxiv/) | Rad etilgan grant varianti (ma'lumot uchun saqlangan) |
 
 ## Ish taqsimoti
@@ -20,8 +23,8 @@
 | Claude | Siz |
 |---|---|
 | Tadqiqot, faktlarni tekshirish, skriptlar | Skriptni o'qib, fikr bildirish |
-| Rasm va ovoz uchun buyruqlar (Canva, Gemini) | Ovoz yozish yoki Gemini'da yaratish, Canva'da rasmlarni yuklab olish |
-| Thumbnail, slaydlar, subtitr, video yig'ish | YouTube va Telegramga yuklash |
+| Ovoz (Edge, Gemini kaliti qo'shilgach Gemini), rasmlar (Canva AI) | Ovozni tanlash, Gemini kalitini bir marta qo'shish |
+| Thumbnail, slaydlar, subtitr, video yig'ish | Videoni ko'rib chiqish, YouTube va Telegramga yuklash |
 | Statistika tahlili, keyingi reja | Izohlarga javob, homiylar bilan gaplashish |
 
 ## Qoidalar
