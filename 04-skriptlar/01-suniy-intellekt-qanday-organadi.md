@@ -174,7 +174,7 @@ Matn maydoniga faqat ovozda o'qiladigan matnni qo'ying: `[EKRAN: ...]` qatorlari
 ```
 ChatGPT inglizchada aniq javob beradi, o'zbekchada esa ba'zan g'alati xato qiladi. Nega? Sun'iy intellekt qanday o'rganishini oddiy tilda, misollar bilan tushuntiramiz: neyron tarmoq, milliardlab "murvat", taxmin va tuzatish. Oxirida 6 milliard so'zli o'zbek tili korpusi bu muammoni qanday hal qilishini bilib olasiz.
 
-📌 Qisqa ilmiy faktlar va yangiliklar: [TELEGRAM HAVOLA]
+📌 Qisqa ilmiy faktlar va yangiliklar: t.me/negavaqanday
 
 ⏱ Bo'limlar:
 0:00 ChatGPT nega o'zbekchada xato qiladi?
@@ -185,9 +185,9 @@ ChatGPT inglizchada aniq javob beradi, o'zbekchada esa ba'zan g'alati xato qilad
 3:21 Nega o'zbek tilida yomonroq?
 4:07 Xulosa
 
-ℹ️ Video tayyorlashda sun'iy intellekt vositalaridan foydalanildi.
+ℹ️ Video tayyorlashda sun'iy intellekt vositalaridan foydalanildi. Faktlar manbalar bilan tekshirildi.
 
-#suniyintellekt #ChatGPT #Gemini #ilmfan #texnologiya #ozbektilida
+#suniyintellekt #ChatGPT #ilmfan #ozbektilida #negavaqanday
 ```
 
 ## Teglar
