@@ -13,6 +13,8 @@ Bitta buyruq skript faylini o'qiydi va tayyor ovoz (`ovoz.wav`), subtitr (`subti
 | 5. Mastering | EQ (loyqalikni olib tashlash, aniqlik qo'shish), de-esser, yengil kompressor | Studiya mikrofonidagidek toza ovoz |
 | 6. Ovoz balandligi | Ikki bosqichli o'lchov bilan aniq -14 LUFS, cho'qqi -1,5 dB dan oshmaydi | YouTube standarti |
 | 7. Musiqa (ixtiyoriy) | Gapirganda musiqa avtomatik pasayadi | Ovozga xalaqit bermaydi |
+| 8. Jonli ohang (Edge) | Har gap alohida o'qiladi: tezlik ±3%, ohang ±2 Hz, savollar biroz balandroq, paragraf oxiri sekinroq. Gaplar orasidagi pauza 0,35–0,6 s, har xil | Edge'ning o'zi hamma gapni bir xil ritmda va bir xil ~0,95 s pauza bilan o'qiydi, sun'iylik asosan shundan bilinadi |
+| 9. Iliq ishlov (Edge) | MP3 shitirlashini kesish, "metall" o'rta chastotalarni pasaytirish, iliqlik va juda kichik xona akustikasi (`--zanjir iliq`, Edge uchun sukut) | Siqilgan neyron ovozning "raqamli" tusini yumshatadi |
 
 ## Buyruqlar (repozitoriy ildizidan)
 

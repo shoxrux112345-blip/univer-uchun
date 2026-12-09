@@ -45,7 +45,7 @@ def bolaklar(bolimlar, bolim_boyicha: bool):
     return natija
 
 
-def namuna(bolimlar, backend, ovozlar, chiqish):
+def namuna(bolimlar, backend, ovozlar, chiqish, zanjir="standart"):
     """Bir xil paragrafni turli ovozlarda yaratadi: quloq bilan tanlash uchun."""
     matn = bolimlar[0].paragraflar[0].oqiladi
     os.makedirs(chiqish, exist_ok=True)
@@ -55,7 +55,7 @@ def namuna(bolimlar, backend, ovozlar, chiqish):
         print(f"→ {ov}")
         tts.BACKENDLAR[backend](matn, xom, ovoz=ov)
         ishlov.jimlikni_kesish(xom, xom + ".kes.wav")
-        ishlov.mastering(xom + ".kes.wav", tayyor)
+        ishlov.mastering(xom + ".kes.wav", tayyor, zanjir=zanjir)
         os.remove(xom + ".kes.wav")
     print(f"Namunalar: {chiqish}/namuna_*.wav")
 
@@ -64,8 +64,10 @@ def ishga_tushir(a):
     bolimlar = skriptni_oqish(a.skript)
     if not bolimlar:
         sys.exit("Skriptda '## Skript' bo'limi topilmadi.")
+    if a.zanjir is None:   # siqilgan Edge ovoziga "iliq" ishlov, qolganlariga standart
+        a.zanjir = "iliq" if a.backend == "edge" else "standart"
     if a.namuna:
-        return namuna(bolimlar, a.backend, a.namuna.split(","), a.chiqish)
+        return namuna(bolimlar, a.backend, a.namuna.split(","), a.chiqish, a.zanjir)
 
     xom_papka = os.path.join(a.chiqish, "xom")
     ish = os.path.join(a.chiqish, "_ish")
@@ -119,7 +121,7 @@ def ishga_tushir(a):
     ulangan = os.path.join(ish, "ulangan.wav")
     ishlov.ulash(fayllar, ulangan)
     yakuniy = os.path.join(a.chiqish, "ovoz.wav")
-    ishlov.mastering(ulangan, yakuniy)
+    ishlov.mastering(ulangan, yakuniy, zanjir=a.zanjir)
     if a.musiqa:
         ishlov.musiqa_bilan(yakuniy, a.musiqa, os.path.join(a.chiqish, "ovoz_musiqa.wav"))
     subtitr.srt_yozish(yozuvlar, os.path.join(a.chiqish, "subtitr.srt"))
@@ -140,6 +142,7 @@ def main():
     p.add_argument("--namuna", help="Ovozlarni solishtirish: vergul bilan ovoz nomlari")
     p.add_argument("--qayta", action="store_true", help="Keshni e'tiborsiz qoldirib qayta yaratish")
     p.add_argument("--urug", type=int, default=7, help="Pauzalar uchun tasodifiylik urug'i")
+    p.add_argument("--zanjir", choices=["standart", "iliq"], help="Mastering: standart yoki iliq (Edge uchun sukut)")
     ishga_tushir(p.parse_args())
 
 

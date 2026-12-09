@@ -71,8 +71,24 @@ MASTER_ZANJIR = ",".join([
 ])
 
 
-def mastering(kirish, chiqish, lufs=-14.0, tp=-1.5):
+# Siqilgan (MP3) neyron TTS uchun: "metall" va raqamli tiniqlikni yumshatadi, iliqlik va juda kichik
+# xona akustikasini qo'shadi. Edge ovozlari uchun sukut bo'yicha shu ishlatiladi.
+ILIQ_ZANJIR = ",".join([
+    "highpass=f=70",
+    "lowpass=f=11500",                                 # past bitreytli MP3 ning "shitirlash" artefaktlari
+    "equalizer=f=170:t=q:w=1.0:g=1.8",                 # iliqlik: ovoz "tanasi"
+    "equalizer=f=2700:t=q:w=1.4:g=-1.6",               # "metall", qattiq o'rta chastotalar
+    "equalizer=f=6000:t=q:w=1.5:g=-1.2",               # raqamli o'tkirlik
+    "deesser=i=0.3:m=0.5:f=0.5:s=o",
+    "acompressor=threshold=-22dB:ratio=2.2:attack=12:release=200:makeup=2:knee=6",
+    "aecho=1.0:0.9:13|23|37:0.05|0.035|0.02",          # juda kichik xona: "vakuumdagi" quruqlikni yo'qotadi
+])
+ZANJIRLAR = {"standart": MASTER_ZANJIR, "iliq": ILIQ_ZANJIR}
+
+
+def mastering(kirish, chiqish, lufs=-14.0, tp=-1.5, zanjir="standart"):
     """Ikki bosqichli loudnorm: avval o'lchaydi, keyin aniq -14 LUFS ga keltiradi."""
+    MASTER_ZANJIR = ZANJIRLAR.get(zanjir, zanjir)
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", kirish, "-af",
                         f"{MASTER_ZANJIR},loudnorm=I={lufs}:TP={tp}:LRA=11:print_format=json",
                         "-f", "null", "-"], capture_output=True, text=True, check=True)

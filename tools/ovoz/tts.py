@@ -104,29 +104,62 @@ def azure(matn, yol, ovoz="uz-UZ-SardorNeural", tezlik="-4%", balandlik="+0%"):
 
 
 # ---------------------------------------------------------------- Edge (kalitsiz)
-def edge(matn, yol, ovoz="uz-UZ-MadinaNeural", tezlik="-5%", balandlik="+0Hz"):
-    """Microsoft Edge "ovozli o'qish" xizmati: kalit kerak emas, o'zbekcha Madina va Sardor.
-    Sifati Azure bilan bir xil neyron ovoz, lekin 48 kbit/s MP3 keladi. Rasmiy API emas:
-    qoralama va namunalar uchun qulay, yakuniy video uchun Gemini yoki Azure afzal."""
+def _edge_bitta(matn, mp3, ovoz, tezlik, balandlik):
     import asyncio
     import edge_tts
     proksi = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
-    mp3 = yol + ".mp3"
 
     async def _ish():
-        await edge_tts.Communicate(matn, ovoz, rate=tezlik, pitch=balandlik, proxy=proksi).save(mp3)
+        await edge_tts.Communicate(matn, ovoz, rate=f"{tezlik:+d}%", pitch=f"{balandlik:+d}Hz",
+                                   proxy=proksi).save(mp3)
 
     for urinish in range(4):
         try:
-            asyncio.run(_ish())
-            break
+            return asyncio.run(_ish())
         except Exception as e:  # tarmoq uzilishi: biroz kutib qayta urinish
             if urinish == 3:
                 raise
             print(f"  edge: {e.__class__.__name__}, qayta urinish...")
             time.sleep(2 * (urinish + 1))
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-ar", "24000", "-ac", "1", yol], check=True)
-    os.remove(mp3)
+
+
+def edge(matn, yol, ovoz="uz-UZ-MadinaNeural", tezlik=-5, balandlik=0, jonli=True):
+    """Microsoft Edge "ovozli o'qish" xizmati: kalit kerak emas, o'zbekcha Madina va Sardor.
+    Rasmiy API emas: qoralama va namunalar uchun qulay, yakuniy video uchun Gemini yoki Azure afzal.
+
+    jonli=True: har gap alohida, biroz boshqa tezlik va ohangda o'qiladi, gaplar orasidagi pauza
+    ham har xil. Odam hech qachon hamma gapni bir xil ritmda aytmaydi, TTS esa aytadi: sun'iylik
+    asosan shundan bilinadi."""
+    import random, zlib
+    from .ishlov import jimlikni_kesish, SR
+    from .matn import gaplarga_bolish
+    gaplar = (gaplarga_bolish(matn) if jonli else [matn]) or [matn]
+    rng = random.Random(zlib.crc32(matn.encode("utf-8")))   # bir xil matn: bir xil natija
+    qismlar = []
+    for i, g in enumerate(gaplar):
+        t, b = tezlik, balandlik
+        if jonli:
+            t += rng.randint(-3, 3)
+            b += rng.randint(-2, 2)
+            if g.rstrip().endswith("?"):
+                b += 2                       # savol biroz balandroq
+            if len(gaplar) > 1 and i == len(gaplar) - 1:
+                t -= 2                       # paragraf oxiri biroz sekinroq
+        mp3, wav = f"{yol}.{i:02}.mp3", f"{yol}.{i:02}.wav"
+        _edge_bitta(g, mp3, ovoz, t, b)
+        jimlikni_kesish(mp3, wav)
+        os.remove(mp3)
+        with wave.open(wav) as w:
+            qismlar.append(w.readframes(w.getnframes()))
+        os.remove(wav)
+        if i < len(gaplar) - 1:
+            pauza = rng.uniform(0.34, 0.62) + (0.1 if g.rstrip()[-1:] in "?!" else 0)
+            qismlar.append(b"\x00\x00" * int(SR * pauza))
+    with wave.open(yol, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(b"".join(qismlar))
 
 
 # ---------------------------------------------------------------- Oflayn sinov

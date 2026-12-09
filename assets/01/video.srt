@@ -1,0 +1,367 @@
+1
+00:00:00,335 --> 00:00:05,917
+Noyabr oyida O'zbekiston sun'iy intellekt
+uchun juda katta "kutubxona" ochdi:
+
+2
+00:00:05,957 --> 00:00:09,641
+6 milliard so'zdan iborat o'zbekcha
+matnlar bazasi.
+
+3
+00:00:09,681 --> 00:00:12,400
+Bu taxminan 60 ming qalin kitob degani.
+
+4
+00:00:12,440 --> 00:00:16,042
+Nega sun'iy intellektga buncha ko'p kitob
+kerak?
+
+5
+00:00:16,082 --> 00:00:19,678
+Chunki u xuddi odamga o'xshab o'qib
+o'rganadi.
+
+6
+00:00:19,718 --> 00:00:22,050
+Faqat boshqacha usulda.
+
+7
+00:00:22,090 --> 00:00:27,848
+Bugun 7 daqiqada sun'iy intellekt qanday
+o'rganishini oddiy tilda tushuntiraman.
+
+8
+00:00:27,888 --> 00:00:33,009
+Oxirida esa nega u o'zbekchada ingliz
+tilidagidan ko'ra ko'proq xato qilishini
+
+9
+00:00:33,049 --> 00:00:33,869
+bilib olasiz.
+
+10
+00:00:34,909 --> 00:00:37,356
+Avval oddiy dasturni olaylik.
+
+11
+00:00:37,396 --> 00:00:41,317
+Kalkulyatorga "ikki qo'shuv ikki"
+desangiz, u to'rt deydi,
+
+12
+00:00:41,357 --> 00:00:45,073
+chunki dasturchi unga qo'shish qoidasini
+yozib qo'ygan.
+
+13
+00:00:45,113 --> 00:00:47,443
+Har bir qoidani odam yozadi.
+
+14
+00:00:48,153 --> 00:00:53,897
+Endi kompyuterga rasmdagi mushukni
+tanishni o'rgatmoqchisiz, deylik.
+
+15
+00:00:53,937 --> 00:00:57,737
+Mushukning qoidasini qanday yozasiz?
+
+16
+00:00:57,777 --> 00:00:59,183
+"Ikki qulog'i bor"?
+
+17
+00:00:59,223 --> 00:01:02,187
+Itning ham ikki qulog'i bor.
+
+18
+00:01:02,227 --> 00:01:03,292
+"Mo'ylovi bor"?
+
+19
+00:01:03,332 --> 00:01:06,354
+Ba'zi rasmlarda mo'ylov ko'rinmaydi.
+
+20
+00:01:06,394 --> 00:01:07,931
+Qoidalarni yozib tugatib bo'lmaydi.
+
+21
+00:01:08,525 --> 00:01:13,571
+Sun'iy intellekt boshqa yo'ldan boradi:
+unga qoida emas, misollar beriladi.
+
+22
+00:01:13,611 --> 00:01:16,850
+Minglab mushuk va minglab boshqa rasmlar.
+
+23
+00:01:16,890 --> 00:01:18,333
+U farqni o'zi topadi.
+
+24
+00:01:18,373 --> 00:01:24,120
+Xuddi kichkina bolaga o'xshab: bolaga hech
+kim mushukning ta'rifini o'qib bermaydi,
+
+25
+00:01:24,160 --> 00:01:26,352
+u shunchaki ko'p mushuk ko'radi.
+
+26
+00:01:27,469 --> 00:01:31,069
+Sun'iy intellektning "miyasi" neyron
+tarmoq deb ataladi.
+
+27
+00:01:31,109 --> 00:01:33,966
+Uni bir-biriga ulangan juda ko'p nuqtalar,
+
+28
+00:01:34,006 --> 00:01:36,932
+ya'ni sun'iy neyronlar deb tasavvur
+qiling.
+
+29
+00:01:36,972 --> 00:01:42,718
+Har bir ulanishda kichkina murvat bor,
+xuddi radioning ovoz murvatiga o'xshash.
+
+30
+00:01:42,758 --> 00:01:46,125
+Murvat burilsa, signal kuchayadi yoki
+susayadi.
+
+31
+00:01:46,778 --> 00:01:51,123
+Zamonaviy katta modellarda bunday
+murvatlar milliardlab bo'ladi.
+
+32
+00:01:51,163 --> 00:01:53,942
+Ularni parametrlar deyishadi.
+
+33
+00:01:53,982 --> 00:01:57,067
+Boshida murvatlar tasodifiy holatda
+turadi,
+
+34
+00:01:57,107 --> 00:02:00,119
+shuning uchun model hech narsani bilmaydi.
+
+35
+00:02:00,159 --> 00:02:05,305
+O'rganish degani esa shu milliardlab
+murvatni to'g'ri holatga keltirish degani.
+
+36
+00:02:06,327 --> 00:02:08,558
+Murvatlar qanday to'g'rilanadi?
+
+37
+00:02:08,598 --> 00:02:12,792
+Uch qadam bilan, va bu qadamlar
+milliardlab marta takrorlanadi.
+
+38
+00:02:13,473 --> 00:02:15,400
+Birinchi qadam: taxmin.
+
+39
+00:02:15,440 --> 00:02:17,805
+Modelga gap beriladi, masalan:
+
+40
+00:02:17,845 --> 00:02:23,015
+"Toshkent O'zbekistonning..." Model
+keyingi so'zni taxmin qiladi.
+
+41
+00:02:23,055 --> 00:02:26,826
+Boshida u bema'ni so'z aytishi mumkin,
+masalan "olmasi".
+
+42
+00:02:27,413 --> 00:02:29,332
+Ikkinchi qadam: xato.
+
+43
+00:02:29,372 --> 00:02:32,850
+To'g'ri javob matnda yozilgan, u
+"poytaxti".
+
+44
+00:02:32,890 --> 00:02:36,193
+Dastur model qanchalik adashganini
+hisoblaydi.
+
+45
+00:02:36,860 --> 00:02:38,811
+Uchinchi qadam: tuzatish.
+
+46
+00:02:38,851 --> 00:02:44,257
+Murvatlar biroz buriladi, shunda keyingi
+safar to'g'ri javob ehtimoli oshadi.
+
+47
+00:02:44,297 --> 00:02:46,859
+Har bir burilish juda kichik.
+
+48
+00:02:46,899 --> 00:02:52,251
+Lekin bu jarayon trillionlab so'z bo'lagi
+ustida takrorlangandan keyin model tilni,
+
+49
+00:02:52,291 --> 00:02:55,499
+faktlarni, hatto mantiqni ham "tushuna"
+boshlaydi.
+
+50
+00:02:56,523 --> 00:02:57,006
+ChatGPT,
+
+51
+00:02:57,046 --> 00:03:02,235
+Gemini yoki Claude bilan gaplashganingizda
+ichkarida xuddi shu narsa yuz beradi:
+
+52
+00:03:02,275 --> 00:03:07,007
+model sizning savolingizdan keyin eng mos
+keladigan so'zni taxmin qiladi,
+
+53
+00:03:07,047 --> 00:03:09,426
+keyin yana bittasini, yana bittasini.
+
+54
+00:03:09,466 --> 00:03:12,903
+Shu sababli javob ekranda so'zma-so'z
+paydo bo'ladi.
+
+55
+00:03:13,501 --> 00:03:17,545
+Lekin muhim narsa bor: model "eng
+ehtimolli" so'zni tanlaydi,
+
+56
+00:03:17,585 --> 00:03:19,286
+"eng to'g'ri" so'zni emas.
+
+57
+00:03:19,326 --> 00:03:23,602
+Shuning uchun u ba'zan ishonch bilan
+noto'g'ri gap aytadi.
+
+58
+00:03:23,642 --> 00:03:26,410
+Buni "gallyutsinatsiya" deyishadi.
+
+59
+00:03:26,450 --> 00:03:31,185
+Shu sababli sun'iy intellekt aytgan muhim
+faktlarni har doim tekshiring.
+
+60
+00:03:32,280 --> 00:03:37,140
+Endi asosiy savol: nega sun'iy intellekt
+o'zbekchada ko'proq xato qiladi?
+
+61
+00:03:37,180 --> 00:03:42,308
+Javob oddiy: u o'qigan matnlarning juda
+katta qismi ingliz tilida.
+
+62
+00:03:42,348 --> 00:03:45,168
+Internetda o'zbekcha matn kam.
+
+63
+00:03:45,208 --> 00:03:48,406
+Model qancha kam o'qisa, shuncha kam
+o'rganadi.
+
+64
+00:03:49,151 --> 00:03:52,336
+Aynan shu uchun yangi o'zbek tili korpusi
+muhim.
+
+65
+00:03:52,376 --> 00:03:58,575
+Uning eng katta qismi, taxminan 30 foizi,
+Milliy kutubxona materiallari:
+
+66
+00:03:58,615 --> 00:04:01,002
+1 milliard 830 million so'z.
+
+67
+00:04:01,042 --> 00:04:05,622
+Qolgani kitoblar, internet sahifalari va
+arxiv hujjatlari.
+
+68
+00:04:05,662 --> 00:04:09,919
+Baza ochiq litsenziya bilan Hugging Face
+saytida e'lon qilingan,
+
+69
+00:04:09,959 --> 00:04:15,022
+ya'ni dunyodagi sun'iy intellekt ishlab
+chiquvchilari undan foydalana oladi.
+
+70
+00:04:15,062 --> 00:04:20,128
+Qancha ko'p model bu matnlarni o'qisa,
+ular o'zbekchani shuncha yaxshi tushunadi.
+
+71
+00:04:21,163 --> 00:04:26,118
+Qisqacha: sun'iy intellekt qoidalarni
+yodlamaydi, misollardan o'rganadi.
+
+72
+00:04:26,158 --> 00:04:29,747
+Uning miyasi milliardlab murvatdan iborat.
+
+73
+00:04:29,787 --> 00:04:34,031
+Ular "taxmin, xato, tuzatish" usuli bilan
+to'g'rilanadi.
+
+74
+00:04:34,071 --> 00:04:38,598
+O'zbekchani yaxshi bilishi uchun esa unga
+ko'proq o'zbekcha matn kerak.
+
+75
+00:04:39,223 --> 00:04:43,393
+Aytgancha, bu videoni tayyorlashda ham
+sun'iy intellekt yordam berdi.
+
+76
+00:04:44,098 --> 00:04:49,564
+Keyingi videoda sun'iy intellekt rasmni
+qanday chizishini ko'rsataman.
+
+77
+00:04:49,604 --> 00:04:53,340
+Qanday mavzuni tushuntirib berishimni
+xohlaysiz?
+
+78
+00:04:53,380 --> 00:04:54,341
+Izohda yozing.
+
+79
+00:04:54,381 --> 00:04:59,802
+Qisqa faktlar va yangiliklar esa Telegram
+kanalimizda, havola tavsifda.
+
+80
+00:04:59,842 --> 00:05:01,127
+Obuna bo'ling!
