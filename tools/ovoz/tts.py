@@ -1,4 +1,4 @@
-"""Matnni ovozga aylantirish (TTS): Gemini, Azure va oflayn sinov.
+"""Matnni ovozga aylantirish (TTS): Gemini, Edge (kalitsiz), Azure va oflayn sinov.
 
 API kalitlari:
 - Bu bulut muhitida kalit tarmoq proksisi orqali avtomatik qo'shiladi, kodda kalit saqlanmaydi.
@@ -103,6 +103,32 @@ def azure(matn, yol, ovoz="uz-UZ-SardorNeural", tezlik="-4%", balandlik="+0%"):
         f.write(javob)
 
 
+# ---------------------------------------------------------------- Edge (kalitsiz)
+def edge(matn, yol, ovoz="uz-UZ-MadinaNeural", tezlik="-5%", balandlik="+0Hz"):
+    """Microsoft Edge "ovozli o'qish" xizmati: kalit kerak emas, o'zbekcha Madina va Sardor.
+    Sifati Azure bilan bir xil neyron ovoz, lekin 48 kbit/s MP3 keladi. Rasmiy API emas:
+    qoralama va namunalar uchun qulay, yakuniy video uchun Gemini yoki Azure afzal."""
+    import asyncio
+    import edge_tts
+    proksi = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+    mp3 = yol + ".mp3"
+
+    async def _ish():
+        await edge_tts.Communicate(matn, ovoz, rate=tezlik, pitch=balandlik, proxy=proksi).save(mp3)
+
+    for urinish in range(4):
+        try:
+            asyncio.run(_ish())
+            break
+        except Exception as e:  # tarmoq uzilishi: biroz kutib qayta urinish
+            if urinish == 3:
+                raise
+            print(f"  edge: {e.__class__.__name__}, qayta urinish...")
+            time.sleep(2 * (urinish + 1))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-ar", "24000", "-ac", "1", yol], check=True)
+    os.remove(mp3)
+
+
 # ---------------------------------------------------------------- Oflayn sinov
 def sinov(matn, yol, **_):
     """Internet va kalitsiz dasturni sinash uchun: nutqqa o'xshash ritmli signal.
@@ -119,4 +145,4 @@ def sinov(matn, yol, **_):
                     "-map", "[o]", "-ac", "1", yol], check=True)
 
 
-BACKENDLAR = {"gemini": gemini, "azure": azure, "sinov": sinov}
+BACKENDLAR = {"gemini": gemini, "edge": edge, "azure": azure, "sinov": sinov}

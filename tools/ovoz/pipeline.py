@@ -19,7 +19,7 @@ Natija (--chiqish papkasida):
     ovoz.wav        -- mastering qilingan yakuniy ovoz (48 kHz, -14 LUFS)
     ovoz_musiqa.wav -- fon musiqasi bilan (agar --musiqa berilgan bo'lsa)
     subtitr.srt     -- YouTube'ga yuklash uchun subtitr
-    vaqtlar.json    -- bo'lim va paragraflar vaqti (video yig'ish uchun)
+    vaqtlar.json    -- bo'laklar va paragraflar vaqti, vizual kodlari (tools/video/montaj.py uchun)
     xom/            -- TTS'dan kelgan xom bo'laklar (kesh: qayta ishga tushirsangiz, qayta so'ralmaydi)
 """
 import argparse, json, os, random, sys
@@ -36,10 +36,12 @@ def bolaklar(bolimlar, bolim_boyicha: bool):
         if bolim_boyicha:
             gaplar = [g for p in b.paragraflar for g in p.gaplar]
             natija.append({"bolim": bi, "sarlavha": b.sarlavha, "gaplar": gaplar,
+                           "paragraflar": list(enumerate(b.paragraflar)),
                            "matn": " ".join(p.oqiladi for p in b.paragraflar)})
         else:
-            for p in b.paragraflar:
-                natija.append({"bolim": bi, "sarlavha": b.sarlavha, "gaplar": p.gaplar, "matn": p.oqiladi})
+            for pi, p in enumerate(b.paragraflar):
+                natija.append({"bolim": bi, "sarlavha": b.sarlavha, "gaplar": p.gaplar,
+                               "paragraflar": [(pi, p)], "matn": p.oqiladi})
     return natija
 
 
@@ -73,7 +75,7 @@ def ishga_tushir(a):
     royxat = bolaklar(bolimlar, a.bolim_boyicha)
     print(f"{len(royxat)} ta bo'lak, {sum(len(r['matn']) for r in royxat)} belgi")
 
-    fayllar, yozuvlar, vaqtlar, t = [], [], [], 0.0
+    fayllar, yozuvlar, vaqtlar, paragraf_vaqtlari, t = [], [], [], [], 0.0
     p0 = os.path.join(ish, "p_boshi.wav")
     ishlov.pauza(ishlov.tabiiy_pauza("boshlanish", rng), p0)
     fayllar.append(p0)
@@ -94,6 +96,14 @@ def ishga_tushir(a):
         pauzalar = ishlov.jimliklar(kes)
         gap_vaqt = subtitr.gap_vaqtlari([g[1] for g in r["gaplar"]], t, dav, pauzalar)
         yozuvlar += [(b, o, g[0]) for (b, o), g in zip(gap_vaqt, r["gaplar"])]
+        k = 0  # paragraf chegaralari: birinchi gapning boshi, oxirgi gapning oxiri
+        for pi, p in r["paragraflar"]:
+            n = len(p.gaplar)
+            paragraf_vaqtlari.append({"bolim": r["bolim"], "paragraf": pi, "sarlavha": r["sarlavha"],
+                                      "vizual": p.vizual, "ekran": p.ekran,
+                                      "boshi": round(gap_vaqt[k][0], 3),
+                                      "oxiri": round(gap_vaqt[k + n - 1][1], 3)})
+            k += n
         vaqtlar.append({"bolak": i, "bolim": r["bolim"], "sarlavha": r["sarlavha"],
                         "boshi": round(t, 3), "oxiri": round(t + dav, 3)})
         fayllar.append(kes)
@@ -114,7 +124,8 @@ def ishga_tushir(a):
         ishlov.musiqa_bilan(yakuniy, a.musiqa, os.path.join(a.chiqish, "ovoz_musiqa.wav"))
     subtitr.srt_yozish(yozuvlar, os.path.join(a.chiqish, "subtitr.srt"))
     with open(os.path.join(a.chiqish, "vaqtlar.json"), "w", encoding="utf-8") as f:
-        json.dump(vaqtlar, f, ensure_ascii=False, indent=1)
+        json.dump({"davomiylik": round(ishlov.davomiylik(yakuniy), 3), "bolaklar": vaqtlar,
+                   "paragraflar": paragraf_vaqtlari}, f, ensure_ascii=False, indent=1)
     print("Tayyor:", json.dumps(ishlov.olchash(yakuniy), ensure_ascii=False))
 
 
@@ -122,7 +133,7 @@ def main():
     p = argparse.ArgumentParser(description="Skriptdan tabiiy ovoz va subtitr")
     p.add_argument("skript")
     p.add_argument("--backend", choices=list(tts.BACKENDLAR) + ["fayl"], default="gemini")
-    p.add_argument("--ovoz", help="Gemini: Kore, Puck, Charon...; Azure: uz-UZ-SardorNeural / uz-UZ-MadinaNeural")
+    p.add_argument("--ovoz", help="Gemini: Kore, Puck, Charon...; Edge/Azure: uz-UZ-MadinaNeural / uz-UZ-SardorNeural")
     p.add_argument("--chiqish", default="assets/ovoz")
     p.add_argument("--bolim-boyicha", action="store_true", help="Har bo'lim bitta so'rov (bepul limit kam bo'lsa)")
     p.add_argument("--musiqa", help="Fon musiqasi fayli (litsenziyasi tijoriy foydalanishga ruxsat bergan)")

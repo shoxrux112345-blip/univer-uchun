@@ -1,6 +1,6 @@
 # Ovoz dasturi: skriptdan tabiiy ovoz va subtitrgacha
 
-Bitta buyruq skript faylini o'qiydi va tayyor ovoz (`ovoz.wav`), subtitr (`subtitr.srt`) hamda vaqtlar faylini (`vaqtlar.json`) chiqaradi.
+Bitta buyruq skript faylini o'qiydi va tayyor ovoz (`ovoz.wav`), subtitr (`subtitr.srt`) hamda vaqtlar faylini (`vaqtlar.json`) chiqaradi. Keyingi qadam, ya'ni videoni yig'ish: [`tools/video/README.md`](../video/README.md).
 
 ## Ovoz qanday qilib tabiiy chiqadi
 
@@ -34,6 +34,9 @@ python3 -m tools.ovoz.pipeline 04-skriptlar/01-suniy-intellekt-qanday-organadi.m
 # O'z ovozingiz: har paragrafni alohida yozib, assets/01/ovoz/xom/01.wav, 02.wav ... deb qo'ying
 python3 -m tools.ovoz.pipeline SKRIPT --backend fayl --chiqish assets/01/ovoz
 
+# Edge: KALITSIZ, hozir ishlaydi. uz-UZ-MadinaNeural (ayol) yoki uz-UZ-SardorNeural (erkak)
+python3 -m tools.ovoz.pipeline SKRIPT --backend edge --ovoz uz-UZ-MadinaNeural --chiqish assets/01/ovoz
+
 # Azure (zaxira): uz-UZ-SardorNeural (erkak) yoki uz-UZ-MadinaNeural (ayol)
 python3 -m tools.ovoz.pipeline SKRIPT --backend azure --ovoz uz-UZ-SardorNeural --chiqish assets/01/ovoz
 
@@ -47,14 +50,24 @@ python3 -m tools.ovoz.pipeline SKRIPT --backend sinov --chiqish /tmp/sinov
 - **ffmpeg** (bu muhitda o'rnatilgan).
 - **Gemini:** API kaliti (aistudio.google.com) va `generativelanguage.googleapis.com` ga tarmoq ruxsati. Bulut muhitida kalitni proksi qo'shadi. O'z kompyuteringizda `GEMINI_API_KEY` muhit o'zgaruvchisini o'rnating.
 - **Model:** sukut bo'yicha `gemini-3.8-flash-tts`. Boshqa modelni `GEMINI_TTS_MODEL` muhit o'zgaruvchisi bilan tanlash mumkin.
+- **Edge (kalitsiz):** `edge-tts` kutubxonasi va `speech.platform.bing.com` ga tarmoq ruxsati (bu muhitda ochilgan). Microsoft Edge brauzerining "ovozli o'qish" xizmatidan foydalanadi. Bu rasmiy pullik API emas, shuning uchun qoralama va sinov uchun qulay. Monetizatsiya qilinadigan yakuniy videolar uchun Gemini yoki Azure (rasmiy API, bepul limiti bor) xavfsizroq.
 - **Azure:** `AZURE_SPEECH_KEY` va `AZURE_SPEECH_REGION`.
+
+## Gemini kalitini qo'shish (bir marta, 3 daqiqa)
+1. [aistudio.google.com/apikey](https://aistudio.google.com/apikey) sahifasini oching, Google hisobingiz bilan kiring va **Create API key** tugmasini bosing. Kalitni nusxalang.
+2. Claude sessiyasida **muhitni tahrirlash** tugmasini bosing (ruscha interfeysda: «Изменить облачную среду»). `univer-uchun` muhitini tanlang.
+3. **Network secrets** bo'limida yangi yozuv qo'shing:
+   - Host: `generativelanguage.googleapis.com`
+   - Header: `x-goog-api-key`
+   - Value: nusxalangan kalit
+4. Saqlang va yangi sessiya oching. Kalitni hech qachon chatga yozmang.
 
 ## Fayllar
 | Fayl | Vazifasi |
 |---|---|
 | `raqamlar.py` | Raqamlarni o'zbekcha so'z bilan yozish |
 | `matn.py` | Skriptdan o'qiladigan matnni ajratish (`[EKRAN: ...]` qatorlari o'qilmaydi) |
-| `tts.py` | Gemini, Azure va oflayn sinov |
+| `tts.py` | Gemini, Edge (kalitsiz), Azure va oflayn sinov |
 | `ishlov.py` | Jimlikni kesish, pauzalar, mastering, musiqa |
 | `subtitr.py` | Gap vaqtlarini topish va SRT yozish (2 qator × 42 belgi) |
 | `pipeline.py` | Hammasini bog'laydigan asosiy buyruq |

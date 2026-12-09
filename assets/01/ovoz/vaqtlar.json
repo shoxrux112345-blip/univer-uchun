@@ -1,0 +1,279 @@
+{
+ "davomiylik": 302.077,
+ "bolaklar": [
+  {
+   "bolak": 1,
+   "bolim": 0,
+   "sarlavha": "Kirish (hook)",
+   "boshi": 0.335,
+   "oxiri": 33.909
+  },
+  {
+   "bolak": 2,
+   "bolim": 1,
+   "sarlavha": "Oddiy dastur va sun'iy intellekt farqi",
+   "boshi": 34.909,
+   "oxiri": 47.483
+  },
+  {
+   "bolak": 3,
+   "bolim": 1,
+   "sarlavha": "Oddiy dastur va sun'iy intellekt farqi",
+   "boshi": 48.153,
+   "oxiri": 67.971
+  },
+  {
+   "bolak": 4,
+   "bolim": 1,
+   "sarlavha": "Oddiy dastur va sun'iy intellekt farqi",
+   "boshi": 68.525,
+   "oxiri": 86.392
+  },
+  {
+   "bolak": 5,
+   "bolim": 2,
+   "sarlavha": "Neyron tarmoq: milliardlab \"murvat\"",
+   "boshi": 87.469,
+   "oxiri": 106.165
+  },
+  {
+   "bolak": 6,
+   "bolim": 2,
+   "sarlavha": "Neyron tarmoq: milliardlab \"murvat\"",
+   "boshi": 106.778,
+   "oxiri": 125.345
+  },
+  {
+   "bolak": 7,
+   "bolim": 3,
+   "sarlavha": "O'rganish: taxmin, xato, tuzatish",
+   "boshi": 126.327,
+   "oxiri": 132.832
+  },
+  {
+   "bolak": 8,
+   "bolim": 3,
+   "sarlavha": "O'rganish: taxmin, xato, tuzatish",
+   "boshi": 133.473,
+   "oxiri": 146.866
+  },
+  {
+   "bolak": 9,
+   "bolim": 3,
+   "sarlavha": "O'rganish: taxmin, xato, tuzatish",
+   "boshi": 147.413,
+   "oxiri": 156.233
+  },
+  {
+   "bolak": 10,
+   "bolim": 3,
+   "sarlavha": "O'rganish: taxmin, xato, tuzatish",
+   "boshi": 156.86,
+   "oxiri": 175.539
+  },
+  {
+   "bolak": 11,
+   "bolim": 4,
+   "sarlavha": "ChatGPT, Gemini, Claude qanday javob beradi",
+   "boshi": 176.523,
+   "oxiri": 192.943
+  },
+  {
+   "bolak": 12,
+   "bolim": 4,
+   "sarlavha": "ChatGPT, Gemini, Claude qanday javob beradi",
+   "boshi": 193.501,
+   "oxiri": 211.225
+  },
+  {
+   "bolak": 13,
+   "bolim": 5,
+   "sarlavha": "Nega o'zbek tilida yomonroq?",
+   "boshi": 212.28,
+   "oxiri": 228.446
+  },
+  {
+   "bolak": 14,
+   "bolim": 5,
+   "sarlavha": "Nega o'zbek tilida yomonroq?",
+   "boshi": 229.151,
+   "oxiri": 260.168
+  },
+  {
+   "bolak": 15,
+   "bolim": 6,
+   "sarlavha": "Xulosa va chaqiriq",
+   "boshi": 261.163,
+   "oxiri": 278.638
+  },
+  {
+   "bolak": 16,
+   "bolim": 6,
+   "sarlavha": "Xulosa va chaqiriq",
+   "boshi": 279.223,
+   "oxiri": 283.433
+  },
+  {
+   "bolak": 17,
+   "bolim": 6,
+   "sarlavha": "Xulosa va chaqiriq",
+   "boshi": 284.098,
+   "oxiri": 301.167
+  }
+ ],
+ "paragraflar": [
+  {
+   "bolim": 0,
+   "paragraf": 0,
+   "sarlavha": "Kirish (hook)",
+   "vizual": "V1",
+   "ekran": "kitoblar tog'i, ustida \"6 000 000 000 so'z\" yozuvi",
+   "boshi": 0.335,
+   "oxiri": 33.909
+  },
+  {
+   "bolim": 1,
+   "paragraf": 0,
+   "sarlavha": "Oddiy dastur va sun'iy intellekt farqi",
+   "vizual": "V2",
+   "ekran": "chapda qo'lda yozilgan qoidalar ro'yxati, o'ngda misollar to'plami",
+   "boshi": 34.909,
+   "oxiri": 47.483
+  },
+  {
+   "bolim": 1,
+   "paragraf": 1,
+   "sarlavha": "Oddiy dastur va sun'iy intellekt farqi",
+   "vizual": null,
+   "ekran": null,
+   "boshi": 48.153,
+   "oxiri": 67.971
+  },
+  {
+   "bolim": 1,
+   "paragraf": 2,
+   "sarlavha": "Oddiy dastur va sun'iy intellekt farqi",
+   "vizual": null,
+   "ekran": null,
+   "boshi": 68.525,
+   "oxiri": 86.392
+  },
+  {
+   "bolim": 2,
+   "paragraf": 0,
+   "sarlavha": "Neyron tarmoq: milliardlab \"murvat\"",
+   "vizual": "V3",
+   "ekran": "bir-biriga chiziqlar bilan ulangan nuqtalar, har bir chiziqda kichik murvat",
+   "boshi": 87.469,
+   "oxiri": 106.165
+  },
+  {
+   "bolim": 2,
+   "paragraf": 1,
+   "sarlavha": "Neyron tarmoq: milliardlab \"murvat\"",
+   "vizual": "V4",
+   "ekran": "murvatlar soni o'sib boradi: 1 000 → 1 000 000 → 1 000 000 000+",
+   "boshi": 106.778,
+   "oxiri": 125.345
+  },
+  {
+   "bolim": 3,
+   "paragraf": 0,
+   "sarlavha": "O'rganish: taxmin, xato, tuzatish",
+   "vizual": "V5",
+   "ekran": "uch qadamli aylana: \"Taxmin\" → \"Xato\" → \"Tuzatish\"",
+   "boshi": 126.327,
+   "oxiri": 132.832
+  },
+  {
+   "bolim": 3,
+   "paragraf": 1,
+   "sarlavha": "O'rganish: taxmin, xato, tuzatish",
+   "vizual": null,
+   "ekran": null,
+   "boshi": 133.473,
+   "oxiri": 146.866
+  },
+  {
+   "bolim": 3,
+   "paragraf": 2,
+   "sarlavha": "O'rganish: taxmin, xato, tuzatish",
+   "vizual": "V6",
+   "ekran": "\"Toshkent O'zbekistonning ___\" va variantlar: \"olmasi\" ❌, \"poytaxti\" ✅",
+   "boshi": 147.413,
+   "oxiri": 156.233
+  },
+  {
+   "bolim": 3,
+   "paragraf": 3,
+   "sarlavha": "O'rganish: taxmin, xato, tuzatish",
+   "vizual": null,
+   "ekran": null,
+   "boshi": 156.86,
+   "oxiri": 175.539
+  },
+  {
+   "bolim": 4,
+   "paragraf": 0,
+   "sarlavha": "ChatGPT, Gemini, Claude qanday javob beradi",
+   "vizual": "V7",
+   "ekran": "chat oynasi, javob so'zma-so'z paydo bo'ladi",
+   "boshi": 176.523,
+   "oxiri": 192.943
+  },
+  {
+   "bolim": 4,
+   "paragraf": 1,
+   "sarlavha": "ChatGPT, Gemini, Claude qanday javob beradi",
+   "vizual": null,
+   "ekran": null,
+   "boshi": 193.501,
+   "oxiri": 211.225
+  },
+  {
+   "bolim": 5,
+   "paragraf": 0,
+   "sarlavha": "Nega o'zbek tilida yomonroq?",
+   "vizual": "V8",
+   "ekran": "ikki ustun: ingliz tilidagi matnlar tog'i va o'zbekcha matnlarning kichik uyumi",
+   "boshi": 212.28,
+   "oxiri": 228.446
+  },
+  {
+   "bolim": 5,
+   "paragraf": 1,
+   "sarlavha": "Nega o'zbek tilida yomonroq?",
+   "vizual": "V9",
+   "ekran": "korpus tarkibi diagrammasi: Milliy kutubxona 30%, kitoblar, internet sahifalari, arxiv hujjatlari",
+   "boshi": 229.151,
+   "oxiri": 260.168
+  },
+  {
+   "bolim": 6,
+   "paragraf": 0,
+   "sarlavha": "Xulosa va chaqiriq",
+   "vizual": "V10",
+   "ekran": "kanal logotipi, Telegram QR kodi",
+   "boshi": 261.163,
+   "oxiri": 278.638
+  },
+  {
+   "bolim": 6,
+   "paragraf": 1,
+   "sarlavha": "Xulosa va chaqiriq",
+   "vizual": null,
+   "ekran": null,
+   "boshi": 279.223,
+   "oxiri": 283.433
+  },
+  {
+   "bolim": 6,
+   "paragraf": 2,
+   "sarlavha": "Xulosa va chaqiriq",
+   "vizual": null,
+   "ekran": null,
+   "boshi": 284.098,
+   "oxiri": 301.167
+  }
+ ]
+}

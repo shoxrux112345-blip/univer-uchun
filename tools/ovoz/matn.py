@@ -20,6 +20,8 @@ class Paragraf:
     asl: str                      # ekranda/subtitrda ko'rinadigan matn
     oqiladi: str                  # TTS uchun tayyorlangan matn (raqamlar so'z bilan)
     gaplar: list = field(default_factory=list)   # (asl, oqiladi) juftliklari
+    vizual: str = None            # shu paragrafdan oldingi [EKRAN] kodi, masalan "V3"
+    ekran: str = None             # [EKRAN: ...] ichidagi tavsif (qoralama karta uchun)
 
 
 @dataclass
@@ -28,6 +30,7 @@ class Bolim:
     paragraflar: list = field(default_factory=list)
 
 
+EKRAN = re.compile(r"`\[EKRAN:\s*(.*?)\]`\s*(?:\((V\d+)\))?")
 GAP_CHEGARASI = re.compile(r"(?<=[.!?…])\s+(?=[A-ZА-ЯЎҚҒҲ0-9\"“«(])")
 
 
@@ -58,14 +61,17 @@ def skriptni_oqish(yol: str) -> list:
     """Markdown skriptdan bo'limlarni qaytaradi."""
     qatorlar = open(yol, encoding="utf-8").read().splitlines()
     ichida, bolimlar, joriy, bufer = False, [], None, []
+    kutilgan = None   # (kod, tavsif): keyingi paragrafga biriktiriladi
 
     def paragrafni_yopish():
-        nonlocal bufer
+        nonlocal bufer, kutilgan
         if joriy is not None and bufer:
             asl = _tozalash(" ".join(bufer))
             if asl:
                 gaplar = [(g, tts_uchun(g)) for g in gaplarga_bolish(asl)]
-                joriy.paragraflar.append(Paragraf(asl, tts_uchun(asl), gaplar))
+                kod, tavsif = kutilgan or (None, None)
+                joriy.paragraflar.append(Paragraf(asl, tts_uchun(asl), gaplar, kod, tavsif))
+                kutilgan = None
         bufer = []
 
     for q in qatorlar:
@@ -87,6 +93,9 @@ def skriptni_oqish(yol: str) -> list:
             continue
         if not s or s.startswith(">") or s.startswith("`[") or s.startswith("|"):
             paragrafni_yopish()
+            m = EKRAN.match(s)
+            if m:
+                kutilgan = (m.group(2), m.group(1).strip())
             continue
         bufer.append(s)
     paragrafni_yopish()
@@ -98,4 +107,4 @@ if __name__ == "__main__":
     for b in skriptni_oqish(sys.argv[1]):
         print(f"\n### {b.sarlavha}")
         for p in b.paragraflar:
-            print(" •", p.oqiladi)
+            print(f" • [{p.vizual or ''}]", p.oqiladi[:90])

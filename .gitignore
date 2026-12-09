@@ -2,3 +2,10 @@
 **/_ish/
 __pycache__/
 *.pyc
+
+# Katta media fayllar: gitga emas, foydalanuvchiga to'g'ridan-to'g'ri yuboriladi
+assets/**/xom/
+assets/**/*.wav
+assets/**/*.mp3
+assets/**/*.mp4
+**/_ish_video/

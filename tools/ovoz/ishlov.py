@@ -8,7 +8,7 @@ Tabiiylik uchun:
    yengil kompressor, YouTube standarti bo'yicha -14 LUFS ovoz balandligi.
 5. Fon musiqasi bo'lsa: gapirganda o'zi pasayadi (sidechain ducking).
 """
-import json, random, re, subprocess
+import json, os, random, re, subprocess
 
 SR = 48000
 
@@ -57,7 +57,7 @@ def ulash(fayllar, chiqish):
     ro_yxat = chiqish + ".txt"
     with open(ro_yxat, "w") as f:
         for y in fayllar:
-            f.write(f"file '{y}'\n")
+            f.write(f"file '{os.path.abspath(y)}'\n")   # concat yo'lni ro'yxat papkasiga nisbatan o'qiydi
     ffmpeg("-f", "concat", "-safe", "0", "-i", ro_yxat, "-c:a", "pcm_s16le", "-ar", str(SR), chiqish)
 
 
