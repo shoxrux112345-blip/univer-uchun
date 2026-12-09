@@ -193,10 +193,29 @@ ChatGPT inglizchada aniq javob beradi, o'zbekchada esa ba'zan g'alati xato qilad
 ## Teglar
 sun'iy intellekt, sun'iy intellekt qanday ishlaydi, ChatGPT o'zbekcha, Gemini, neyron tarmoq, machine learning o'zbek tilida, ilm-fan o'zbek tilida, texnologiya, o'zbek tili korpusi, SI
 
+## Instagram Reels (va YouTube Shorts)
+
+- **Fayllar:** `assets/01/reel-01.mp4` (1080×1920, ~51 s) va muqova `assets/01/reel-01-muqova.jpg`
+- **Tuzilishi:** kirishdagi savol (0:00–0:11) + javob bo'limi "Nega o'zbek tilida yomonroq?" (3:26–4:07). O'zi tugal hikoya: savol, sabab, yechim.
+- **Qanday yasalgan:** `tools/video/vertikal.py` (buyruq fayl boshida)
+
+**Instagram izohi (caption):**
+```
+ChatGPT inglizchada aniq javob beradi, o'zbekchada esa ba'zan g'alati xato qiladi. Nega? 🤔
+
+Sabab oddiy: sun'iy intellekt o'qib o'rganadi, internetda esa o'zbekcha matn juda kam. Shuning uchun 6 milliard so'zli o'zbek tili korpusi muhim.
+
+Sun'iy intellekt qanday o'rganishi haqida to'liq video: profildagi havolada 👆
+
+Siz ChatGPT bilan qaysi tilda gaplashasiz? Izohda yozing 👇
+
+#suniyintellekt #ChatGPT #ozbektilida #ilmfan #texnologiya
+```
+
 ## Shu videodan Shorts (3 ta)
-1. **"Kompyuterga mushukni qanday o'rgatish mumkin?"** (0:35–1:40): qoidalar o'rniga misollar.
-2. **"ChatGPT qanday javob yozadi?"** (4:20–5:20): so'zma-so'z taxmin va gallyutsinatsiya.
-3. **"6 milliard so'z: O'zbekiston SI uchun nima qildi?"** (0:00 va 5:20 bo'limlaridan): korpus va uning tarkibi.
+1. **"Kompyuterga mushukni qanday o'rgatish mumkin?"** (0:35–1:22): qoidalar o'rniga misollar.
+2. **"ChatGPT qanday javob yozadi?"** (2:47–3:21): so'zma-so'z taxmin va gallyutsinatsiya.
+3. **"6 milliard so'z: O'zbekiston SI uchun nima qildi?"** (0:00 va 3:21 bo'limlaridan): korpus va uning tarkibi. Instagram Reels sifatida tayyor: yuqoridagi `reel-01.mp4`.
 
 ---
 

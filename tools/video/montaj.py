@@ -288,7 +288,11 @@ def yig(a):
     for f in klip_fayllar:
         kirishlar += ["-i", f]
     for i in range(1, len(klip_fayllar)):
-        filtr.append(f"[{oldingi}][{i}:v]xfade=transition=fade:duration={T / FPS:.4f}:"
+        # Yangi sahna: silliq crossfade. Shu sahnaning boshqa rakursi: to'g'ridan-to'g'ri kesish
+        # (bir rasmning ikki masshtabi ustma-ust tushsa, matn ikki qavat "arvoh" bo'lib ko'rinadi).
+        # xfade'da P o'tish davomida 1 dan 0 ga kamayadi: birinchi yarmida A, ikkinchisida B.
+        otish = "transition=fade" if seg[i]["asosiy"] else "transition=custom:expr='if(gt(P,0.5),A,B)'"
+        filtr.append(f"[{oldingi}][{i}:v]xfade={otish}:duration={T / FPS:.4f}:"
                      f"offset={(B[i] - h) / FPS:.4f}[x{i}]")
         oldingi = f"x{i}"
     n = len(klip_fayllar)
@@ -306,14 +310,22 @@ def yig(a):
         uslub = ("FontName=Inter,FontSize=15,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00141414,"
                  "BackColour=&H80000000,BorderStyle=1,Outline=1.4,Shadow=0.8,MarginV=22")
         oxirgi_f = f"subtitles='{_srt_yol(srt)}':force_style='{uslub}'," + oxirgi_f
-    filtr.append(f"[{oldingi}]{oxirgi_f},format=yuv420p[v]")
     audio_idx = n + len(yozuvlar)
+    kodlash = ["-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast" if a.tez else "medium",
+               "-crf", "20" if a.tez else "18", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+               "-t", f"{jami / FPS:.3f}", "-movflags", "+faststart"]
+    qoshimcha = []
+    if a.toza:
+        # Subtitrsiz nusxa (Reels/Shorts uchun: vertikal.py subtitrni o'zi yirik qilib qo'yadi).
+        # Kliplar bir marta render qilinadi, faqat oxirgi kodlash ikki marta bo'ladi.
+        filtr.append(f"[{oldingi}]split[asl][toza0]")
+        filtr.append(f"[toza0]fade=t=in:st=0:d=0.5,fade=t=out:st={jami / FPS - 1.0:.3f}:d=1.0,format=yuv420p[vt]")
+        oldingi = "asl"
+        qoshimcha = ["-map", "[vt]", "-map", f"{audio_idx}:a", *kodlash, a.toza]
+    filtr.append(f"[{oldingi}]{oxirgi_f},format=yuv420p[v]")
 
     ffmpeg(*kirishlar, "-i", audio, "-filter_complex", ";".join(filtr),
-           "-map", "[v]", "-map", f"{audio_idx}:a", "-r", str(FPS),
-           "-c:v", "libx264", "-preset", "veryfast" if a.tez else "medium", "-crf", "20" if a.tez else "18",
-           "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{jami / FPS:.3f}",
-           "-movflags", "+faststart", a.chiqish)
+           "-map", "[v]", "-map", f"{audio_idx}:a", *kodlash, a.chiqish, *qoshimcha)
     srt = os.path.join(a.ovoz, "subtitr.srt")
     if os.path.exists(srt):
         shutil.copy(srt, os.path.splitext(a.chiqish)[0] + ".srt")
@@ -349,6 +361,7 @@ def main():
     p.add_argument("--musiqa", help="o'z fon musiqangiz (standart: avtomatik sintez qilinadi)")
     p.add_argument("--musiqa-db", type=float, default=-9.0, help="fon musiqasi balandligi (standart -9 dB)")
     p.add_argument("--quyruq", type=float, default=4.0, help="ovozdan keyingi yakuniy ekran soniyalari")
+    p.add_argument("--toza", help="qo'shimcha: kuydirilgan subtitrsiz nusxa yo'li (Reels/Shorts uchun)")
     p.add_argument("--subtitr-kuydirish", action="store_true", help="subtitrni kadrga yozish")
     p.add_argument("--tez", action="store_true", help="tez qoralama render")
     p.add_argument("--kanal", help="yakuniy kadrda kanal nomi")
