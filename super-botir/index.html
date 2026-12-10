@@ -527,6 +527,98 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.05}
 .shopt{font-size:clamp(2.8rem,13vw,3.6rem);line-height:1}
 .shadow{filter:brightness(0) opacity(.78)}
 .dayopt{font-family:var(--display);font-weight:800;font-size:1.1rem;color:var(--ink)}
+/* ===== Professional grafika ===== */
+@property --sky1{syntax:"<color>";inherits:true;initial-value:#4fb0ff}
+@property --sky2{syntax:"<color>";inherits:true;initial-value:#d6f1ff}
+@property --far{syntax:"<color>";inherits:true;initial-value:#a9cdee}
+@property --far2{syntax:"<color>";inherits:true;initial-value:#cfe5f8}
+@property --city{syntax:"<color>";inherits:true;initial-value:#78ade3}
+@property --hill1{syntax:"<color>";inherits:true;initial-value:#93d68a}
+@property --hill2{syntax:"<color>";inherits:true;initial-value:#62b85a}
+@property --tree{syntax:"<color>";inherits:true;initial-value:#3f9d4a}
+:root{--sky1:#4fb0ff;--sky2:#d6f1ff;--far:#a9cdee;--far2:#cfe5f8;--city:#78ade3;--hill1:#93d68a;--hill2:#62b85a;--tree:#3f9d4a;--tree2:#6cc770;--win:#eef8ff;--snow:rgb(255 255 255 / .8);--starsop:0;--sunop:1;--moonop:0;
+  transition:--sky1 .9s,--sky2 .9s,--far .9s,--far2 .9s,--city .9s,--hill1 .9s,--hill2 .9s,--tree .9s}
+:root[data-scene="dusk"]{--sky1:#5a4aa8;--sky2:#ffb48c;--far:#8f7fc2;--far2:#c4a6d6;--city:#6b5aa6;--hill1:#86a27a;--hill2:#58795c;--tree:#3d6b4a;--tree2:#5f8f63;--win:#ffd76a;--snow:rgb(255 230 240 / .7);--starsop:.4;--sunop:.85;--moonop:0}
+:root[data-scene="night"]{--sky1:#171c4f;--sky2:#57479c;--far:#3a4686;--far2:#4f5a9a;--city:#2b3572;--hill1:#3f6a7a;--hill2:#2b5061;--tree:#21465a;--tree2:#2f6274;--win:#ffd76a;--snow:rgb(220 230 255 / .55);--starsop:1;--sunop:0;--moonop:1}
+:root[data-scene="garden"]{--sky1:#93dcc8;--sky2:#fff3d8;--far:#b4e0d2;--far2:#d6efe5;--city:#9fd3c2;--hill1:#ade09f;--hill2:#7cc574;--tree:#4ea763;--tree2:#86d68f;--win:#f4fff9;--snow:rgb(255 255 255 / .8);--starsop:0;--sunop:1;--moonop:0}
+body{background:var(--sky1);background-image:none}
+.sky{background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 72%)}
+.skystars{position:absolute;inset:0 0 35% 0;opacity:var(--starsop);transition:opacity .9s;background-image:radial-gradient(1.6px 1.6px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 80px 120px,#fff,transparent),radial-gradient(2.2px 2.2px at 150px 60px,#fffbe0,transparent),radial-gradient(1px 1px at 220px 170px,#fff,transparent),radial-gradient(1.6px 1.6px at 300px 90px,#fff,transparent),radial-gradient(1px 1px at 40px 190px,#dfe6ff,transparent);background-size:340px 230px}
+.sun{opacity:var(--sunop);transition:opacity .9s}
+.moon{position:absolute;top:6%;right:9%;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffdf0,#ffe9a8 60%,#e8cf7a);box-shadow:0 0 44px 12px rgb(255 240 180 / .35);opacity:var(--moonop);transition:opacity .9s}
+.moon::after{content:"";position:absolute;left:38px;top:16px;width:20px;height:20px;border-radius:50%;background:rgb(120 100 40 / .12)}
+.cloud{opacity:calc(.9 - var(--starsop) * .6);transition:opacity .9s}
+.scape{height:36vh}
+.sc-city{fill:var(--city)}
+.sc-win{fill:var(--win);opacity:.8}
+.sc-snow{fill:var(--snow)}
+.sc-tree{fill:var(--tree)}
+.sc-tree2{fill:var(--tree2);opacity:.85}
+
+.bar{flex-wrap:nowrap}
+.chip.ic{width:48px;height:48px;padding:0;justify-content:center;border-radius:50%;font-size:1.35rem}
+.chip,.linkbtn{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.starpill{font-size:1.25rem;padding:6px 14px 6px 10px;font-variant-numeric:tabular-nums}
+.starpill.bump{animation:bump .45s}
+@keyframes bump{40%{scale:1.28}}
+.flystar{position:fixed;left:0;top:0;z-index:40;font-size:2.4rem;pointer-events:none;filter:drop-shadow(0 0 8px rgb(255 214 80 / .95))}
+.screen.enter{animation:screenIn .34s cubic-bezier(.2,.8,.2,1)}
+@keyframes screenIn{from{opacity:0;translate:0 16px}}
+
+.start{gap:12px}
+.podium{position:relative;flex:none;display:grid;place-items:center;width:min(74vw,290px);aspect-ratio:1;margin-bottom:-18px}
+.podium::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(rgb(255 255 255 / .32) 0 9deg,transparent 9deg 20deg);-webkit-mask:radial-gradient(circle,#000 28%,transparent 70%);mask:radial-gradient(circle,#000 28%,transparent 70%);animation:spin 36s linear infinite}
+.podium::after{content:"";position:absolute;left:16%;right:16%;bottom:8%;height:15%;border-radius:50%;background:radial-gradient(closest-side,rgb(255 255 255 / .95),rgb(255 232 140 / .7) 50%,transparent)}
+.podium .hero-big{position:relative;z-index:1;height:84%}
+.logo{font-size:clamp(3rem,13vw,5.2rem);filter:drop-shadow(0 8px 14px rgb(27 35 80 / .25))}
+.tag{background:rgb(255 255 255 / .62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:18px;padding:8px 14px;margin:0}
+.btn.play{min-height:78px;padding:14px 54px;border-radius:999px;font-size:2rem;animation:playGlow 1.8s ease-in-out infinite}
+@keyframes playGlow{50%{box-shadow:0 6px 0 var(--sun-deep),0 0 0 14px rgb(255 200 61 / .28),0 14px 26px rgb(232 146 12 / .35),inset 0 2px 0 rgb(255 255 255 / .75)}}
+.linkbtn{border:none;border-radius:999px;padding:8px 18px;min-height:44px;background:rgb(255 255 255 / .6);font-family:var(--display);font-weight:800;font-size:1rem;color:var(--ink)}
+.setcard{align-items:center;text-align:center;max-width:36rem;width:100%}
+.setcard .parents{box-shadow:none;background:var(--sky-lo);width:100%}
+
+.arena::before{content:"";position:absolute;left:2%;right:2%;bottom:-8px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgb(255 255 255 / .75),rgb(255 255 255 / 0))}
+
+.mapbody{display:flex;flex-direction:column;gap:10px}
+.journey{position:relative;width:100%;flex:none}
+.jroad{position:absolute;left:0;top:0;overflow:visible}
+.jroad path{fill:none;stroke-linecap:round}
+.road-edge{stroke:rgb(27 35 80 / .16);stroke-width:32}
+.road-base{stroke:#fff6dc;stroke-width:24}
+.road-done{stroke:#ffd76a;stroke-width:24}
+.road-dash{stroke:#d9b57a;stroke-width:3;stroke-dasharray:2 14}
+.wnode{position:absolute;z-index:1;translate:-50% -50%;width:132px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;border:none;background:none}
+.wnode .badge{position:relative;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:var(--w);background:radial-gradient(circle at 32% 26%,rgb(255 255 255 / .95) 0 11%,transparent 12%),radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--w) 55%,#fff),var(--w) 70%);box-shadow:0 0 0 5px #fff,0 7px 0 5px var(--card-edge),0 14px 24px rgb(27 35 80 / .25);transition:translate .15s}
+.wnode .bico{font-size:2.5rem;line-height:1;filter:drop-shadow(0 3px 2px rgb(0 0 0 / .2))}
+.wnode .nlabel{margin-top:12px;padding:3px 12px;border-radius:999px;background:var(--card);font-family:var(--display);font-weight:800;font-size:1rem;line-height:1.3;color:var(--ink);white-space:nowrap;box-shadow:0 3px 0 var(--card-edge)}
+.wnode .nstars{font-size:1rem;letter-spacing:1px}
+.wnode .nstars .dim{filter:grayscale(1);opacity:.35}
+.wnode .nsub{padding:0 8px;border-radius:8px;background:rgb(255 255 255 / .85);font-size:.8rem;font-weight:800;color:var(--muted)}
+.wnode.done .badge{box-shadow:0 0 0 5px #ffd23d,0 7px 0 5px #e8a512,0 14px 24px rgb(27 35 80 / .25)}
+.wnode.current .badge{animation:nodePulse 1.6s ease-in-out infinite}
+@keyframes nodePulse{50%{box-shadow:0 0 0 5px #fff,0 0 0 15px rgb(255 255 255 / .5),0 7px 0 5px var(--card-edge),0 14px 24px rgb(27 35 80 / .25)}}
+.wnode .nhero{position:absolute;left:calc(50% + 30px);top:-30px;width:46px;animation:hover 2s ease-in-out infinite}
+.wnode .nhero svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 3px rgb(0 0 0 / .3))}
+.wnode.locked .badge{filter:grayscale(.9);opacity:.8}
+.wnode.boss .badge{width:100px;height:100px}
+.wnode.boss .bico{font-size:3rem}
+.wnode:active .badge{translate:0 4px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-4px;padding:4px 4px 16px;scrollbar-width:none;flex:none}
+.rail::-webkit-scrollbar{display:none}
+.gcard{flex:none;width:156px;display:flex;flex-direction:column;gap:6px;padding:8px;border:none;border-radius:24px;background:var(--card);text-align:left;scroll-snap-align:start;box-shadow:0 7px 0 var(--card-edge),0 14px 26px rgb(27 35 80 / .12)}
+.gcard .art{position:relative;height:104px;border-radius:18px;display:grid;place-items:center;overflow:hidden;background:var(--w);background:radial-gradient(circle at 26% 20%,rgb(255 255 255 / .75) 0 12%,transparent 13%),linear-gradient(160deg,color-mix(in srgb,var(--w) 65%,#fff),var(--w) 55%,color-mix(in srgb,var(--w) 78%,#6a5cff))}
+.gcard .art::after{content:"";position:absolute;left:14%;right:14%;bottom:7%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgb(27 35 80 / .22),transparent)}
+.gcard .aico{position:relative;z-index:1;display:grid;place-items:center;font-size:3.2rem;line-height:1}
+.gcard .aico svg{height:92px;width:auto;filter:drop-shadow(0 5px 4px rgb(27 35 80 / .3))}
+.gcard .gtx{display:flex;flex-direction:column;gap:1px;padding:0 4px 4px}
+.gcard b{font-family:var(--display);font-size:1.15rem;line-height:1.1;color:var(--ink)}
+.gcard small,.gcard .gst{font-size:.82rem;font-weight:800;color:var(--muted)}
+.gcard .gst .bigstars{font-size:1rem;letter-spacing:1px}
+.gcard.wide{width:100%;flex-direction:row;align-items:center}
+.gcard.wide .art{width:112px;flex:none}
+.gcard:active{translate:0 4px;box-shadow:0 3px 0 var(--card-edge)}
+@media (hover:hover){.gcard:hover,.wnode:hover .badge{translate:0 -3px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -539,40 +631,39 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.05}
   </defs>
 </svg>
 <div class="sky" aria-hidden="true">
-  <div class="sun"></div>
+  <div class="skystars"></div><div class="sun"></div><div class="moon"></div>
   <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div>
-  <svg class="scape" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
-    <defs><pattern id="g-win" width="14" height="18" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="6" height="8" rx="1" fill="#eaf6ff" opacity=".75"/></pattern></defs>
-    <path d="M0 260V150L90 92L170 138L260 70L350 132L450 82L540 128L640 60L740 132L830 86L930 138L1030 76L1120 124L1200 96V260Z" fill="#b3d6f3"/>
-    <g fill="#79b3e6"><rect x="40" y="120" width="60" height="100"/><rect x="110" y="90" width="50" height="130"/><rect x="170" y="140" width="70" height="80"/><rect x="260" y="100" width="55" height="120"/><rect x="330" y="60" width="45" height="160"/><rect x="390" y="130" width="80" height="90"/><rect x="490" y="95" width="55" height="125"/><rect x="560" y="120" width="60" height="100"/><rect x="640" y="80" width="50" height="140"/><rect x="700" y="135" width="75" height="85"/><rect x="790" y="105" width="55" height="115"/><rect x="860" y="70" width="48" height="150"/><rect x="920" y="125" width="70" height="95"/><rect x="1010" y="95" width="55" height="125"/><rect x="1080" y="130" width="65" height="90"/><rect x="1150" y="100" width="50" height="120"/></g><g fill="url(#g-win)"><rect x="40" y="120" width="60" height="100"/><rect x="110" y="90" width="50" height="130"/><rect x="170" y="140" width="70" height="80"/><rect x="260" y="100" width="55" height="120"/><rect x="330" y="60" width="45" height="160"/><rect x="390" y="130" width="80" height="90"/><rect x="490" y="95" width="55" height="125"/><rect x="560" y="120" width="60" height="100"/><rect x="640" y="80" width="50" height="140"/><rect x="700" y="135" width="75" height="85"/><rect x="790" y="105" width="55" height="115"/><rect x="860" y="70" width="48" height="150"/><rect x="920" y="125" width="70" height="95"/><rect x="1010" y="95" width="55" height="125"/><rect x="1080" y="130" width="65" height="90"/><rect x="1150" y="100" width="50" height="120"/></g>
-    <path d="M0 260V206Q150 170 300 202T600 198T900 194T1200 204V260Z" fill="#8fd08a"/>
-    <path d="M0 260V232Q200 212 400 236T800 230T1200 234V260Z" fill="#6cbf63"/>
+  <svg class="scape" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="sg-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--far)"/><stop offset="1" style="stop-color:var(--far2)"/></linearGradient>
+      <linearGradient id="sg-h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--hill1)"/><stop offset="1" style="stop-color:var(--hill2)"/></linearGradient>
+      <linearGradient id="sg-h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--hill2)"/><stop offset="1" style="stop-color:var(--tree)"/></linearGradient>
+      <pattern id="g-win" width="14" height="18" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="6" height="8" rx="1" class="sc-win"/></pattern>
+    </defs>
+    <path d="M0 320V170L90 112L170 158L260 90L350 152L450 102L540 148L640 80L740 152L830 106L930 158L1030 96L1120 144L1200 116V320Z" fill="url(#sg-far)"/>
+    <path d="M260 90L282 108L270 106L260 116L250 106L238 110Z M640 80L664 100L650 98L640 110L629 98L616 102Z M1030 96L1052 114L1040 112L1030 122L1020 112L1008 116Z" class="sc-snow"/>
+    <g class="sc-city"><rect x="40" y="140" width="60" height="100" rx="3"/><rect x="110" y="110" width="50" height="130" rx="3"/><rect x="170" y="160" width="70" height="80" rx="3"/><rect x="260" y="120" width="55" height="120" rx="3"/><rect x="330" y="80" width="45" height="160" rx="3"/><rect x="390" y="150" width="80" height="90" rx="3"/><rect x="490" y="115" width="55" height="125" rx="3"/><rect x="560" y="140" width="60" height="100" rx="3"/><rect x="640" y="100" width="50" height="140" rx="3"/><rect x="700" y="155" width="75" height="85" rx="3"/><rect x="790" y="125" width="55" height="115" rx="3"/><rect x="860" y="90" width="48" height="150" rx="3"/><rect x="920" y="145" width="70" height="95" rx="3"/><rect x="1010" y="115" width="55" height="125" rx="3"/><rect x="1080" y="150" width="65" height="90" rx="3"/><rect x="1150" y="120" width="50" height="120" rx="3"/></g><g fill="url(#g-win)"><rect x="40" y="140" width="60" height="100" rx="3"/><rect x="110" y="110" width="50" height="130" rx="3"/><rect x="170" y="160" width="70" height="80" rx="3"/><rect x="260" y="120" width="55" height="120" rx="3"/><rect x="330" y="80" width="45" height="160" rx="3"/><rect x="390" y="150" width="80" height="90" rx="3"/><rect x="490" y="115" width="55" height="125" rx="3"/><rect x="560" y="140" width="60" height="100" rx="3"/><rect x="640" y="100" width="50" height="140" rx="3"/><rect x="700" y="155" width="75" height="85" rx="3"/><rect x="790" y="125" width="55" height="115" rx="3"/><rect x="860" y="90" width="48" height="150" rx="3"/><rect x="920" y="145" width="70" height="95" rx="3"/><rect x="1010" y="115" width="55" height="125" rx="3"/><rect x="1080" y="150" width="65" height="90" rx="3"/><rect x="1150" y="120" width="50" height="120" rx="3"/></g>
+    <path d="M0 320V214Q150 176 300 208T600 204T900 198T1200 210V320Z" fill="url(#sg-h1)"/>
+    <rect x="56" y="193" width="8" height="24" fill="#7a5230"/><circle class="sc-tree" cx="60" cy="189" r="18"/><circle class="sc-tree2" cx="55" cy="184" r="9"/><rect x="171" y="196" width="8" height="22" fill="#7a5230"/><circle class="sc-tree" cx="175" cy="192" r="16"/><circle class="sc-tree2" cx="170" cy="187" r="8"/><rect x="296" y="183" width="8" height="30" fill="#7a5230"/><circle class="sc-tree" cx="300" cy="179" r="24"/><circle class="sc-tree2" cx="293" cy="172" r="12"/><rect x="411" y="186" width="8" height="27" fill="#7a5230"/><circle class="sc-tree" cx="415" cy="182" r="21"/><circle class="sc-tree2" cx="409" cy="176" r="10"/><rect x="516" y="199" width="8" height="22" fill="#7a5230"/><circle class="sc-tree" cx="520" cy="195" r="16"/><circle class="sc-tree2" cx="515" cy="190" r="8"/><rect x="646" y="195" width="8" height="25" fill="#7a5230"/><circle class="sc-tree" cx="650" cy="191" r="19"/><circle class="sc-tree2" cx="644" cy="185" r="10"/><rect x="766" y="189" width="8" height="23" fill="#7a5230"/><circle class="sc-tree" cx="770" cy="185" r="17"/><circle class="sc-tree2" cx="765" cy="180" r="8"/><rect x="886" y="190" width="8" height="28" fill="#7a5230"/><circle class="sc-tree" cx="890" cy="186" r="22"/><circle class="sc-tree2" cx="883" cy="179" r="11"/><rect x="1006" y="188" width="8" height="25" fill="#7a5230"/><circle class="sc-tree" cx="1010" cy="184" r="19"/><circle class="sc-tree2" cx="1004" cy="178" r="10"/><rect x="1106" y="183" width="8" height="30" fill="#7a5230"/><circle class="sc-tree" cx="1110" cy="179" r="24"/><circle class="sc-tree2" cx="1103" cy="172" r="12"/>
+    <path d="M0 320V252Q200 228 400 254T800 248T1200 252V320Z" fill="url(#sg-h2)"/>
+    <circle cx="879" cy="265" r="5" fill="#ff7ab0"/><circle cx="467" cy="302" r="5" fill="#ff7ab0"/><circle cx="822" cy="265" r="3" fill="#ff7ab0"/><circle cx="1150" cy="270" r="4" fill="#ff9a3d"/><circle cx="305" cy="296" r="3" fill="#ffffff"/><circle cx="1157" cy="305" r="3" fill="#ff7ab0"/><circle cx="1179" cy="302" r="3" fill="#ffffff"/><circle cx="209" cy="297" r="5" fill="#ff7ab0"/><circle cx="1165" cy="265" r="5" fill="#ffd23d"/><circle cx="1026" cy="305" r="5" fill="#ff9a3d"/><circle cx="653" cy="291" r="5" fill="#ff9a3d"/><circle cx="750" cy="281" r="3" fill="#ffd23d"/><circle cx="509" cy="267" r="5" fill="#ffffff"/><circle cx="1085" cy="293" r="4" fill="#ff9a3d"/><circle cx="599" cy="300" r="3" fill="#ff7ab0"/><circle cx="1058" cy="288" r="3" fill="#ffffff"/><circle cx="321" cy="293" r="4" fill="#ff7ab0"/><circle cx="168" cy="310" r="5" fill="#ffffff"/><circle cx="706" cy="306" r="4" fill="#ff9a3d"/><circle cx="944" cy="266" r="3" fill="#ffffff"/><circle cx="980" cy="306" r="5" fill="#ff7ab0"/><circle cx="134" cy="308" r="5" fill="#ffffff"/><circle cx="922" cy="280" r="5" fill="#ff9a3d"/><circle cx="720" cy="263" r="4" fill="#ffffff"/><circle cx="354" cy="301" r="3" fill="#ff9a3d"/><circle cx="130" cy="275" r="4" fill="#ffd23d"/><circle cx="517" cy="287" r="4" fill="#ff9a3d"/><circle cx="175" cy="272" r="4" fill="#ff9a3d"/><circle cx="1135" cy="279" r="3" fill="#ff9a3d"/><circle cx="1136" cy="279" r="5" fill="#ff9a3d"/><circle cx="744" cy="305" r="4" fill="#ffd23d"/><circle cx="319" cy="267" r="3" fill="#ffd23d"/><circle cx="485" cy="304" r="3" fill="#ff7ab0"/><circle cx="1003" cy="299" r="3" fill="#ffffff"/><circle cx="587" cy="262" r="3" fill="#ff9a3d"/><circle cx="1104" cy="285" r="5" fill="#ffffff"/><circle cx="267" cy="306" r="5" fill="#ff7ab0"/><circle cx="945" cy="311" r="5" fill="#ff9a3d"/><circle cx="825" cy="287" r="4" fill="#ff7ab0"/><circle cx="996" cy="302" r="4" fill="#ff7ab0"/><circle cx="400" cy="266" r="3" fill="#ff9a3d"/><circle cx="342" cy="269" r="4" fill="#ff7ab0"/><circle cx="219" cy="262" r="5" fill="#ffd23d"/><circle cx="1108" cy="268" r="4" fill="#ff7ab0"/><circle cx="154" cy="275" r="5" fill="#ff9a3d"/><circle cx="314" cy="302" r="4" fill="#ffffff"/>
   </svg>
 </div>
 <div id="app">
   <header class="bar">
-    <button class="chip" id="b-home" type="button" aria-label="Xarita">🗺️ <span>Xarita</span></button>
-    <button class="chip" id="b-cape" type="button" aria-label="Plashlar">🦸 <span>Plash</span></button>
+    <button class="chip ic" id="b-home" type="button" aria-label="Xaritaga qaytish">🗺️</button>
+    <button class="chip ic" id="b-cape" type="button" aria-label="Plashlar">🦸</button>
     <span class="spacer"></span>
-    <span class="chip" aria-label="Yulduzlar">⭐ <span id="star-count">0</span></span>
-    <button class="chip" id="b-sound" type="button" aria-label="Ovoz">🔊</button>
+    <span class="chip starpill" aria-label="Yulduzlar">⭐ <span id="star-count">0</span></span>
+    <button class="chip ic" id="b-sound" type="button" aria-label="Ovoz">🔊</button>
   </header>
 
   <section class="screen start" id="s-start">
-    <div class="hero-big" id="start-hero"></div>
+    <div class="podium"><div class="hero-big" id="start-hero"></div></div>
     <h1 class="logo">Super <span id="logo-name">Botir</span></h1>
     <p class="tag">Devlar sonlar, harflar va ranglarni o'g'irlab ketdi! Savollarga to'g'ri javob ber va shaharni qutqar!</p>
-    <label class="namebox" for="hero-name">Qahramon ismi: <input id="hero-name" maxlength="12" autocomplete="off" value="Botir"></label>
-    <div class="btnrow"><button class="btn alt sm" id="b-photo" type="button">📷 Rasm qo'yish</button><button class="btn alt sm" id="b-nophoto" type="button">✕ Rasmsiz</button></div>
-    <input type="file" id="photo-in" accept="image/*" hidden>
-    <button class="btn" id="b-play" type="button">▶ O'ynash</button>
-    <button class="btn alt sm parentbtn" id="b-parent" type="button">👨‍👩‍👦 Ota-onalar paneli</button>
-    <details class="parents">
-      <summary>Ota-onalar uchun</summary>
-      <p>O'yin 5–6 yoshli bolalarni maktabga tayyorlash uchun: 1 dan 20 gacha sonlar, sanash, 10 ichida qo'shish va ayirish, o'zbek lotin alifbosi, shakllar, ranglar, mantiq va atrof-olam haqida savollar.</p>
-      <p>Har bir to'g'ri javob Devga zarba beradi. Xato javobda jazo yo'q: bola qayta urinadi, ikki xatodan keyin to'g'ri javob yonib turadi. Savollar har safar yangidan tuziladi.</p>
-      <p>🔊 tugmasi savolni ovoz chiqarib o'qiydi (qurilmada mos ovoz bo'lsa). Ovoz bo'lmasa, savolni bolaga o'qib bering. Kuniga 10–15 daqiqa o'ynash yetarli.</p>
-    </details>
+    <button class="btn play" id="b-play" type="button">▶ O'ynash</button>
+    <button class="linkbtn" id="b-settings" type="button">⚙️ Ota-onalar uchun</button>
   </section>
 
   <section class="screen" id="s-map" hidden>
@@ -793,6 +884,23 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.05}
     <div class="bgarea" id="bg-area"></div>
     <p class="bubble" id="bg-msg" aria-live="polite" hidden></p>
     <div class="btnrow" id="bg-next-row" hidden><button class="btn" id="bg-next" type="button">Keyingi bosqich ▶</button></div>
+  </section>
+
+  <section class="screen photo" id="s-settings" hidden>
+    <h2 style="font-size:1.8rem">Ota-onalar uchun</h2>
+    <div class="pcard setcard">
+    <label class="namebox" for="hero-name">Qahramon ismi: <input id="hero-name" maxlength="12" autocomplete="off" value="Botir"></label>
+    <div class="btnrow"><button class="btn alt sm" id="b-photo" type="button">📷 Rasm qo'yish</button><button class="btn alt sm" id="b-nophoto" type="button">✕ Rasmsiz</button></div>
+    <input type="file" id="photo-in" accept="image/*" hidden>
+    <button class="btn alt sm parentbtn" id="b-parent" type="button">👨‍👩‍👦 Ota-onalar paneli</button>
+    <details class="parents">
+      <summary>Ota-onalar uchun</summary>
+      <p>O'yin 5–6 yoshli bolalarni maktabga tayyorlash uchun: 1 dan 20 gacha sonlar, sanash, 10 ichida qo'shish va ayirish, o'zbek lotin alifbosi, shakllar, ranglar, mantiq va atrof-olam haqida savollar.</p>
+      <p>Har bir to'g'ri javob Devga zarba beradi. Xato javobda jazo yo'q: bola qayta urinadi, ikki xatodan keyin to'g'ri javob yonib turadi. Savollar har safar yangidan tuziladi.</p>
+      <p>🔊 tugmasi savolni ovoz chiqarib o'qiydi (qurilmada mos ovoz bo'lsa). Ovoz bo'lmasa, savolni bolaga o'qib bering. Kuniga 10–15 daqiqa o'ynash yetarli.</p>
+    </details>
+    </div>
+    <button class="btn alt" id="set-close" type="button">← Orqaga</button>
   </section>
 
   <section class="screen" id="s-cape" hidden>
@@ -1220,12 +1328,14 @@ const PRAISE = ["Barakalla!", "Zo'r!", "Ajoyib!", "Qoyil!", "To'g'ri!", "Super!"
 const TRY = ["Yana bir bor urinib ko'r!", "Shoshilma, yaxshilab qara!", "Hechqisi yo'q, yana urin!"];
 
 let cur = null;
-const SCREENS = ["s-start", "s-map", "s-play", "s-tank", "s-race", "s-quran", "s-sura", "s-qquiz", "s-qdone", "s-sky", "s-photo", "s-run", "s-maze", "s-write", "s-puzzle", "s-paint", "s-gate", "s-parent", "s-rest", "s-brain", "s-bgame", "s-win", "s-cape"];
+const SCREENS = ["s-start", "s-map", "s-play", "s-tank", "s-race", "s-quran", "s-sura", "s-qquiz", "s-qdone", "s-sky", "s-photo", "s-run", "s-maze", "s-write", "s-puzzle", "s-paint", "s-gate", "s-parent", "s-rest", "s-brain", "s-bgame", "s-settings", "s-win", "s-cape"];
 function show(id) {
   if (overLimit() && !["s-start", "s-rest", "s-gate", "s-parent", "s-photo"].includes(id)) id = "s-rest";
   curScreen = id;
+  setScene(id);
   if (id === "s-rest") $("rest-hero").innerHTML = heroSVG();
   SCREENS.forEach((s) => { $(s).hidden = s !== id; });
+  { const el = $(id); el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); el.scrollTop = 0; }
   $("b-home").hidden = id === "s-start" || id === "s-map";
   $("b-cape").hidden = ["s-start", "s-play", "s-tank", "s-race", "s-qquiz", "s-sky", "s-photo", "s-run", "s-maze", "s-gate", "s-parent", "s-rest", "s-bgame"].includes(id);
   if (id !== "s-bgame") BG.tok++;
@@ -1237,6 +1347,8 @@ function show(id) {
   if (id !== "s-play" && "speechSynthesis" in window) speechSynthesis.cancel();
 }
 function renderTop() {
+  if (shownStars !== null && state.stars > shownStars) starFly();
+  shownStars = state.stars;
   $("star-count").textContent = state.stars;
   $("b-sound").textContent = state.sound ? "🔊" : "🔇";
   $("b-sound").setAttribute("aria-label", state.sound ? "Ovozni o'chirish" : "Ovozni yoqish");
@@ -1246,37 +1358,6 @@ const bossOpen = () => WORLDS.every((w) => (state.best[w.id] || 0) > 0);
 const starRow = (n, max = 3) => Array.from({ length: max }, (_, i) => `<span class="${i < n ? "" : "dim"}">⭐</span>`).join("");
 
 /* ---------- Xarita ---------- */
-function renderMap() {
-  $("map-hero").innerHTML = heroSVG();
-  $("map-say").textContent = `Salom! Men Super ${state.name}. Qaysi dunyoni qutqaramiz?`;
-  const box = $("worlds"); box.innerHTML = "";
-  const extras = [RUN, MAZE, SKY, TANK, RACE, BRAIN, WRITE, PUZZLE, PAINT, QURAN, BOSS], wide = [RUN, BRAIN, WRITE, QURAN, BOSS];
-  const head = (t) => { const s = document.createElement("h3"); s.className = "sect"; s.textContent = t; box.appendChild(s); };
-  [...WORLDS, ...extras].forEach((w) => {
-    if (w === WORLDS[0]) head("🌍 Dunyolar");
-    if (w === RUN) head("🎮 Katta o'yinlar");
-    if (w === BRAIN) head("🧠 Boshqotirmalar");
-    if (w === WRITE) head("✏️ Yozish va ijod");
-    if (w === QURAN) head("📖 Suralar va 👑 Katta jang");
-    const b = document.createElement("button");
-    const locked = w === BOSS && !bossOpen();
-    b.type = "button";
-    b.className = "world" + (wide.includes(w) ? " wide" : "") + (locked ? " locked" : "");
-    b.style.setProperty("--w", w.w);
-    const status = w === BOSS && locked ? `${WORLDS.length} ta dunyoni qutqar` : w.status ? w.status() : `<span class="bigstars">${starRow(state.best[w.id] || 0)}</span>`;
-    b.innerHTML = `<span class="ico">${locked ? "🔒" : w.icon ? w.icon() : w.ico}</span><span class="wt"><b class="wn">${w.name}</b><small>${w.sub || w.dev}</small>
-      <span class="stars">${status}</span></span>`;
-    b.onclick = () => {
-      sfx.tap();
-      if (locked) { $("map-say").textContent = `Avval ${WORLDS.length} ta dunyoni qutqar, keyin Katta jang ochiladi!`; speak($("map-say").textContent); return; }
-      if (w.go) w.go(); else startMission(w);
-    };
-    box.appendChild(b);
-  });
-  show("s-map");
-  speak($("map-say").textContent);
-}
-
 /* ---------- Jang ---------- */
 function pips() {
   $("hp-dev").innerHTML = Array.from({ length: cur.max }, (_, i) => `<i class="${i < cur.hp ? "" : "off"}"></i>`).join("");
@@ -2199,9 +2280,9 @@ $("photo-in").addEventListener("change", (e) => {
   });
   ["pointerup", "pointercancel"].forEach((t) => cv.addEventListener(t, () => { PH.drag = null; }));
   $("ph-zoom").addEventListener("input", (e) => { PH.z = +e.target.value; if (PH.img) drawPhoto(); });
-  $("ph-save").onclick = () => { if (!PH.img) return; savePhoto(); sfx.good(); refreshHero(); show("s-start"); };
+  $("ph-save").onclick = () => { if (!PH.img) return; savePhoto(); sfx.good(); refreshHero(); show("s-settings"); };
   $("ph-new").onclick = () => $("b-photo").click();
-  $("ph-cancel").onclick = () => { sfx.tap(); show("s-start"); };
+  $("ph-cancel").onclick = () => { sfx.tap(); show("s-settings"); };
 })();
 
 /* ---------- Qahramon yo'li ---------- */
@@ -3506,6 +3587,76 @@ const BGAMES = [
   { id: "shadow", name: "Soyasini top", ico: "👤", w: "#e8e8f4", desc: "Narsa va uning soyasi", levels: 8, start: (lv) => bgQuiz(4, (k) => shadowQ(lv, k)) },
   { id: "riddle", name: "Topishmoqlar", ico: "🤔", w: "#ffe7d1", desc: "Topishmoq va masalalar", levels: 8, start: (lv) => bgQuiz(4, (k) => riddleQ(lv, k)) },
 ];
+
+/* ---------- Professional grafika: sahna, xarita, mukofot ---------- */
+const SCENE_OF = { "s-quran": "garden", "s-sura": "garden", "s-qquiz": "garden", "s-qdone": "garden", "s-brain": "night", "s-bgame": "night", "s-rest": "night" };
+function setScene(id) {
+  let sc = SCENE_OF[id] || "day";
+  if ((id === "s-play" || id === "s-win") && cur && cur.w === BOSS) sc = "dusk";
+  document.documentElement.dataset.scene = sc;
+}
+let shownStars = null;
+function starFly(from) {
+  const c = document.querySelector(".starpill"), r = c.getBoundingClientRect();
+  const sx = from ? from.x : innerWidth / 2, sy = from ? from.y : innerHeight / 2;
+  const s = document.createElement("span"); s.className = "flystar"; s.textContent = "⭐";
+  s.style.left = sx + "px"; s.style.top = sy + "px"; document.body.appendChild(s);
+  const a = s.animate([{ transform: "translate(-50%,-50%) scale(.6)", opacity: 0 }, { transform: "translate(-50%,-50%) scale(1.8)", opacity: 1, offset: 0.25 },
+    { transform: `translate(calc(-50% + ${r.left + r.width / 2 - sx}px), calc(-50% + ${r.top + r.height / 2 - sy}px)) scale(.7)`, opacity: 1 }], { duration: 900, easing: "cubic-bezier(.5,0,.3,1)" });
+  a.onfinish = () => { s.remove(); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); tone(1568, 0, 0.12, "triangle", 0.1); };
+}
+const JOURNEY_X = [0.26, 0.72, 0.3, 0.74, 0.28, 0.7, 0.5];
+function renderJourney(box) {
+  const W = Math.max(300, box.clientWidth || 358), nodes = [...WORLDS, BOSS], STEP = 122, H = 92 + (nodes.length - 1) * STEP + 90;
+  const pts = nodes.map((_, i) => [JOURNEY_X[i] * W, 92 + i * STEP]);
+  const d = pts.map(([x, y], i) => (i ? `C ${pts[i - 1][0]} ${pts[i - 1][1] + STEP * 0.55} ${x} ${y - STEP * 0.55} ${x} ${y}` : `M ${x} ${y}`)).join(" ");
+  const firstOpen = WORLDS.findIndex((w) => !(state.best[w.id] > 0));
+  const doneTo = firstOpen < 0 ? nodes.length - 1 : firstOpen;
+  const dDone = pts.slice(0, doneTo + 1).map(([x, y], i) => (i ? `C ${pts[i - 1][0]} ${pts[i - 1][1] + STEP * 0.55} ${x} ${y - STEP * 0.55} ${x} ${y}` : `M ${x} ${y}`)).join(" ");
+  const j = document.createElement("div"); j.className = "journey"; j.style.height = H + "px";
+  j.innerHTML = `<svg class="jroad" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <path d="${d}" class="road-edge"/><path d="${d}" class="road-base"/><path d="${dDone}" class="road-done"/><path d="${d}" class="road-dash"/></svg>`;
+  nodes.forEach((w, i) => {
+    const locked = w === BOSS && !bossOpen(), stars = state.best[w.id] || 0, current = w !== BOSS && i === firstOpen;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "wnode" + (stars ? " done" : "") + (current ? " current" : "") + (locked ? " locked" : "") + (w === BOSS ? " boss" : "");
+    b.style.left = pts[i][0] + "px"; b.style.top = pts[i][1] + "px"; b.style.setProperty("--w", w.w);
+    b.setAttribute("aria-label", `${w.name}${locked ? ", yopiq" : ""}`);
+    b.innerHTML = `<span class="badge"><span class="bico">${locked ? "🔒" : w.ico}</span></span><span class="nlabel">${w.name}</span>${w === BOSS ? (locked ? `<span class="nsub">${WORLDS.length} ta dunyoni qutqar</span>` : "") : `<span class="nstars">${starRow(stars)}</span>`}${current ? `<span class="nhero">${heroSVG()}</span>` : ""}`;
+    b.onclick = () => {
+      sfx.tap();
+      if (locked) { $("map-say").textContent = `Avval ${WORLDS.length} ta dunyoni qutqar, keyin Katta jang ochiladi!`; speak($("map-say").textContent); return; }
+      startMission(w);
+    };
+    j.appendChild(b);
+  });
+  box.appendChild(j);
+}
+function gameCard(w, wide) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "gcard" + (wide ? " wide" : ""); b.style.setProperty("--w", w.w);
+  const status = w.status ? w.status() : `<span class="bigstars">${starRow(state.best[w.id] || 0)}</span>`;
+  b.innerHTML = `<span class="art"><span class="aico">${w.icon ? w.icon() : w.ico}</span></span><span class="gtx"><b>${w.name}</b><small>${w.sub || w.dev}</small><span class="gst">${status}</span></span>`;
+  b.onclick = () => { sfx.tap(); w.go(); };
+  return b;
+}
+function renderMap() {
+  $("map-hero").innerHTML = heroSVG();
+  $("map-say").textContent = `Salom! Men Super ${state.name}. Qaysi dunyoni qutqaramiz?`;
+  const box = $("worlds"); box.innerHTML = ""; box.className = "mapbody";
+  show("s-map");
+  const head = (t) => { const s = document.createElement("h3"); s.className = "sect"; s.textContent = t; box.appendChild(s); };
+  const rail = (list) => { const r = document.createElement("div"); r.className = "rail"; list.forEach((w) => r.appendChild(gameCard(w))); box.appendChild(r); };
+  head("🌍 Sarguzasht yo'li");
+  renderJourney(box);
+  (typeof MAP_EXTRA === "function") && MAP_EXTRA(box, head, rail);
+  head("🎮 Katta o'yinlar"); rail([RUN, MAZE, SKY, TANK, RACE]);
+  head("🧠 Aql va ijod"); rail([BRAIN, WRITE, PUZZLE, PAINT]);
+  head("📖 Suralar"); box.appendChild(gameCard(QURAN, true));
+  speak($("map-say").textContent);
+}
+$("b-settings").onclick = () => { sfx.tap(); show("s-settings"); };
+$("set-close").onclick = () => { sfx.tap(); show("s-start"); };
 
 /* ---------- Ishga tushirish ---------- */
 function start(data) {
