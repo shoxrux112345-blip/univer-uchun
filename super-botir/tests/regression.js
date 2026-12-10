@@ -36,6 +36,8 @@ const { chromium } = require('playwright');
     bgOpen(BGAMES[3], 4); [...DF.diffs].forEach(k => diffTap(k, $("df-b").children[k])); await until(() => BG.solved); out.push('diff:' + BG.solved);
     for (const gi of [4, 5]) { bgOpen(BGAMES[gi], 5); await until(() => BG.solved, async () => { const box = $("bg-area").querySelector('.opts'); if (BG.q && box && !box.dataset.busy) { box.children[BG.q.opts.findIndex(o => o.ok)].click(); await sleep(950); } }); out.push(BGAMES[gi].id + ':' + BG.solved); }
     return out.join(' '); });
+  await run('city', async () => { CITYG.go(); await sleep(300); cityMission('pizza'); C.x = C.m.tx; C.y = C.m.ty; await sleep(200); C.x = C.m.tx; C.y = C.m.ty; await sleep(200); const ok = !C.m; cityMission('fire'); C.x = C.m.f.door[0]; C.y = C.m.f.door[1]; await sleep(200); C.water = true; await sleep(3600); C.water = false; return ok && !C.m; });
+  await run('chess', async () => { bgOpen(CHESS_G, 9); for (const [x, y] of [[1, 2], [3, 1], [4, 3]]) chTap(x, y, $("ch-b").querySelector(`[data-x="${x}"][data-y="${y}"]`)); await sleep(500); const a = BG.solved; bgOpen(CHESS_G, 16); const w = pwMoves('w').length; return a + ' pawnwar-moves=' + w; });
   await run('parent', async () => { openParent(); const a = !$("s-parent").hidden; state.limit = 15; state.time[dayKey()] = 20 * 60; show("s-map"); const rest = !$("s-rest").hidden; state.limit = 0; save(); show("s-start"); return `panel=${a} rest=${rest} topics=${$("pp-topics").children.length}`; });
   console.log('overflow', await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), 'errors', errs.length ? errs : 'none');
   await b.close();

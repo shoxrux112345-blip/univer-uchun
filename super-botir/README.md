@@ -1,6 +1,6 @@
 # Super Botir
 
-5–6 yoshli bolalar uchun o'zbekcha maktabga tayyorlov o'yini. Super qahramon Devlarni savollarga to'g'ri javob berib yengadi.
+5–7 yoshli bolalar uchun o'zbekcha maktabga tayyorlov o'yini. Super qahramon Devlarni savollarga to'g'ri javob berib yengadi.
 Bitta fayl: `index.html` ni brauzerda oching (internet faqat shriftlar uchun kerak).
 
 ## Tarkib
@@ -9,6 +9,11 @@ Bitta fayl: `index.html` ni brauzerda oching (internet faqat shriftlar uchun ker
 - **Boshqotirmalar:** Robotcha (dasturlash), Rasmli sudoku, Juftini top, Farqini top, Soyasini top, Topishmoqlar.
 - **Yozish va ijod:** raqam va harflarni yozishni o'rganish, rasmdan jumboq, rang berish kitobi.
 - **Suralar:** 9 ta qisqa sura (arabcha matn, lotincha talaffuz, mazmun, sinov). Tilovatni ustozdan eshitib o'rganing.
+- **Super Shahar:** ochiq dunyo shahar o'yini (zo'ravonliksiz). Joystik bilan katta shaharda haydash; vazifalar: pitsani raqamli uyga yetkazish,
+  taksi, o't o'chirish, politsiya mashinasida sho'x Devni ushlash, yulduz terish. Svetofor qoidalari (qizilda kutsa — maqtov va tanga),
+  boshqa mashinalar, mini-xarita, garaj (tangalarga yangi mashina va rang).
+- **Shaxmat maktabi:** 16 ta dars — Rux, Fil, Farzin, Shoh, Ot, Piyoda (yulduz terish masalalari), dushmanni yeyish va
+  kompyuterga qarshi "Piyodalar jangi".
 - **Kunlik vazifalar va stikerlar:** har kuni 3 ta vazifa; bajarilsa sovg'a sandig'i ochiladi (⭐ +3 va yangi stiker). 24 ta stiker albomi, har 10 ta yulduzda ham yangi stiker.
 - **Bozor:** 1, 2, 5 so'mlik tangalar bilan aniq to'lash, qaytim va jami narx (6 bosqich).
 - **Musiqa:** rangli pianino (do-re-mi) va "Kuyni takrorla" xotira o'yini (8 bosqich), erkin chalish.

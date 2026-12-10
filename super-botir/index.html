@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Symbols+2&family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap">
 <style>
 /* Layout: one-screen arcade in a sky world. Hero vs Dev arena on top, giant tap-answers below. */
 :root{
@@ -680,6 +680,54 @@ body{background:var(--sky1);background-image:none}
 .pkey .pa{font-size:clamp(1.4rem,6vw,2rem)}
 .pkey .pn{font-family:var(--display);font-weight:800;font-size:1rem;color:#fff;text-shadow:0 2px 0 rgb(0 0 0 / .25)}
 .pkey.lit,.pkey:active{translate:0 5px;filter:brightness(1.25) saturate(1.2);box-shadow:inset 0 -4px 0 rgb(0 0 0 / .15),0 0 18px var(--c)}
+/* Super Shahar */
+.cityscr{gap:0}
+.cityfield{position:relative;flex:1 0 auto;min-height:440px;border-radius:24px;overflow:hidden;background:#5d6376;touch-action:none;box-shadow:0 7px 0 var(--card-edge),0 14px 26px rgb(27 35 80 / .2)}
+#city-cv{position:absolute;inset:0;display:block;width:100%;height:100%}
+.chud{position:absolute;left:10px;right:10px;top:10px;z-index:2;display:flex;align-items:flex-start;gap:8px;pointer-events:none}
+.cmission{flex:1;min-width:0;padding:6px 12px;border-radius:14px;background:rgb(255 255 255 / .9);font-weight:800;font-size:.9rem;line-height:1.25;box-shadow:0 3px 0 rgb(0 0 0 / .15)}
+#c-mini{flex:none;width:84px;height:84px;border:3px solid #fff;border-radius:12px;box-shadow:0 3px 8px rgb(0 0 0 / .3)}
+.cbtns-top{position:absolute;left:10px;top:62px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.joy{position:absolute;left:16px;bottom:16px;z-index:3;width:132px;height:132px;border-radius:50%;background:rgb(255 255 255 / .22);border:3px solid rgb(255 255 255 / .6);touch-action:none}
+.knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd23d 60%,#e8a512);box-shadow:0 4px 10px rgb(0 0 0 / .35);pointer-events:none}
+.cact{position:absolute;right:16px;bottom:22px;z-index:3;display:flex;flex-direction:column;gap:12px}
+.cbtn{width:72px;height:72px;border:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#bfe6ff 60%,#7fb8e8);box-shadow:0 5px 0 #4f86c2,0 8px 14px rgb(0 0 0 / .3);font-size:2rem;touch-action:none}
+.cbtn:active{translate:0 3px}
+#c-water{background:radial-gradient(circle at 35% 30%,#fff,#7fd6ff 60%,#2b8ad9);animation:pulse 1s infinite}
+#cnote{top:auto;bottom:170px}
+.cpanel{position:absolute;inset:10px;z-index:5;display:flex;flex-direction:column;gap:8px;overflow-y:auto;padding:14px;border-radius:20px;background:rgb(255 255 255 / .97);box-shadow:0 14px 30px rgb(0 0 0 / .35)}
+.cpanel h3{font-size:1.4rem}
+.cmis{display:flex;align-items:center;gap:10px;padding:10px;border:none;border-radius:16px;background:var(--sky-lo);text-align:left;box-shadow:0 3px 0 var(--card-edge)}
+.cmis .cmi{font-size:2rem}
+.cmis b{display:block;font-family:var(--display);font-size:1.1rem}
+.cmis small{font-weight:800;color:var(--muted)}
+.cmis .cmr{margin-left:auto;font-weight:800;white-space:nowrap}
+#c-prev{align-self:center;width:200px;height:120px}
+.gcars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gcar{display:flex;flex-direction:column;gap:2px;padding:8px;border:3px solid transparent;border-radius:14px;background:var(--sky-lo);box-shadow:0 3px 0 var(--card-edge)}
+.gcar.on{border-color:var(--good)}
+.gcar b{font-family:var(--display)}
+.gcar small{font-weight:800;color:var(--muted)}
+/* Shaxmat */
+.chlessons{display:flex;gap:6px;width:100%;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.chlessons button{flex:none;min-width:46px;height:46px;border:3px solid transparent;border-radius:14px;background:var(--card);box-shadow:0 3px 0 var(--card-edge);font-family:"Noto Sans Symbols 2","Segoe UI Symbol","DejaVu Sans",sans-serif;font-size:1.5rem;color:var(--ink)}
+.chlessons button.on{border-color:var(--suit)}
+.chboard{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);width:min(100%,380px);aspect-ratio:1;margin:10px 0;border-radius:12px;overflow:hidden;box-shadow:0 0 0 8px #8a5a2b,0 0 0 10px #5a3a1a,0 14px 26px rgb(27 35 80 / .3)}
+.chc{position:relative;display:grid;place-items:center;padding:0;border:none;background:#f3e2c3;font-size:calc(min(92vw,380px) / var(--n) * .5);line-height:1}
+.chc.dk{background:#c99a62}
+.chc.can::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:rgb(31 111 224 / .55)}
+.chc.can.hasf::after{width:84%;height:84%;background:none;border:5px solid rgb(232 52 63 / .75)}
+.chc.sel{box-shadow:inset 0 0 0 4px var(--sun)}
+.chc.nope{animation:shake .35s}
+.chcoord{position:absolute;left:3px;top:2px;font-size:.6rem;font-weight:800;opacity:.55}
+.chc .foe,.chpiece .pc,.chc .pw{font-family:"Noto Sans Symbols 2","Segoe UI Symbol","DejaVu Sans",sans-serif;line-height:1}
+.chc .foe{font-size:1.25em;color:#d23b3b;text-shadow:0 2px 0 rgb(0 0 0 / .25)}
+.chpiece{position:absolute;z-index:2;display:grid;place-items:center;width:calc(100% / var(--n));height:calc(100% / var(--n));transition:left .28s ease,top .28s ease;pointer-events:none}
+.chpiece .pc{font-size:calc(min(92vw,380px) / var(--n) * .72);color:#1f5fd0;text-shadow:2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,0 5px 5px rgb(0 0 0 / .35)}
+.chc .pw{font-size:1.35em}
+.chc .pw.w{color:#fff;text-shadow:0 0 2px #1b2350,0 0 2px #1b2350,0 0 1px #1b2350,0 3px 3px rgb(0 0 0 / .4)}
+.chc .pw.b{color:#1b2350;text-shadow:0 2px 2px rgb(0 0 0 / .3)}
+.chinfo{margin:0;font-weight:800;text-align:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -968,6 +1016,18 @@ body{background:var(--sky1);background-image:none}
     <h2 style="font-size:1.8rem">🏅 Stikerlar albomi</h2>
     <p class="bubble" id="al-sub"></p>
     <div class="album" id="album"></div>
+  </section>
+
+  <section class="screen cityscr" id="s-city" hidden>
+    <div class="cityfield" id="cityfield">
+      <canvas id="city-cv" aria-label="Super Shahar"></canvas>
+      <div class="chud"><span class="chip" id="c-coins">🪙 0</span><span class="cmission" id="c-mis">🗺️ Erkin sayr</span><canvas id="c-mini" width="96" height="96" aria-hidden="true"></canvas></div>
+      <div class="cbtns-top"><button class="chip" id="c-missions" type="button">📋 Vazifalar</button><button class="chip" id="c-garage" type="button">🚗 Garaj</button></div>
+      <div class="joy" id="c-joy" aria-label="Mashinani boshqarish"><div class="knob" id="c-knob"></div></div>
+      <div class="cact"><button class="cbtn" id="c-water" type="button" aria-label="Suv sepish" hidden>💦</button><button class="cbtn" id="c-horn" type="button" aria-label="Signal">📯</button></div>
+      <p class="bubble tnote" id="cnote" hidden></p>
+      <div class="cpanel" id="c-panel" hidden></div>
+    </div>
   </section>
 
   <section class="screen" id="s-cape" hidden>
@@ -1396,7 +1456,7 @@ const PRAISE = ["Barakalla!", "Zo'r!", "Ajoyib!", "Qoyil!", "To'g'ri!", "Super!"
 const TRY = ["Yana bir bor urinib ko'r!", "Shoshilma, yaxshilab qara!", "Hechqisi yo'q, yana urin!"];
 
 let cur = null;
-const SCREENS = ["s-start", "s-map", "s-play", "s-tank", "s-race", "s-quran", "s-sura", "s-qquiz", "s-qdone", "s-sky", "s-photo", "s-run", "s-maze", "s-write", "s-puzzle", "s-paint", "s-gate", "s-parent", "s-rest", "s-brain", "s-bgame", "s-settings", "s-album", "s-win", "s-cape"];
+const SCREENS = ["s-start", "s-map", "s-play", "s-tank", "s-race", "s-quran", "s-sura", "s-qquiz", "s-qdone", "s-sky", "s-photo", "s-run", "s-maze", "s-write", "s-puzzle", "s-paint", "s-gate", "s-parent", "s-rest", "s-brain", "s-bgame", "s-settings", "s-album", "s-city", "s-win", "s-cape"];
 function show(id) {
   if (overLimit() && !["s-start", "s-rest", "s-gate", "s-parent", "s-photo"].includes(id)) id = "s-rest";
   curScreen = id;
@@ -1405,11 +1465,12 @@ function show(id) {
   SCREENS.forEach((s) => { $(s).hidden = s !== id; });
   { const el = $(id); el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); el.scrollTop = 0; }
   $("b-home").hidden = id === "s-start" || id === "s-map";
-  $("b-cape").hidden = ["s-start", "s-play", "s-tank", "s-race", "s-qquiz", "s-sky", "s-photo", "s-run", "s-maze", "s-gate", "s-parent", "s-rest", "s-bgame"].includes(id);
+  $("b-cape").hidden = ["s-start", "s-play", "s-tank", "s-race", "s-qquiz", "s-sky", "s-photo", "s-run", "s-maze", "s-gate", "s-parent", "s-rest", "s-bgame", "s-city"].includes(id);
   if (id !== "s-bgame") BG.tok++;
   if (id !== "s-tank") stopTank();
   if (id !== "s-race") stopRace();
   if (id !== "s-sky") stopSky();
+  if (id !== "s-city") stopCity();
   if (id !== "s-run") stopRun();
   if (id !== "s-maze") stopMaze();
   if (id !== "s-play" && "speechSynthesis" in window) speechSynthesis.cancel();
@@ -3667,7 +3728,7 @@ const SCENE_OF = { "s-quran": "garden", "s-sura": "garden", "s-qquiz": "garden",
 function setScene(id) {
   let sc = SCENE_OF[id] || "day";
   if ((id === "s-play" || id === "s-win") && cur && cur.w === BOSS) sc = "dusk";
-  if (id === "s-bgame" && BG.game && BG.game.id === "shop") sc = "day";
+  if (id === "s-bgame" && BG.game && ["shop", "chess"].includes(BG.game.id)) sc = "day";
   document.documentElement.dataset.scene = sc;
 }
 let shownStars = null;
@@ -3927,7 +3988,486 @@ function musicStart(lv) {
   };
   setTimeout(() => { if (tok === BG.tok) play(); }, 900);
 }
-function MAP_EXTRA(box, head, rail) { head("🎪 Bozor, musiqa va stikerlar"); rail([SHOP, MUSIC, ALBUM]); }
+
+
+/* ---------- Super Shahar: shahar va chizish ---------- */
+const CB = 300, CR = 90, CN = 8, CW = CN * CB + (CN + 1) * CR;
+const bx = (i) => CR + i * (CB + CR), roadC = (i) => bx(i) - CR / 2;
+const CITY_SPECIAL = { "1,1": ["pizza", "🍕", "Pitsa", "#e8534a"], "5,2": ["fire", "🚒", "O't o'chirish", "#d94a3a"], "2,5": ["police", "🚓", "Politsiya", "#3a6fd9"],
+  "6,1": ["school", "🏫", "Maktab", "#f2a93b"], "1,6": ["market", "🛒", "Bozor", "#8a4bd6"], "3,3": ["park"], "6,5": ["park"], "4,6": ["pond"] };
+const ROOFS = ["#e8534a", "#f2a93b", "#3a8fd9", "#8a4bd6", "#2fae6b", "#ff7aa8", "#7a5a3a", "#5c6bc0"];
+const CITY = { houses: [], solids: [], specials: [], lights: [], parks: [] };
+function seeded(s) { return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+function genCity() {
+  const R = seeded(20261210); Object.assign(CITY, { houses: [], solids: [], specials: [], lights: [], parks: [] });
+  for (let j = 0; j < CN; j++) for (let i = 0; i < CN; i++) {
+    const x = bx(i), y = bx(j), sp = CITY_SPECIAL[`${i},${j}`];
+    if (sp && sp[0] === "park") { CITY.parks.push({ x, y, trees: Array.from({ length: 9 }, () => [x + 30 + R() * (CB - 60), y + 30 + R() * (CB - 60), 14 + R() * 10]) }); continue; }
+    if (sp && sp[0] === "pond") { const s = { x: x + 40, y: y + 50, w: CB - 80, h: CB - 100, pond: true }; CITY.solids.push(s); CITY.parks.push({ x, y, trees: [] , pond: s }); continue; }
+    if (sp) { const s = { x: x + 34, y: y + 40, w: CB - 68, h: CB - 74, id: sp[0], ico: sp[1], label: sp[2], col: sp[3], door: [x + CB / 2, y - 24] }; CITY.specials.push(s); CITY.solids.push(s); continue; }
+    const L = (CB - 16 - 42) / 2;
+    for (let k = 0; k < 4; k++) {
+      const hx = x + 22 + (k % 2) * (L + 14), hy = y + 22 + (k >> 1) * (L + 14), w = L - R() * 18, hgt = L - R() * 18;
+      const h = { x: hx, y: hy, w, h: hgt, roof: ROOFS[Math.floor(R() * ROOFS.length)], num: 0, door: [hx + w / 2, k < 2 ? y - 24 : y + CB + 24] };
+      CITY.houses.push(h); CITY.solids.push(h);
+    }
+  }
+  const order = CITY.houses.map((_, i) => i).sort(() => R() - 0.5).slice(0, 20);
+  order.forEach((hi, n) => { CITY.houses[hi].num = n + 1; });
+  for (let k = 0; k < 9; k++) CITY.lights.push({ i: 1 + Math.floor(R() * (CN - 1)), j: 1 + Math.floor(R() * (CN - 1)), off: R() * 10, waited: false, warned: 0 });
+}
+const lightState = (L, t) => { const ph = (t / 1000 + L.off) % 10.5; return ph < 5 ? "g" : ph < 6.5 ? "y" : "r"; };
+const CAR_TYPES = {
+  sedan: { name: "Sedan", price: 0, L: 46, W: 24 }, jeep: { name: "Jip", price: 30, L: 48, W: 27 }, taxi: { name: "Taksi", price: 40, L: 46, W: 24, col: "#ffc83d" },
+  sport: { name: "Poyga mashinasi", price: 60, L: 46, W: 23 }, bus: { name: "Avtobus", price: 90, L: 72, W: 27, col: "#ff9a3d" },
+  fire: { name: "O't o'chiruvchi", L: 66, W: 27, col: "#d9342b" }, police: { name: "Politsiya", L: 48, W: 24, col: "#f4f6fb" }, dev: { name: "Dev", L: 46, W: 24, col: "#8a4bd6" },
+};
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function drawCar(ctx, x, y, ang, type, paint, t = 0) {
+  const T = CAR_TYPES[type] || CAR_TYPES.sedan, L = T.L, W = T.W, col = T.col || paint;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+  ctx.fillStyle = "rgba(0,0,0,.25)"; rrect(ctx, -L / 2 + 3, -W / 2 + 4, L, W, 7); ctx.fill();
+  ctx.fillStyle = col; rrect(ctx, -L / 2, -W / 2, L, W, 7); ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,.22)"; rrect(ctx, -L / 2 + 2, -W / 2 + 2, L - 4, W / 2 - 3, 5); ctx.fill();
+  if (type === "bus") {
+    ctx.fillStyle = "#24344f"; for (let k = -L / 2 + 10; k < L / 2 - 14; k += 11) { ctx.fillRect(k, -W / 2 + 3, 7, 4); ctx.fillRect(k, W / 2 - 7, 7, 4); }
+    ctx.fillStyle = "#2c3e66"; rrect(ctx, L / 2 - 12, -W / 2 + 4, 8, W - 8, 3); ctx.fill();
+  } else if (type === "fire") {
+    ctx.fillStyle = "#2c3e66"; rrect(ctx, L / 2 - 16, -W / 2 + 4, 10, W - 8, 3); ctx.fill();
+    ctx.strokeStyle = "#eef2fb"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-L / 2 + 6, -5); ctx.lineTo(L / 2 - 20, -5); ctx.moveTo(-L / 2 + 6, 5); ctx.lineTo(L / 2 - 20, 5);
+    for (let k = -L / 2 + 8; k < L / 2 - 20; k += 7) { ctx.moveTo(k, -5); ctx.lineTo(k, 5); } ctx.stroke();
+  } else {
+    ctx.fillStyle = "#2c3e66"; rrect(ctx, L * 0.08, -W / 2 + 3, L * 0.2, W - 6, 4); ctx.fill(); rrect(ctx, -L * 0.36, -W / 2 + 4, L * 0.14, W - 8, 3); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.18)"; rrect(ctx, -L * 0.2, -W / 2 + 4, L * 0.26, W - 8, 4); ctx.fill();
+    if (type === "sport") { ctx.fillStyle = "#fff"; ctx.fillRect(-L / 2, -2, L, 4); ctx.fillStyle = "#222"; ctx.fillRect(-L / 2 - 3, -W / 2 + 2, 5, W - 4); }
+    if (type === "taxi") { ctx.fillStyle = "#222"; ctx.fillRect(-6, -5, 10, 10); ctx.fillStyle = "#fff"; ctx.font = "bold 7px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("T", -1, 0.5); }
+    if (type === "police") { const on = Math.floor(t / 180) % 2; ctx.fillStyle = on ? "#3a6fff" : "#9fb4ff"; ctx.fillRect(-4, -W / 2 + 4, 6, W / 2 - 4); ctx.fillStyle = on ? "#ff9a9a" : "#ff2d3d"; ctx.fillRect(-4, 0, 6, W / 2 - 4); ctx.fillStyle = "#1b2350"; ctx.fillRect(-L / 2 + 2, -1.5, L - 4, 3); }
+    if (type === "dev") { ctx.fillStyle = "#ffc83d"; ctx.beginPath(); ctx.moveTo(-8, -W / 2 + 2); ctx.lineTo(-2, -W / 2 - 7); ctx.lineTo(2, -W / 2 + 2); ctx.moveTo(-8, W / 2 - 2); ctx.lineTo(-2, W / 2 + 7); ctx.lineTo(2, W / 2 - 2); ctx.fill(); }
+    if (type === "jeep") { ctx.fillStyle = "rgba(0,0,0,.25)"; for (let k = -L / 2 + 8; k < L / 2 - 14; k += 6) ctx.fillRect(k, -W / 2 + 4, 3, W - 8); }
+  }
+  ctx.fillStyle = "#fff6b0"; ctx.fillRect(L / 2 - 3, -W / 2 + 3, 3, 5); ctx.fillRect(L / 2 - 3, W / 2 - 8, 3, 5);
+  ctx.fillStyle = "#ff4d4d"; ctx.fillRect(-L / 2, -W / 2 + 3, 3, 5); ctx.fillRect(-L / 2, W / 2 - 8, 3, 5);
+  ctx.restore();
+}
+function drawTree(ctx, x, y, r) {
+  ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.beginPath(); ctx.arc(x + 5, y + 6, r, 0, 7); ctx.fill();
+  ctx.fillStyle = "#3f9d4a"; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  ctx.fillStyle = "#6cc770"; ctx.beginPath(); ctx.arc(x - r * 0.3, y - r * 0.3, r * 0.5, 0, 7); ctx.fill();
+}
+function drawCity(ctx, cx, cy, vw, vh, t) {
+  ctx.fillStyle = "#5d6376"; ctx.fillRect(cx, cy, vw, vh);
+  const i0 = Math.max(0, Math.floor((cx - CR) / (CB + CR))), i1 = Math.min(CN - 1, Math.floor((cx + vw) / (CB + CR)));
+  const j0 = Math.max(0, Math.floor((cy - CR) / (CB + CR))), j1 = Math.min(CN - 1, Math.floor((cy + vh) / (CB + CR)));
+  ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 3; ctx.setLineDash([18, 16]); ctx.beginPath();
+  for (let k = 0; k <= CN; k++) { const r = roadC(k); ctx.moveTo(cx, r); ctx.lineTo(cx + vw, r); ctx.moveTo(r, cy); ctx.lineTo(r, cy + vh); }
+  ctx.stroke(); ctx.setLineDash([]);
+  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+    const x = bx(i), y = bx(j);
+    ctx.fillStyle = "#cfd3df"; rrect(ctx, x - 6, y - 6, CB + 12, CB + 12, 18); ctx.fill();
+    ctx.fillStyle = "#8fd08a"; rrect(ctx, x, y, CB, CB, 14); ctx.fill();
+  }
+  CITY.parks.forEach((p) => {
+    if (p.x > cx + vw || p.x + CB < cx || p.y > cy + vh || p.y + CB < cy) return;
+    ctx.fillStyle = "#7ccb5c"; rrect(ctx, p.x, p.y, CB, CB, 14); ctx.fill();
+    if (p.pond) { const s = p.pond; ctx.fillStyle = "#4fb3e8"; rrect(ctx, s.x, s.y, s.w, s.h, 60); ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(s.x + s.w * 0.4, s.y + s.h * 0.45, 22, 0.3, 2.2); ctx.stroke(); ctx.font = "26px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🦆", s.x + s.w * 0.65, s.y + s.h * 0.6); }
+    else { ctx.fillStyle = "#e9dcae"; ctx.beginPath(); ctx.arc(p.x + CB / 2, p.y + CB / 2, 44, 0, 7); ctx.fill(); ctx.fillStyle = "#7fd0f2"; ctx.beginPath(); ctx.arc(p.x + CB / 2, p.y + CB / 2, 22, 0, 7); ctx.fill(); }
+    p.trees.forEach(([x, y, r]) => drawTree(ctx, x, y, r));
+  });
+  CITY.houses.forEach((h) => {
+    if (h.x > cx + vw || h.x + h.w < cx || h.y > cy + vh || h.y + h.h < cy) return;
+    ctx.fillStyle = "rgba(0,0,0,.22)"; rrect(ctx, h.x + 7, h.y + 8, h.w, h.h, 6); ctx.fill();
+    ctx.fillStyle = h.roof; rrect(ctx, h.x, h.y, h.w, h.h, 6); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.22)"; rrect(ctx, h.x, h.y, h.w, h.h / 2, 6); ctx.fill();
+    ctx.strokeStyle = "rgba(0,0,0,.2)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(h.x + 8, h.y + h.h / 2); ctx.lineTo(h.x + h.w - 8, h.y + h.h / 2); ctx.stroke();
+    ctx.fillStyle = "rgba(0,0,0,.28)"; ctx.fillRect(h.x + h.w * 0.7, h.y + h.h * 0.18, 12, 12);
+    if (h.num) {
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(h.x + h.w / 2, h.y + h.h / 2, 26, 0, 7); ctx.fill();
+      ctx.lineWidth = 4; ctx.strokeStyle = "#1b2350"; ctx.stroke();
+      ctx.fillStyle = "#1b2350"; ctx.font = "800 28px 'Baloo 2',system-ui,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(h.num, h.x + h.w / 2, h.y + h.h / 2 + 2);
+    }
+  });
+  CITY.specials.forEach((s) => {
+    if (s.x > cx + vw || s.x + s.w < cx || s.y > cy + vh || s.y + s.h < cy) return;
+    ctx.fillStyle = "rgba(0,0,0,.22)"; rrect(ctx, s.x + 9, s.y + 10, s.w, s.h, 14); ctx.fill();
+    ctx.fillStyle = s.col; rrect(ctx, s.x, s.y, s.w, s.h, 14); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.2)"; rrect(ctx, s.x + 10, s.y + 10, s.w - 20, s.h * 0.4, 10); ctx.fill();
+    ctx.font = "64px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(s.ico, s.x + s.w / 2, s.y + s.h / 2 - 10);
+    ctx.font = "800 22px 'Baloo 2',system-ui,sans-serif"; ctx.lineWidth = 5; ctx.strokeStyle = "#1b2350"; ctx.strokeText(s.label, s.x + s.w / 2, s.y + s.h - 30); ctx.fillStyle = "#fff"; ctx.fillText(s.label, s.x + s.w / 2, s.y + s.h - 30);
+  });
+  CITY.lights.forEach((L) => {
+    const x = roadC(L.i), y = roadC(L.j);
+    if (x < cx - 80 || x > cx + vw + 80 || y < cy - 80 || y > cy + vh + 80) return;
+    ctx.fillStyle = "rgba(255,255,255,.85)";
+    for (let k = -30; k <= 30; k += 12) { ctx.fillRect(x - CR / 2 - 16, y + k - 3, 12, 6); ctx.fillRect(x + CR / 2 + 4, y + k - 3, 12, 6); ctx.fillRect(x + k - 3, y - CR / 2 - 16, 6, 12); ctx.fillRect(x + k - 3, y + CR / 2 + 4, 6, 12); }
+    const st = lightState(L, t), c = { g: "#2fe07a", y: "#ffd23d", r: "#ff3b3b" }[st];
+    [[-1, -1], [1, 1]].forEach(([sx, sy]) => {
+      const px = x + sx * (CR / 2 + 12), py = y + sy * (CR / 2 + 12);
+      ctx.fillStyle = "#1b2350"; rrect(ctx, px - 9, py - 9, 18, 18, 5); ctx.fill();
+      ctx.fillStyle = c; ctx.shadowColor = c; ctx.shadowBlur = 12; ctx.beginPath(); ctx.arc(px, py, 6, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+    });
+  });
+}
+/* ---------- Super Shahar: o'yin ---------- */
+const cityS = () => (state.city = state.city || { coins: 0, cars: ["sedan"], car: "sedan", paint: "#e8343f", done: 0 });
+const CITYG = { id: "city", name: "Super Shahar", sub: "Katta shaharda haydash va vazifalar", ico: "🏙️", w: "#cfe8ff", go: () => openCity(),
+  status: () => `🪙 ${cityS().coins} · ${cityS().done} ta vazifa` };
+const C = { on: false, inited: false, raf: 0, last: 0, x: 0, y: 0, a: 0, v: 0, jx: 0, jy: 0, keys: {}, cam: { x: 0, y: 0 }, npcs: [], coins: [], m: null, water: false, parts: [], bumpT: 0 };
+const DIRV = [[1, 0], [0, 1], [-1, 0], [0, -1]], NPC_COLS = ["#3a8fd9", "#2fae6b", "#f2a93b", "#ff7aa8", "#7a5a3a", "#5c6bc0", "#e8534a", "#20b2aa"];
+const MISSIONS = [
+  { id: "pizza", ico: "🍕", name: "Pitsa yetkazish", desc: "Pitsani raqamli uyga olib bor", reward: 15 },
+  { id: "taxi", ico: "🚕", name: "Taksi", desc: "Yo'lovchini kerakli uyga olib bor", reward: 15 },
+  { id: "fire", ico: "🚒", name: "O't o'chirish", desc: "Yong'inga bor va suv sep", reward: 20 },
+  { id: "chase", ico: "🚓", name: "Devni ushlash", desc: "Sho'x Devga 3 marta yetib ol", reward: 25 },
+  { id: "stars", ico: "⭐", name: "Yulduz terish", desc: "Shahardagi 8 ta yulduzni ter", reward: 15 },
+];
+const roadIdx = (v) => Math.round((v - CR / 2) / (CB + CR));
+const randRoadPt = () => (Math.random() < 0.5 ? [CR + Math.random() * (CW - 2 * CR), roadC(rnd(0, CN))] : [roadC(rnd(0, CN)), CR + Math.random() * (CW - 2 * CR)]);
+function spawnNpc(type, col, v, far) {
+  let i = rnd(0, CN), j = rnd(0, CN);
+  if (far) { let best = -1; for (let k = 0; k < 20; k++) { const a = rnd(0, CN), b = rnd(0, CN), d = (roadC(a) - C.x) ** 2 + (roadC(b) - C.y) ** 2; if (d > best) { best = d; i = a; j = b; } } }
+  return { rx: roadC(i), ry: roadC(j), d: rnd(0, 3), v, type, col, stop: 0 };
+}
+const npcPos = (n) => { const [dx, dy] = DIRV[n.d]; return [n.rx - dy * 20, n.ry + dx * 20]; };
+function npcStep(n, dt, flee) {
+  if (n.stop > 0) { n.stop -= dt; return; }
+  const step = n.v * dt, tx = n.tx ?? n.rx, ty = n.ty ?? n.ry;
+  if (Math.abs(tx - n.rx) + Math.abs(ty - n.ry) <= step) {
+    n.rx = tx; n.ry = ty;
+    const i = roadIdx(n.rx), j = roadIdx(n.ry);
+    let opts = [0, 1, 2, 3].filter((d) => { const a = i + DIRV[d][0], b = j + DIRV[d][1]; return a >= 0 && b >= 0 && a <= CN && b <= CN; });
+    if (opts.length > 1) opts = opts.filter((d) => d !== (n.d + 2) % 4);
+    if (flee && Math.random() < 0.75) opts.sort((a, b) => ((roadC(i + DIRV[b][0]) - C.x) ** 2 + (roadC(j + DIRV[b][1]) - C.y) ** 2) - ((roadC(i + DIRV[a][0]) - C.x) ** 2 + (roadC(j + DIRV[a][1]) - C.y) ** 2));
+    n.d = flee ? opts[0] : pick(opts);
+    n.tx = roadC(i + DIRV[n.d][0]); n.ty = roadC(j + DIRV[n.d][1]);
+  } else { n.rx += DIRV[n.d][0] * step; n.ry += DIRV[n.d][1] * step; }
+}
+function openCity() {
+  if (!CITY.houses.length) genCity();
+  show("s-city");
+  if (!C.inited) {
+    C.inited = true; C.x = roadC(2); C.y = roadC(2); C.a = 0;
+    C.npcs = Array.from({ length: 9 }, (_, k) => spawnNpc(pick(["sedan", "jeep", "taxi", "sedan", "bus"]), NPC_COLS[k % NPC_COLS.length], 80 + rnd(0, 35)));
+    C.coins = Array.from({ length: 16 }, randRoadPt);
+    drawMiniBase();
+  }
+  C.on = true; C.last = performance.now(); cancelAnimationFrame(C.raf); C.raf = requestAnimationFrame(cityLoop);
+  cityHud();
+  cityNote("Joystikni sur va shaharni aylan! 📋 Vazifalar tugmasini bos.", 3800);
+  speak("Super Shaharga xush kelibsan! Vazifalar tugmasini bosib, vazifa tanla.");
+}
+function stopCity() { C.on = false; C.jx = C.jy = 0; C.water = false; cancelAnimationFrame(C.raf); }
+function addCoins(n) { cityS().coins += n; save(); cityHud(); }
+let cNoteT = 0;
+function cityNote(t, ms = 2400) { const n = $("cnote"); n.textContent = t; n.hidden = false; clearTimeout(cNoteT); cNoteT = setTimeout(() => { n.hidden = true; }, ms); }
+function cityHud() {
+  $("c-coins").textContent = `🪙 ${cityS().coins}`;
+  $("c-mis").textContent = C.m ? C.m.text : "🗺️ Erkin sayr";
+  $("c-water").hidden = !(C.m && C.m.id === "fire" && C.m.near);
+}
+const carType = () => (C.m && C.m.id === "fire" ? "fire" : C.m && C.m.id === "chase" ? "police" : cityS().car);
+const numbered = () => CITY.houses.filter((h) => h.num);
+function setTarget(x, y, ico, text, sayText) { Object.assign(C.m, { tx: x, ty: y, tico: ico, text }); cityHud(); cityNote(text, 3200); speak(sayText || text); }
+function cityMission(id) {
+  C.m = { id, stage: 0, got: 0 }; $("c-panel").hidden = true; sfx.good();
+  const H = numbered();
+  if (id === "pizza") { const p = CITY.specials.find((s) => s.id === "pizza"); setTarget(p.door[0], p.door[1], "🍕", "🍕 Pitsaxonaga bor va pitsani ol!"); }
+  if (id === "taxi") { const a = pick(H); C.m.a = a; setTarget(a.door[0], a.door[1], "🧒", `🚕 ${a.num}-uy oldidagi yo'lovchini ol!`, `${cap(NUM_WORDS[a.num])} raqamli uy oldidagi yo'lovchini ol!`); }
+  if (id === "fire") { const f = pick(H); C.m.f = f; f.fire = 100; setTarget(f.door[0], f.door[1], "🔥", `🚒 ${f.num}-uyda yong'in! Bor va 💦 tugmasini bosib tur!`, `${cap(NUM_WORDS[f.num])} raqamli uyda yong'in! Tezroq bor!`); }
+  if (id === "chase") { C.m.dev = spawnNpc("dev", "#8a4bd6", 150, true); C.m.hits = 0; C.m.text = "🚓 Sho'x Dev qochyapti! Unga 3 marta yetib ol!"; cityHud(); cityNote(C.m.text, 3200); speak("Sho'x Dev qochyapti! Unga uch marta yetib ol!"); }
+  if (id === "stars") { C.m.items = Array.from({ length: 8 }, randRoadPt); C.m.text = "⭐ Yulduzlarni ter: 0/8"; cityHud(); cityNote(C.m.text, 3000); speak("Shahardagi sakkizta yulduzni ter!"); }
+}
+function missionDone() {
+  const M = MISSIONS.find((x) => x.id === C.m.id);
+  if (C.m.f) C.m.f.fire = 0;
+  addCoins(M.reward); cityS().done++; state.stars++; save(); renderTop(); quest("game");
+  sfx.win(); confetti(); cityNote(`🎉 Vazifa bajarildi! +${M.reward} 🪙`, 3200); speak("Barakalla! Vazifa bajarildi!");
+  C.m = null; C.water = false; cityHud();
+}
+function cityReached() {
+  const m = C.m;
+  if (m.id === "pizza") { if (m.stage === 0) { m.stage = 1; const h = pick(numbered()); m.h = h; tone(880, 0, 0.1, "triangle", 0.1); setTarget(h.door[0], h.door[1], "🏠", `🍕 Pitsani ${h.num}-uyga olib bor!`, `Pitsani ${NUM_WORDS[h.num]} raqamli uyga olib bor!`); } else missionDone(); }
+  else if (m.id === "taxi") { if (m.stage === 0) { m.stage = 1; let b; do { b = pick(numbered()); } while (b === m.a); tone(880, 0, 0.1, "triangle", 0.1); setTarget(b.door[0], b.door[1], "🏠", `🚕 Yo'lovchini ${b.num}-uyga olib bor!`, `Yo'lovchini ${NUM_WORDS[b.num]} raqamli uyga olib bor!`); } else missionDone(); }
+}
+let miniBase = null;
+function drawMiniBase() {
+  miniBase = document.createElement("canvas"); miniBase.width = miniBase.height = 96;
+  const m = miniBase.getContext("2d"), k = 96 / CW;
+  m.fillStyle = "#e9edf5"; m.fillRect(0, 0, 96, 96);
+  for (let j = 0; j < CN; j++) for (let i = 0; i < CN; i++) { const sp = CITY_SPECIAL[`${i},${j}`]; m.fillStyle = sp ? (sp[3] || (sp[0] === "pond" ? "#4fb3e8" : "#7ccb5c")) : "#9fd39a"; m.fillRect(bx(i) * k, bx(j) * k, CB * k, CB * k); }
+}
+function cityLoop(t) {
+  if (!C.on) return;
+  const dt = Math.min(0.05, (t - C.last) / 1000); C.last = t;
+  const cv = $("city-cv"), W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (!W) { C.raf = requestAnimationFrame(cityLoop); return; }
+  if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  let jx = C.jx, jy = C.jy;
+  const K = C.keys, kx = (K.ArrowRight || K.d ? 1 : 0) - (K.ArrowLeft || K.a ? 1 : 0), ky = (K.ArrowDown || K.s ? 1 : 0) - (K.ArrowUp || K.w ? 1 : 0);
+  if (kx || ky) { const l = Math.hypot(kx, ky); jx = kx / l; jy = ky / l; }
+  const mag = Math.min(1, Math.hypot(jx, jy)), grass = CITY.parks.some((p) => C.x > p.x && C.x < p.x + CB && C.y > p.y && C.y < p.y + CB);
+  if (mag > 0.15) {
+    const d = ((Math.atan2(jy, jx) - C.a + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+    C.a += Math.max(-4 * dt, Math.min(4 * dt, d));
+    C.v += (250 * (grass ? 0.6 : 1) * mag * (Math.abs(d) > 2 ? 0.3 : 1) - C.v) * Math.min(1, dt * 2.2);
+  } else C.v *= Math.max(0, 1 - dt * 2.6);
+  C.x += Math.cos(C.a) * C.v * dt; C.y += Math.sin(C.a) * C.v * dt;
+  for (const s of CITY.solids) {
+    if (C.x < s.x - 18 || C.x > s.x + s.w + 18 || C.y < s.y - 18 || C.y > s.y + s.h + 18) continue;
+    const px = Math.max(s.x, Math.min(C.x, s.x + s.w)), py = Math.max(s.y, Math.min(C.y, s.y + s.h)), dx = C.x - px, dy = C.y - py, d = Math.hypot(dx, dy) || 0.01;
+    if (d < 18) { C.x = px + (dx / d) * 18; C.y = py + (dy / d) * 18; C.v *= 0.5; }
+  }
+  C.x = Math.max(14, Math.min(CW - 14, C.x)); C.y = Math.max(14, Math.min(CW - 14, C.y));
+  C.bumpT = Math.max(0, C.bumpT - dt);
+  const all = C.m && C.m.dev ? [...C.npcs, C.m.dev] : C.npcs;
+  all.forEach((n) => {
+    npcStep(n, dt, n.type === "dev");
+    const [nx, ny] = npcPos(n), d = Math.hypot(nx - C.x, ny - C.y);
+    if (d < 38) {
+      if (n.type === "dev") { if (C.bumpT <= 0) { C.bumpT = 1.2; n.stop = 1.6; C.m.hits++; sfx.good(); cityNote(C.m.hits >= 3 ? "🚓 Dev ushlandi! U kechirim so'radi." : `🚓 Yetib olding! ${C.m.hits}/3`, 1800); if (C.m.hits >= 3) missionDone(); } }
+      else { if (C.bumpT <= 0) { C.bumpT = 1.5; n.stop = 1; tone(220, 0, 0.12, "square", 0.05); cityNote("Ehtiyot bo'l! 🚗 Boshqa mashinaga urilma.", 1600); } C.x += ((C.x - nx) / d) * 6; C.y += ((C.y - ny) / d) * 6; C.v *= 0.3; }
+    }
+  });
+  CITY.lights.forEach((L) => {
+    const x = roadC(L.i), y = roadC(L.j), st = lightState(L, t), box = Math.abs(C.x - x) < CR / 2 && Math.abs(C.y - y) < CR / 2;
+    const near = !box && Math.abs(C.x - x) < CR / 2 + 70 && Math.abs(C.y - y) < CR / 2 + 70;
+    if (st === "r" && near && C.v < 15) L.waited = true;
+    if (st === "g" && L.waited) { L.waited = false; if (near || box) { addCoins(2); cityNote("👍 Barakalla! Qizilda kutib turding. +2 🪙", 2200); speak("Barakalla! Qoidaga amal qilding."); } }
+    if (st === "r" && box && !L.inBox && C.v > 40 && t - L.warned > 5000) { L.warned = t; cityNote("🚦 Qizil chiroq! Qizilda to'xtash kerak.", 2600); speak("Qizil chiroq! To'xtash kerak."); tone(1800, 0, 0.12, "square", 0.04); tone(1800, 0.2, 0.12, "square", 0.04); }
+    L.inBox = box;
+  });
+  C.coins.forEach((c, k) => { if (Math.hypot(c[0] - C.x, c[1] - C.y) < 30) { C.coins[k] = randRoadPt(); addCoins(1); tone(1320, 0, 0.07, "triangle", 0.1); tone(1760, 0.05, 0.09, "triangle", 0.08); } });
+  if (C.m) {
+    const m = C.m;
+    if (m.id === "stars") { m.items = m.items.filter((c) => { if (Math.hypot(c[0] - C.x, c[1] - C.y) < 32) { m.got++; sfx.good(); m.text = `⭐ Yulduzlarni ter: ${m.got}/8`; cityHud(); return false; } return true; }); if (!m.items.length) missionDone(); else { const n = m.items.reduce((a, c) => (Math.hypot(c[0] - C.x, c[1] - C.y) < Math.hypot(a[0] - C.x, a[1] - C.y) ? c : a)); m.tx = n[0]; m.ty = n[1]; } }
+    else if (m.id === "chase") { [m.tx, m.ty] = npcPos(m.dev); }
+    else if (m.id === "fire") {
+      const f = m.f, near = Math.hypot(f.x + f.w / 2 - C.x, f.y + f.h / 2 - C.y) < 170;
+      if (near !== m.near) { m.near = near; cityHud(); if (near) cityNote("💦 Tugmani bosib tur va suv sep!", 2200); }
+      if (near && C.water) {
+        f.fire -= 34 * dt;
+        for (let k = 0; k < 3; k++) C.parts.push({ x: C.x, y: C.y, vx: (f.x + f.w / 2 - C.x) * (1.4 + Math.random() * 0.4), vy: (f.y + f.h / 2 - C.y) * (1.4 + Math.random() * 0.4), life: 0.6 });
+        if (f.fire <= 0) missionDone();
+      }
+    } else if (m.tx !== undefined && Math.hypot(m.tx - C.x, m.ty - C.y) < 46) cityReached();
+  }
+  C.parts = C.parts.filter((p) => (p.life -= dt) > 0);
+  C.parts.forEach((p) => { p.x += p.vx * dt; p.y += p.vy * dt; });
+  const lx = Math.cos(C.a) * C.v * 0.45, ly = Math.sin(C.a) * C.v * 0.45;
+  C.cam.x += (Math.max(0, Math.min(CW - W, C.x + lx - W / 2)) - C.cam.x) * Math.min(1, dt * 4);
+  C.cam.y += (Math.max(0, Math.min(CW - H, C.y + ly - H / 2)) - C.cam.y) * Math.min(1, dt * 4);
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.translate(-C.cam.x, -C.cam.y);
+  drawCity(ctx, C.cam.x, C.cam.y, W, H, t);
+  C.coins.forEach(([x, y]) => { ctx.fillStyle = "#e8a512"; ctx.beginPath(); ctx.arc(x, y + 2, 11, 0, 7); ctx.fill(); ctx.fillStyle = "#ffd23d"; ctx.beginPath(); ctx.arc(x, y, 11, 0, 7); ctx.fill(); ctx.fillStyle = "#fff6c4"; ctx.beginPath(); ctx.arc(x - 3, y - 3, 3.5, 0, 7); ctx.fill(); });
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  if (C.m) {
+    const m = C.m, pulse = 1 + Math.sin(t / 200) * 0.12;
+    if (m.id === "stars") { ctx.font = "30px sans-serif"; m.items.forEach(([x, y]) => ctx.fillText("⭐", x, y + Math.sin(t / 300 + x) * 3)); }
+    if (m.id === "fire") { const f = m.f, s = Math.max(0.3, f.fire / 100); ctx.font = `${Math.round(70 * s * pulse)}px sans-serif`; ctx.fillText("🔥", f.x + f.w / 2, f.y + f.h / 2); ctx.fillStyle = "rgba(90,90,110,.25)"; ctx.beginPath(); ctx.arc(f.x + f.w / 2 + 10, f.y + f.h / 2 - 40 - (t / 30) % 30, 18 * s, 0, 7); ctx.fill(); }
+    if (m.tx !== undefined && m.id !== "chase" && m.id !== "stars") {
+      ctx.strokeStyle = "#ffd23d"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(m.tx, m.ty, 30 * pulse, 0, 7); ctx.stroke();
+      ctx.fillStyle = "rgba(255,210,61,.25)"; ctx.fill();
+      if (m.id !== "fire") { ctx.font = "34px sans-serif"; ctx.fillText(m.tico, m.tx, m.ty - 42 - Math.sin(t / 250) * 4); }
+    }
+  }
+  all.forEach((n) => { const [x, y] = npcPos(n); drawCar(ctx, x, y, Math.atan2(DIRV[n.d][1], DIRV[n.d][0]), n.type, n.col, t); });
+  ctx.fillStyle = "rgba(90,180,255,.8)"; C.parts.forEach((p) => { ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 7); ctx.fill(); });
+  drawCar(ctx, C.x, C.y, C.a, carType(), cityS().paint, t);
+  if (C.m && C.m.tx !== undefined) {
+    const dx = C.m.tx - C.x, dy = C.m.ty - C.y, d = Math.hypot(dx, dy);
+    if (d > 120) { const a = Math.atan2(dy, dx); ctx.save(); ctx.translate(C.x + Math.cos(a) * 58, C.y + Math.sin(a) * 58); ctx.rotate(a); ctx.fillStyle = "#ffd23d"; ctx.strokeStyle = "#1b2350"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-8, -12); ctx.lineTo(-3, 0); ctx.lineTo(-8, 12); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  }
+  const mc = $("c-mini").getContext("2d"), k = 96 / CW; mc.drawImage(miniBase, 0, 0);
+  if (C.m && C.m.tx !== undefined) { mc.fillStyle = "#ffb800"; mc.beginPath(); mc.arc(C.m.tx * k, C.m.ty * k, 4, 0, 7); mc.fill(); }
+  mc.fillStyle = "#1f6fe0"; mc.strokeStyle = "#fff"; mc.lineWidth = 2; mc.beginPath(); mc.arc(C.x * k, C.y * k, 4, 0, 7); mc.fill(); mc.stroke();
+  C.raf = requestAnimationFrame(cityLoop);
+}
+function cityPanel(kind) {
+  const P = $("c-panel"), S = cityS();
+  if (kind === "missions") {
+    P.innerHTML = `<h3>📋 Vazifalar</h3>${MISSIONS.map((m) => `<button type="button" class="cmis" data-m="${m.id}"><span class="cmi">${m.ico}</span><span><b>${m.name}</b><small>${m.desc}</small></span><span class="cmr">+${m.reward} 🪙</span></button>`).join("")}
+      ${C.m ? `<button type="button" class="btn alt sm" id="c-cancel">✕ Vazifani bekor qilish</button>` : ""}<button type="button" class="btn sm" id="c-close">Yopish</button>`;
+  } else {
+    P.innerHTML = `<h3>🚗 Garaj</h3><canvas id="c-prev" width="200" height="120" aria-hidden="true"></canvas>
+      <div class="gcars">${Object.entries(CAR_TYPES).filter(([, v]) => v.price !== undefined).map(([id, v]) => `<button type="button" class="gcar${S.car === id ? " on" : ""}" data-car="${id}"><b>${v.name}</b><small>${S.cars.includes(id) ? (S.car === id ? "✓ Tanlangan" : "Tanlash") : `🔒 ${v.price} 🪙`}</small></button>`).join("")}</div>
+      <div class="palette">${PALETTE.slice(0, 12).map((c) => `<button type="button" class="sw${S.paint === c ? " on" : ""}" data-paint="${c}" style="--c:${c}" aria-label="Rang"></button>`).join("")}</div>
+      <button type="button" class="btn sm" id="c-close">Yopish</button>`;
+    const pc = $("c-prev").getContext("2d"); pc.clearRect(0, 0, 200, 120); pc.save(); pc.translate(100, 60); pc.scale(2.2, 2.2); drawCar(pc, 0, 0, 0, S.car, S.paint, performance.now()); pc.restore();
+  }
+  P.hidden = false;
+}
+(function bindCity() {
+  const joy = $("c-joy"), knob = $("c-knob"); let jid = null;
+  const setJ = (e) => { const r = joy.getBoundingClientRect(), R = r.width / 2; let dx = e.clientX - r.left - R, dy = e.clientY - r.top - R; const d = Math.hypot(dx, dy); if (d > R) { dx = (dx / d) * R; dy = (dy / d) * R; } C.jx = dx / R; C.jy = dy / R; knob.style.transform = `translate(${dx}px,${dy}px)`; };
+  joy.addEventListener("pointerdown", (e) => { e.preventDefault(); ac(); jid = e.pointerId; try { joy.setPointerCapture(jid); } catch (x) {} setJ(e); });
+  joy.addEventListener("pointermove", (e) => { if (e.pointerId === jid) setJ(e); });
+  ["pointerup", "pointercancel"].forEach((ty) => joy.addEventListener(ty, () => { jid = null; C.jx = C.jy = 0; knob.style.transform = ""; }));
+  document.addEventListener("keydown", (e) => { if (C.on && ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "w", "a", "s", "d"].includes(e.key)) { e.preventDefault(); C.keys[e.key] = true; } });
+  document.addEventListener("keyup", (e) => { C.keys[e.key] = false; });
+  const water = $("c-water");
+  water.addEventListener("pointerdown", (e) => { e.preventDefault(); C.water = true; tone(300, 0, 0.3, "sine", 0.04); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach((ty) => water.addEventListener(ty, () => { C.water = false; }));
+  $("c-horn").onclick = () => { ac(); tone(392, 0, 0.18, "square", 0.06); tone(392, 0.24, 0.18, "square", 0.06); };
+  $("c-missions").onclick = () => { sfx.tap(); cityPanel("missions"); };
+  $("c-garage").onclick = () => { sfx.tap(); cityPanel("garage"); };
+  $("c-panel").addEventListener("click", (e) => {
+    const S = cityS(), m = e.target.closest("[data-m]"), car = e.target.closest("[data-car]"), paint = e.target.closest("[data-paint]");
+    if (e.target.closest("#c-close")) { sfx.tap(); $("c-panel").hidden = true; return; }
+    if (e.target.closest("#c-cancel")) { if (C.m && C.m.f) C.m.f.fire = 0; C.m = null; cityHud(); $("c-panel").hidden = true; return; }
+    if (m) { cityMission(m.dataset.m); return; }
+    if (car) {
+      const id = car.dataset.car, T = CAR_TYPES[id];
+      if (S.cars.includes(id)) S.car = id;
+      else if (S.coins >= T.price) { S.coins -= T.price; S.cars.push(id); S.car = id; sfx.win(); cityNote(`🎉 Yangi mashina: ${T.name}!`, 2200); }
+      else { sfx.bad(); cityNote(`Yana ${T.price - S.coins} ta tanga kerak. Vazifalarni bajar!`, 2200); return; }
+      save(); cityHud(); cityPanel("garage");
+    }
+    if (paint) { S.paint = paint.dataset.paint; save(); sfx.tap(); cityPanel("garage"); }
+  });
+})();
+/* ---------- Shaxmat maktabi ---------- */
+const CHP = { K: "♚", Q: "♛", R: "♜", B: "♝", N: "♞", P: "♟︎" };
+const CHN = { K: "Shoh", Q: "Farzin", R: "Rux", B: "Fil", N: "Ot", P: "Piyoda" };
+const CH_INTRO = {
+  R: "♜ Rux to'g'ri chiziq bo'ylab yuradi: oldinga, orqaga, chapga, o'ngga, xohlagancha katak.",
+  B: "♝ Fil faqat qiya yuradi va doim bir xil rangli kataklarda qoladi.",
+  Q: "♛ Farzin eng kuchli dona: Rux kabi to'g'ri ham, Fil kabi qiya ham yuradi.",
+  K: "♚ Shoh har tomonga faqat 1 katak yuradi. U eng muhim dona!",
+  N: "♞ Ot «G» harfi shaklida sakraydi: 2 katak bir tomonga, 1 katak yonga. Ot donalar ustidan sakray oladi!",
+  P: "♟ Piyoda oldinga 1 katak yuradi, birinchi yurishda 2 katak ham mumkin. Oxirgi qatorga yetsa, Farzinga aylanadi!",
+  X: "⚔️ Dona dushman turgan katakka yursa, uni yeydi.",
+};
+const CH_LV = [
+  { p: "R", n: 5, s: [0, 4], stars: [[0, 1], [3, 1], [3, 4]] },
+  { p: "R", n: 5, s: [2, 2], stars: [[2, 0], [4, 0], [4, 4], [0, 4]] },
+  { p: "R", n: 6, s: [0, 5], blocks: [[0, 2], [3, 5]], stars: [[0, 3], [2, 3], [2, 0], [5, 0]] },
+  { p: "B", n: 5, s: [0, 4], stars: [[2, 2], [4, 4]] },
+  { p: "B", n: 5, s: [1, 4], stars: [[3, 2], [4, 1], [3, 0]] },
+  { p: "Q", n: 6, s: [0, 5], stars: [[0, 0], [5, 5], [5, 0]] },
+  { p: "Q", n: 6, s: [2, 5], blocks: [[2, 2], [4, 3]], stars: [[2, 3], [5, 0], [0, 0], [0, 4]] },
+  { p: "K", n: 5, s: [2, 4], stars: [[2, 3], [3, 2], [2, 1], [1, 0]] },
+  { p: "K", n: 5, s: [0, 0], stars: [[1, 1], [2, 1], [3, 2], [4, 3], [4, 4]] },
+  { p: "N", n: 5, s: [0, 4], stars: [[1, 2], [3, 1], [4, 3]] },
+  { p: "N", n: 5, s: [2, 2], stars: [[0, 1], [1, 3], [3, 4], [4, 2]] },
+  { p: "N", n: 6, s: [0, 0], stars: [[2, 1], [4, 2], [5, 4], [3, 5], [1, 4]] },
+  { p: "P", n: 5, s: [2, 4], stars: [[2, 2], [2, 1], [2, 0]] },
+  { p: "P", n: 5, s: [1, 4], foes: [["N", 2, 3], ["B", 1, 2]] },
+  { p: "R", n: 6, s: [0, 5], foes: [["P", 0, 1], ["N", 4, 1], ["B", 4, 4]], x: true },
+  { p: "N", n: 6, s: [1, 5], foes: [["P", 2, 3], ["R", 4, 2], ["Q", 3, 0]], x: true },
+  { war: true },
+];
+const CH_SECT = [["♜", 0], ["♝", 3], ["♛", 5], ["♚", 7], ["♞", 9], ["♟︎", 12], ["⚔️", 14], ["🏁", 16]];
+const CHESS_G = { id: "chess", name: "Shaxmat maktabi", ico: "♞", w: "#f3e2c3", desc: "Donalarni o'rgan", levels: CH_LV.length, hub: false, topic: "Shaxmat", start: (lv) => chessStart(lv) };
+const CHESS = { id: "chesscard", name: "Shaxmat maktabi", sub: "Donalar va Piyodalar jangi", ico: "♞", w: "#f3e2c3",
+  go: () => bgOpen(CHESS_G, Math.min(bgDone(CHESS_G), CHESS_G.levels - 1)), status: () => `${bgDone(CHESS_G)} / ${CHESS_G.levels} dars` };
+let CG = null;
+const ck = (x, y) => `${x},${y}`;
+function chMoves(x, y, t) {
+  const n = CG.n, out = [], inb = (a, b) => a >= 0 && b >= 0 && a < n && b < n;
+  const occ = (a, b) => (CG.block.has(ck(a, b)) ? "b" : CG.foe.has(ck(a, b)) ? "f" : "");
+  const ST = [[1, 0], [-1, 0], [0, 1], [0, -1]], DG = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+  const slide = (dirs, one) => dirs.forEach(([dx, dy]) => { let a = x + dx, b = y + dy; while (inb(a, b)) { const o = occ(a, b); if (o === "b") break; out.push([a, b]); if (o === "f" || one) break; a += dx; b += dy; } });
+  if (t === "R") slide(ST); if (t === "B") slide(DG); if (t === "Q") slide([...ST, ...DG]); if (t === "K") slide([...ST, ...DG], true);
+  if (t === "N") [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].forEach(([dx, dy]) => { const a = x + dx, b = y + dy; if (inb(a, b) && occ(a, b) !== "b") out.push([a, b]); });
+  if (t === "P") {
+    if (inb(x, y - 1) && !occ(x, y - 1)) { out.push([x, y - 1]); if (y === n - 1 && inb(x, y - 2) && !occ(x, y - 2)) out.push([x, y - 2]); }
+    [[-1, -1], [1, -1]].forEach(([dx, dy]) => { if (inb(x + dx, y + dy) && occ(x + dx, y + dy) === "f") out.push([x + dx, y + dy]); });
+  }
+  return out;
+}
+function chSections(lv) { return `<div class="chlessons">${CH_SECT.map(([g, i], k) => `<button type="button" class="${lv >= i && lv < (CH_SECT[k + 1] || [0, 99])[1] ? "on" : ""}" data-lv="${i}" aria-label="Dars ${i + 1}">${g}</button>`).join("")}</div>`; }
+function chessStart(lv) {
+  const L = CH_LV[lv];
+  if (L.war) { pawnWar(lv); return; }
+  CG = { n: L.n, x: L.s[0], y: L.s[1], t: L.p, stars: new Set((L.stars || []).map((p) => ck(...p))), block: new Set((L.blocks || []).map((p) => ck(...p))),
+    foe: new Map((L.foes || []).map(([t, x, y]) => [ck(x, y), t])), moves: 0, lv };
+  const first = lv === 0 || CH_LV[lv - 1].p !== L.p || L.x;
+  const goal = CG.stars.size ? "Hamma ⭐ yulduzlarni ter!" : "Hamma qizil donalarni ye!";
+  bgTask(`${first ? CH_INTRO[L.x ? "X" : L.p] + " " : ""}${CHN[L.p]} bilan: ${goal}`);
+  $("bg-area").innerHTML = `${chSections(lv)}<div class="chboard" id="ch-b" style="--n:${CG.n}"></div><p class="chinfo" id="ch-info"></p><div class="btnrow"><button class="btn alt sm" id="ch-reset" type="button">🔄 Qaytadan</button></div>`;
+  $("bg-area").querySelector(".chlessons").onclick = (e) => { const b = e.target.closest("[data-lv]"); if (b) { sfx.tap(); bgOpen(CHESS_G, +b.dataset.lv); } };
+  $("ch-reset").onclick = () => { sfx.tap(); bgOpen(CHESS_G, lv); };
+  $("ch-b").onclick = (e) => { const c = e.target.closest("[data-x]"); if (c) chTap(+c.dataset.x, +c.dataset.y, c); };
+  chDraw();
+}
+function chDraw() {
+  const n = CG.n, can = new Set(chMoves(CG.x, CG.y, CG.t).map((p) => ck(...p)));
+  let h = "";
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const k = ck(x, y), f = CG.foe.get(k);
+    h += `<button type="button" class="chc${(x + y) % 2 ? " dk" : ""}${can.has(k) ? " can" : ""}${f ? " hasf" : ""}" data-x="${x}" data-y="${y}" aria-label="${"abcdefgh"[x]}${n - y}">`
+      + `${x === 0 ? `<span class="chcoord">${n - y}</span>` : ""}${CG.stars.has(k) ? "⭐" : CG.block.has(k) ? "🪨" : f ? `<span class="foe">${CHP[f]}</span>` : ""}</button>`;
+  }
+  h += `<div class="chpiece" style="left:${(CG.x / n) * 100}%;top:${(CG.y / n) * 100}%"><span class="pc">${CHP[CG.t]}</span></div>`;
+  $("ch-b").innerHTML = h;
+  $("ch-info").textContent = `${CHN[CG.t]} · ${CG.moves} ta yurish${CG.stars.size ? ` · ⭐ ${CG.stars.size} ta qoldi` : CG.foe.size ? ` · ${CG.foe.size} ta dushman qoldi` : ""}`;
+}
+function chTap(x, y, cell) {
+  if (BG.solved || (x === CG.x && y === CG.y)) return;
+  if (!chMoves(CG.x, CG.y, CG.t).some(([a, b]) => a === x && b === y)) {
+    cell.classList.remove("nope"); void cell.offsetWidth; cell.classList.add("nope");
+    bgWrong(`${CHN[CG.t]} bu katakka yura olmaydi. Ko'k nuqtali kataklarni bos!`); return;
+  }
+  const k = ck(x, y); CG.x = x; CG.y = y; CG.moves++; tone(520, 0, 0.06, "triangle", 0.08);
+  if (CG.stars.delete(k)) { tone(1320, 0.05, 0.1, "triangle", 0.1); stat("Shaxmat", true); }
+  if (CG.foe.delete(k)) { tone(300, 0, 0.12, "square", 0.06); tone(900, 0.1, 0.12, "triangle", 0.1); stat("Shaxmat", true); }
+  if (CG.t === "P" && y === 0) { CG.t = "Q"; toast("👑 Piyoda Farzinga aylandi!"); speak("Piyoda Farzinga aylandi!"); }
+  chDraw();
+  if (!CG.stars.size && !CG.foe.size) { sparkle($("ch-b")); setTimeout(bgSolved, 350); }
+  else if (!chMoves(CG.x, CG.y, CG.t).length) { bgMsg("Yo'l qolmadi! 🔄 Qaytadan boshlab ko'r.", 3000); speak("Yo'l qolmadi. Qaytadan boshlab ko'r."); }
+}
+/* Piyodalar jangi */
+let PW = null;
+function pawnWar(lv) {
+  PW = { b: Array(64).fill(""), sel: -1, busy: false, over: false, lv };
+  for (let x = 0; x < 8; x++) { PW.b[6 * 8 + x] = "w"; PW.b[8 + x] = "b"; }
+  bgTask("Piyodalar jangi! Sen oq piyodalar bilan pastdan yuqoriga yurasan. Birinchi bo'lib oxirgi qatorga yet yoki hamma qora piyodalarni ye!");
+  $("bg-area").innerHTML = `${chSections(lv)}<div class="chboard" id="ch-b" style="--n:8"></div><p class="chinfo" id="ch-info">Sening navbating: piyodani tanla</p><div class="btnrow"><button class="btn alt sm" id="ch-reset" type="button">🔄 Yangi o'yin</button></div>`;
+  $("bg-area").querySelector(".chlessons").onclick = (e) => { const b = e.target.closest("[data-lv]"); if (b) { sfx.tap(); bgOpen(CHESS_G, +b.dataset.lv); } };
+  $("ch-reset").onclick = () => { sfx.tap(); pawnWar(lv); };
+  $("ch-b").onclick = (e) => { const c = e.target.closest("[data-i]"); if (c) pwTap(+c.dataset.i); };
+  pwDraw();
+}
+function pwMoves(c) {
+  const out = [], d = c === "w" ? -1 : 1, st = c === "w" ? 6 : 1, o = c === "w" ? "b" : "w";
+  PW.b.forEach((p, i) => {
+    if (p !== c) return;
+    const x = i % 8, y = (i / 8) | 0, f = (y + d) * 8 + x;
+    if (y + d < 0 || y + d > 7) return;
+    if (!PW.b[f]) { out.push([i, f]); if (y === st && !PW.b[(y + 2 * d) * 8 + x]) out.push([i, (y + 2 * d) * 8 + x]); }
+    [-1, 1].forEach((dx) => { if (x + dx >= 0 && x + dx < 8 && PW.b[(y + d) * 8 + x + dx] === o) out.push([i, (y + d) * 8 + x + dx]); });
+  });
+  return out;
+}
+function pwDraw() {
+  const mv = PW.sel >= 0 ? new Set(pwMoves("w").filter(([a]) => a === PW.sel).map(([, b]) => b)) : new Set();
+  $("ch-b").innerHTML = PW.b.map((p, i) => { const x = i % 8, y = (i / 8) | 0;
+    return `<button type="button" class="chc${(x + y) % 2 ? " dk" : ""}${mv.has(i) ? " can" : ""}${mv.has(i) && p ? " hasf" : ""}${i === PW.sel ? " sel" : ""}" data-i="${i}" aria-label="${"abcdefgh"[x]}${8 - y}">${x === 0 ? `<span class="chcoord">${8 - y}</span>` : ""}${p ? `<span class="pw ${p}">♟︎</span>` : ""}</button>`; }).join("");
+}
+function pwEnd(win) {
+  PW.over = true;
+  if (win) { $("ch-info").textContent = "🎉 Sen yutding!"; sparkle($("ch-b")); bgSolved(); }
+  else { $("ch-info").textContent = "Bu safar kompyuter yutdi. 🔄 Yangi o'yin boshlab ko'r!"; bgMsg("Hechqisi yo'q! Yana urinib ko'r.", 3000); speak("Hechqisi yo'q! Yana urinib ko'r."); }
+}
+function pwTap(i) {
+  if (PW.busy || PW.over || BG.solved) return;
+  if (PW.b[i] === "w") { PW.sel = i; tone(600, 0, 0.05, "triangle", 0.06); pwDraw(); return; }
+  const m = pwMoves("w").find(([a, b]) => a === PW.sel && b === i);
+  if (!m) { if (PW.sel >= 0) bgWrong("Piyoda u yerga yura olmaydi. Ko'k nuqtali katakni bos!"); return; }
+  const ate = PW.b[i] === "b"; PW.b[i] = "w"; PW.b[PW.sel] = ""; PW.sel = -1; tone(ate ? 900 : 520, 0, 0.08, "triangle", 0.09); pwDraw();
+  if (i < 8 || !PW.b.includes("b") || !pwMoves("b").length) { pwEnd(true); return; }
+  PW.busy = true; $("ch-info").textContent = "Kompyuter o'ylayapti…";
+  const tok = BG.tok;
+  setTimeout(() => {
+    if (tok !== BG.tok || PW.over) return;
+    const mv = pwMoves("b"), attacked = (t) => { const x = t % 8, y = (t / 8) | 0; return [-1, 1].some((dx) => x + dx >= 0 && x + dx < 8 && y + 1 < 8 && PW.b[(y + 1) * 8 + x + dx] === "w"); };
+    const win = mv.find(([, b]) => b >= 56), eat = mv.filter(([, b]) => PW.b[b] === "w"), safe = mv.filter(([, b]) => !PW.b[b] && !attacked(b));
+    const [a, b] = win || (Math.random() < 0.5 ? pick(mv) : eat.length ? pick(eat) : safe.length ? pick(safe) : pick(mv));
+    PW.b[b] = "b"; PW.b[a] = ""; PW.busy = false; pwDraw(); tone(400, 0, 0.08, "sine", 0.08);
+    if (b >= 56 || !PW.b.includes("w") || !pwMoves("w").length) { pwEnd(false); return; }
+    $("ch-info").textContent = "Sening navbating: piyodani tanla";
+  }, 700);
+}
+function MAP_EXTRA(box, head, rail) { head("🆕 Yangi: Super Shahar va Shaxmat"); rail([CITYG, CHESS]); head("🎪 Bozor, musiqa va stikerlar"); rail([SHOP, MUSIC, ALBUM]); }
 
 /* ---------- Ishga tushirish ---------- */
 function start(data) {
