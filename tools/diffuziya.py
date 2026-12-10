@@ -87,7 +87,8 @@ if __name__ == "__main__":
     a = p.parse_args()
     os.makedirs(a.chiqish, exist_ok=True)
     if a.buyruq == "yarat":
-        yarat(json.load(open(a.manba, encoding="utf-8")), a.chiqish)
+        v = json.load(open(a.manba, encoding="utf-8"))
+        yarat(v["vazifalar"] if isinstance(v, dict) else v, a.chiqish)   # ro'yxat yoki {"vazifalar": [...]}
     else:
         for nom in a.manba.split(","):
             kadrlar(nom, a.chiqish, set(a.qadamlar) if a.qadamlar else None)

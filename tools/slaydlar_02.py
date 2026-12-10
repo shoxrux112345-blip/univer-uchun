@@ -56,12 +56,12 @@ def v3_juftliklar(yol):
     plitkalar = [(IRBIS, "a snow leopard on a mountain peak", "tog‘dagi irbis"),
                  ("olma", "a red apple on a wooden table", "stoldagi olma"),
                  ("kechki-shahar", "a city street at night after rain", "kechki shahar"),
-                 ("registon-en", "Registan square in Samarkand", "Samarqanddagi Registon"),
-                 ("choy-non", "green tea and flatbread, top view", "ko‘k choy va non"),
+                 ("registon-en", "an old hall with blue tiled arches", "ko‘k koshinli ravoqlar"),
+                 ("choy-non", "a round flatbread on a green plate", "yashil likopchadagi non"),
                  ("robot", "a robot painting on an easel", "rasm chizayotgan robot")]
     tw, th, gx = 540, 214, 50
     x0 = (W - 3 * tw - 2 * gx) // 2
-    fm, fu = ImageFont.truetype(MONO, 25), font("Inter-SemiBold.otf", 27)
+    fm, fu = ImageFont.truetype(MONO, 23), font("Inter-SemiBold.otf", 27)
     for i, (nom, en, uz) in enumerate(plitkalar):
         x, y = x0 + (i % 3) * (tw + gx), 205 + (i // 3) * 318
         joylash(img, rasm(nom), x, y, tw, th, r=18)

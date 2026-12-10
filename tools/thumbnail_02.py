@@ -4,6 +4,7 @@ python3 tools/thumbnail_02.py --manba assets/02/diffuziya --irbis irbis-s42
 
   A: irbis chap tomonda shovqinga "eriydi" (haqiqiy 0-qadam shovqini), matn "SHOVQINDAN RASM?"
   B: bir xil shovqin, ikki tilda so'rov: inglizcha va o'zbekcha natija yonma-yon, matn "O'ZBEKCHA YOZSAM?"
+  --reel-muqova YO'L: Reel muqovasi (1080x1920), B g'oyasining vertikal shakli
 
 1-video bilan bir seriya: tepada firuza "SUN'IY INTELLEKT", sariq va oq katta so'zlar, qizil stiker.
 YouTube "Test & Compare" bilan A va B sinaladi.
@@ -129,10 +130,41 @@ def thumbnail_b(manba, nom, uz_nom, chiqish):
     img = soyali_matn(img, (W // 2, 80), "O‘ZBEKCHA YOZSAM?", font("Inter-Black.otf", 104), YELLOW, anchor="ma")
     en = Image.open(os.path.join(manba, nom + ".png")).convert("RGB")
     uz = Image.open(os.path.join(manba, uz_nom + ".png")).convert("RGB")
-    pw, ph = 580, 326
-    img = panel(img, en, 40, 262, pw, ph, "ENGLISH", GREEN, "✓")
-    img = panel(img, uz, W - 40 - pw, 262, pw, ph, "O‘ZBEKCHA", RED, "✗")
+    pw, ph = 598, 336
+    img = panel(img, en, 28, 250, pw, ph, "ENGLISH", GREEN, "✓")
+    img = panel(img, uz, W - 28 - pw, 250, pw, ph, "O‘ZBEKCHA", RED, "✗")
     img.convert("RGB").save(chiqish)
+    return chiqish
+
+
+def reel_muqova(manba, nom, uz_nom, chiqish):
+    """Reel muqovasi (1080x1920): tepada inglizcha so'rov natijasi, pastda o'zbekchasi, o'rtadagi chok ustida
+    savol (vertikal.muqova uslubida). Til yorliqlari eng oxirida chiziladi: qorong'i gradient ostida qolmaydi."""
+    import sys
+    import tempfile
+    sys.path.insert(0, ILDIZ)
+    from tools.video.vertikal import muqova
+    RW, RH = 1080, 1920
+    fon = Image.new("RGB", (RW, RH), NAVY2)
+    for j, (n, markaz) in enumerate(((nom, 0.33), (uz_nom, 0.55))):
+        im = Image.open(os.path.join(manba, n + ".png")).convert("RGB")
+        h = RH // 2
+        im = kattalashtir(im, round(im.width * h / im.height), h)
+        x0 = min(max(0, round(im.width * markaz) - RW // 2), im.width - RW)
+        fon.paste(im.crop((x0, 0, x0 + RW, h)), (0, j * h))
+    with tempfile.TemporaryDirectory() as tmp:
+        fon_yol = os.path.join(tmp, "fon.png")
+        fon.save(fon_yol)
+        muqova(fon_yol, ["O‘ZBEKCHA", "YOZSAM?"], "O‘ZBEKCHA", chiqish, matn_y=960)
+    img = Image.open(chiqish).convert("RGB")
+    d = ImageDraw.Draw(img)
+    f = font("Inter-Black.otf", 54)
+    for y, yorliq, rang, belgi in ((660, "ENGLISH", GREEN, "✓"), (1168, "O‘ZBEKCHA", RED, "✗")):
+        matn = f"{belgi}  {yorliq}"
+        tw = d.textlength(matn, font=f)
+        d.rounded_rectangle([RW // 2 - tw / 2 - 34, y, RW // 2 + tw / 2 + 34, y + 92], radius=46, fill=rang)
+        d.text((RW // 2, y + 47), matn, font=f, fill=WHITE, anchor="mm")
+    img.save(chiqish, quality=93)
     return chiqish
 
 
@@ -143,8 +175,11 @@ if __name__ == "__main__":
     p.add_argument("--uz", default="irbis-uz-s42")
     p.add_argument("--chiqish", default=os.path.join(ILDIZ, "04-skriptlar"))
     p.add_argument("--faqat", nargs="*", default=["A", "B"])
+    p.add_argument("--reel-muqova", help="Reel muqovasi JPG yo'li (masalan assets/02/reel-02-muqova.jpg)")
     a = p.parse_args()
     if "A" in a.faqat:
         print("saved", thumbnail_a(a.manba, a.irbis, os.path.join(a.chiqish, "02-thumbnail.png")))
     if "B" in a.faqat:
         print("saved", thumbnail_b(a.manba, a.irbis, a.uz, os.path.join(a.chiqish, "02-thumbnail-b.png")))
+    if a.reel_muqova:
+        print("saved", reel_muqova(a.manba, a.irbis, a.uz, a.reel_muqova))

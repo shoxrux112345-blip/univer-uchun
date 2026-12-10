@@ -9,3 +9,7 @@ assets/**/*.wav
 assets/**/*.mp3
 assets/**/*.mp4
 **/_ish_video/
+
+# Diffuziya: har qadam kadrlari va latentlar katta, tools/diffuziya.py bilan qayta yaratiladi
+assets/**/*-qadamlar/
+assets/**/*.pt

@@ -1,0 +1,85 @@
+{
+ "izoh": "2-video rasmlari. Qayta yaratish: python3 tools/diffuziya.py yarat assets/02/diffuziya/vazifalar.json --chiqish assets/02/diffuziya, so'ng: python3 tools/diffuziya.py kadrlar NOM --chiqish assets/02/diffuziya. Sukut: 768x432, 25 qadam, DPM++ 2M Karras, salbiy so'rov tools/diffuziya.py dagi SALBIY. robot.png: dastlabki sinov rasmi (so'rovi saqlanmagan).",
+ "vazifalar": [
+  {
+   "nom": "irbis-s7",
+   "urug": 7,
+   "qadam": 25,
+   "prompt": "a majestic snow leopard sitting on a rocky mountain peak, snowy mountains in the background, golden hour sunlight, wildlife photography, highly detailed, sharp focus"
+  },
+  {
+   "nom": "irbis-s21",
+   "urug": 21,
+   "qadam": 25,
+   "prompt": "a majestic snow leopard sitting on a rocky mountain peak, snowy mountains in the background, golden hour sunlight, wildlife photography, highly detailed, sharp focus"
+  },
+  {
+   "nom": "irbis-s42",
+   "urug": 42,
+   "qadam": 25,
+   "prompt": "a majestic snow leopard sitting on a rocky mountain peak, snowy mountains in the background, golden hour sunlight, wildlife photography, highly detailed, sharp focus"
+  },
+  {
+   "nom": "irbis-s1234",
+   "urug": 1234,
+   "qadam": 25,
+   "prompt": "a majestic snow leopard sitting on a rocky mountain peak, snowy mountains in the background, golden hour sunlight, wildlife photography, highly detailed, sharp focus"
+  },
+  {
+   "nom": "irbis-uz-s42",
+   "urug": 42,
+   "qadam": 25,
+   "prompt": "tog' cho'qqisida o'tirgan ulug'vor irbis, orqada qorli tog'lar, oltin rangli quyosh nuri, yovvoyi tabiat fotosurati, juda batafsil, aniq"
+  },
+  {
+   "nom": "irbis-akvarel-s42",
+   "urug": 42,
+   "qadam": 25,
+   "prompt": "a watercolor painting of a majestic snow leopard sitting on a rocky mountain peak, snowy mountains in the background, golden hour sunlight, soft brush strokes"
+  },
+  {
+   "nom": "irbis-multfilm-s42",
+   "urug": 42,
+   "qadam": 25,
+   "prompt": "a cute cartoon illustration of a snow leopard sitting on a rocky mountain peak, snowy mountains in the background, golden hour, flat colors, children's book style"
+  },
+  {
+   "nom": "olma",
+   "urug": 3,
+   "qadam": 25,
+   "en": 512,
+   "boy": 512,
+   "prompt": "a shiny red apple on a rustic wooden table, studio photo, soft light, highly detailed"
+  },
+  {
+   "nom": "kechki-shahar",
+   "urug": 5,
+   "qadam": 25,
+   "en": 512,
+   "boy": 512,
+   "prompt": "a city street at night with glowing lights after rain, reflections on wet road, photograph, highly detailed"
+  },
+  {
+   "nom": "registon-en",
+   "urug": 11,
+   "qadam": 25,
+   "en": 512,
+   "boy": 512,
+   "prompt": "Registan square in Samarkand, blue tiled domes and minarets, sunset, travel photograph, highly detailed"
+  },
+  {
+   "nom": "choy-non",
+   "urug": 9,
+   "qadam": 25,
+   "en": 512,
+   "boy": 512,
+   "prompt": "a cup of green tea and a round flatbread on a table, top view, food photography, highly detailed"
+  },
+  {
+   "nom": "toshkent-yozuv",
+   "urug": 13,
+   "qadam": 25,
+   "prompt": "a shop sign with the text \"TOSHKENT\" above a store entrance, street photo, daytime, sharp focus"
+  }
+ ]
+}

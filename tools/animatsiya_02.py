@@ -29,6 +29,11 @@ from slayd_asos import (AXIS, CARD, GREEN, HILITE, MONO, RED, TEXT, TEXT2, H, W,
 FPS = 30
 PROMPT_EN = "a majestic snow leopard sitting on a rocky mountain peak, snowy mountains in the background, golden hour sunlight"
 PROMPT_UZ = "tog‘ cho‘qqisida o‘tirgan irbis, orqada qorli tog‘lar, oltin rangli quyosh nuri"
+# Modelga aynan berilgan so'rovlar (assets/02/diffuziya/vazifalar.json): V11 da to'liq ko'rsatiladi
+PROMPT_EN_TOLIQ = ("a majestic snow leopard sitting on a rocky mountain peak, snowy mountains in the background, "
+                   "golden hour sunlight, wildlife photography, highly detailed, sharp focus")
+PROMPT_UZ_TOLIQ = ("tog‘ cho‘qqisida o‘tirgan ulug‘vor irbis, orqada qorli tog‘lar, oltin rangli quyosh nuri, "
+                   "yovvoyi tabiat fotosurati, juda batafsil, aniq")
 
 
 def yozuvchi(yol):
@@ -210,7 +215,7 @@ def v7_qadamlar(manba, nom, yol, otish=13.0, ushla=8.0):
     pw = W - px - 80
     d0.text((px, 170), "So‘rov (prompt)", font=font("Inter-Bold.otf", 40), fill=TEXT)
     y = 232
-    for q in matn_qatorlari(d0, "“" + PROMPT_EN + "”", font("Inter-Medium.otf", 31), pw):
+    for q in matn_qatorlari(d0, "“" + PROMPT_EN + ", …”", font("Inter-Medium.otf", 31), pw):
         d0.text((px, y), q, font=font("Inter-Medium.otf", 31), fill=TEXT)
         y += 42
     y += 14
@@ -336,9 +341,9 @@ def v10_uslub(manba, nom, yol):
 def v11_til(manba, nom, yol):
     tw, th, g = 820, 461, 60
     x0, y = (W - 2 * tw - g) // 2, 175
-    f, fm = font("Inter-Bold.otf", 34), ImageFont.truetype(MONO, 24)
-    tillar = [(nom, "Inglizcha so‘rov", PROMPT_EN, GREEN, "✓"),
-              (nom.replace("irbis-", "irbis-uz-"), "O‘zbekcha so‘rov", PROMPT_UZ, RED, "✗")]
+    f, fm = font("Inter-Bold.otf", 34), ImageFont.truetype(MONO, 22)
+    tillar = [(nom, "Inglizcha so‘rov", PROMPT_EN_TOLIQ, GREEN, "✓"),
+              (nom.replace("irbis-", "irbis-uz-"), "O‘zbekcha so‘rov", PROMPT_UZ_TOLIQ, RED, "✗")]
 
     def yozuv(til, prompt, rang, belgi):
         def ch(d, x, yy, w, h, u):
@@ -349,12 +354,12 @@ def v11_til(manba, nom, yol):
             d.rounded_rectangle([x + 18, yy + 18, x + 18 + tw_ + 44, yy + 18 + 60], radius=30, fill=fon_rang)
             d.text((x + 40, yy + 48), matn, font=f, fill=(255, 255, 255), anchor="lm")
             qy = yy + h + 22
-            for q in matn_qatorlari(d, "“" + prompt + "”", fm, w)[:2]:
+            for q in matn_qatorlari(d, "“" + prompt + "”", fm, w)[:4]:
                 d.text((x, qy), q, font=fm, fill=TEXT2)
-                qy += 32
+                qy += 29
         return ch
     panel = [(n, x0 + j * (tw + g), y, tw, th, yozuv(til, pr, rg, bg)) for j, (n, til, pr, rg, bg) in enumerate(tillar)]
-    panellar(manba, yol, "Bir xil shovqin, ikki xil til", panel, oldin=4.5, otish=4.6, ushla=12.9, hisob_y=800)
+    panellar(manba, yol, "Bir xil shovqin, ikki xil til", panel, oldin=4.5, otish=4.6, ushla=12.9, hisob_y=810)
 
 
 if __name__ == "__main__":

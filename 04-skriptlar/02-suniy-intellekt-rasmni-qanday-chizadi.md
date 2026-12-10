@@ -128,6 +128,12 @@ Sun'iy intellekt rasmni qanday chizadi? U chizmaydi: shovqinni tozalaydi. Bu vid
 #suniyintellekt #AI #ilmfan #ozbektilida #negavaqanday
 ```
 
+## Qadalgan izoh (Pinned comment)
+Video chiqqach, o'zingiz yozib, izohni qadab qo'ying (⋮ → Qadab qo'yish / Pin):
+```
+Sun'iy intellektdan qanday rasm chizishni so'ragan bo'lardingiz? 🎨 Eng ko'p yoqtirish olgan 3 ta g'oyani keyingi videolarda haqiqiy model bilan chizib ko'rsataman 👇
+```
+
 ## Teglar
 sun'iy intellekt, sun'iy intellekt rasm chizadi, AI rasm, Stable Diffusion, diffuziya modeli, neyron tarmoq, Midjourney, Gemini rasm, AI rasmni qanday tanish, ilm-fan o'zbek tilida, texnologiya
 
@@ -135,7 +141,9 @@ sun'iy intellekt, sun'iy intellekt rasm chizadi, AI rasm, Stable Diffusion, diff
 - **"Altered or synthetic content" (o'zgartirilgan yoki sun'iy kontent):** **Ha** ni tanlang. Videoda haqiqiyga o'xshash AI rasmlar (fotosurat uslubidagi irbis) bor. Videoning o'zida ham bu ochiq aytiladi.
 
 ## Instagram Reels va Shorts
-Kirish (shovqindan irbis) + "O'zbekcha yozsak nima bo'ladi?" bo'limi. Fayllar: `assets/02/reel-02.mp4`, muqova `assets/02/reel-02-muqova.jpg`.
+- **Fayllar:** `assets/02/reel-02.mp4` (1080×1920) va muqova `assets/02/reel-02-muqova.jpg`
+- **Tuzilishi:** kirish: shovqindan irbis paydo bo'ladi (0:00–0:17) + "O'zbekcha yozsak nima bo'ladi?" (3:15–3:45): bir xil shovqin, inglizchada irbis, o'zbekchada esa cho'ldagi odamlar. O'zi tugal hikoya: mo'jiza, kutilmagan natija, sabab.
+- **Muqova:** tepada inglizcha natija (✓ ENGLISH), pastda o'zbekchasi (✗ O'ZBEKCHA), o'rtada "O'ZBEKCHA YOZSAM?". `python3 tools/thumbnail_02.py --faqat --reel-muqova assets/02/reel-02-muqova.jpg`
 
 **Instagram izohi:**
 ```
