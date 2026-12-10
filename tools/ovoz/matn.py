@@ -56,6 +56,7 @@ OQILISH = [
     (r"\bN95\b", "en to'qson besh"),
     (r"\bJSST\b", "Jahon sog'liqni saqlash tashkiloti"),
     (r"\bIQAir\b", "ay-kyu-eyr"),
+    (r"\bTOSHKENT\b", "Toshkent"),          # katta harf: harfma-harf o'qilmasin
 ]
 
 

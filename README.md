@@ -1,6 +1,6 @@
 # Ilm-fan va texnologiya o'zbek tilida: YouTube va Telegram kanal loyihasi
 
-**G'oya:** dunyo qanday ishlashini o'zbek tilida, chiroyli animatsiya bilan va O'zbekiston misollarida tushuntiradigan kanal. Videolar asosan AI vositalari yordamida tayyorlanadi, mazmun va tahrir esa insonniki.
+**G'oya:** dunyo, birinchi navbatda **sun'iy intellekt**, qanday ishlashini o'zbek tilida, chiroyli animatsiya va jonli tajribalar bilan, O'zbekiston misollarida tushuntiradigan kanal. Videolar asosan AI vositalari yordamida tayyorlanadi, mazmun va tahrir esa insonniki.
 
 ## Hujjatlar
 
@@ -16,6 +16,7 @@
 | [`tools/ovoz/`](tools/ovoz/) | Skriptdan tabiiy ovoz va subtitr: raqamlarni so'zga aylantirish, pauzalar, mastering (-14 LUFS) |
 | [`tools/video/`](tools/video/) | Ovoz, rasmlar va slaydlardan tayyor MP4: silliq harakat, o'tishlar, yakuniy kadr |
 | [`tools/`](tools/) | Thumbnail, slaydlar, logotip va banner (`brend.py`), Reels (`video/vertikal.py`) yaratadigan skriptlar |
+| [`tools/diffuziya.py`](tools/diffuziya.py) | Ochiq rasm modeli (Stable Diffusion 1.5) bilan rasm yaratish va har bir qadamni (shovqindan rasmgacha) kadr qilib saqlash |
 | [`assets/01/`](assets/01/), [`assets/02/`](assets/02/) | Har bir video materiallari: rasmlar, subtitr, vaqtlar (katta media fayllar gitda saqlanmaydi) |
 | [`arxiv/`](arxiv/) | Rad etilgan grant varianti (ma'lumot uchun saqlangan) |
 
@@ -24,7 +25,9 @@
 | # | Mavzu | Skript, sarlavha, tavsif, teglar |
 |---|---|---|
 | 1 | Sun'iy intellekt qanday o'rganadi va nega o'zbekchada xato qiladi | [`04-skriptlar/01-suniy-intellekt-qanday-organadi.md`](04-skriptlar/01-suniy-intellekt-qanday-organadi.md) |
-| 2 | Nega qishda Toshkent havosi ifloslanadi? (harorat inversiyasi, PM2.5) | [`04-skriptlar/02-toshkent-havosi-qishda.md`](04-skriptlar/02-toshkent-havosi-qishda.md) |
+| 2 | Sun'iy intellekt rasmni qanday chizadi? (shovqindan rasmgacha, haqiqiy model bilan) | [`04-skriptlar/02-suniy-intellekt-rasmni-qanday-chizadi.md`](04-skriptlar/02-suniy-intellekt-rasmni-qanday-chizadi.md) |
+
+Zaxirada: "Nega qishda Toshkent havosi ifloslanadi?" skripti va grafikasi ([`04-skriptlar/zaxira/`](04-skriptlar/zaxira/)).
 
 ## Ish taqsimoti
 

@@ -1,0 +1,569 @@
+{
+ "davomiylik": 341.677,
+ "bolaklar": [
+  {
+   "bolak": 1,
+   "bolim": 0,
+   "sarlavha": "Kirish",
+   "boshi": 0.335,
+   "oxiri": 33.685
+  },
+  {
+   "bolak": 2,
+   "bolim": 1,
+   "sarlavha": "O'rganish: rasmni buzib, qayta tiklash",
+   "boshi": 34.685,
+   "oxiri": 99.498
+  },
+  {
+   "bolak": 3,
+   "bolim": 2,
+   "sarlavha": "Chizish: shovqindan rasmgacha",
+   "boshi": 100.598,
+   "oxiri": 161.168
+  },
+  {
+   "bolak": 4,
+   "bolim": 3,
+   "sarlavha": "Matn rasmni qanday boshqaradi?",
+   "boshi": 162.152,
+   "oxiri": 194.914
+  },
+  {
+   "bolak": 5,
+   "bolim": 4,
+   "sarlavha": "O'zbekcha yozsak nima bo'ladi?",
+   "boshi": 195.991,
+   "oxiri": 240.412
+  },
+  {
+   "bolak": 6,
+   "bolim": 5,
+   "sarlavha": "Nega yozuv va barmoqlar qiyin?",
+   "boshi": 241.455,
+   "oxiri": 270.292
+  },
+  {
+   "bolak": 7,
+   "bolim": 6,
+   "sarlavha": "Sun'iy rasmni qanday tanish mumkin?",
+   "boshi": 271.274,
+   "oxiri": 300.731
+  },
+  {
+   "bolak": 8,
+   "bolim": 7,
+   "sarlavha": "Xulosa",
+   "boshi": 301.802,
+   "oxiri": 340.95
+  }
+ ],
+ "paragraflar": [
+  {
+   "bolim": 0,
+   "paragraf": 0,
+   "sarlavha": "Kirish",
+   "vizual": "V1",
+   "ekran": "shovqin qadamma-qadam irbisga aylanadi (haqiqiy model qadamlari)",
+   "boshi": 0.335,
+   "oxiri": 16.739
+  },
+  {
+   "bolim": 0,
+   "paragraf": 1,
+   "sarlavha": "Kirish",
+   "vizual": "V2",
+   "ekran": "ochiq model, oddiy kompyuter, 25 qadam, taxminan 3 daqiqa",
+   "boshi": 16.739,
+   "oxiri": 33.685
+  },
+  {
+   "bolim": 1,
+   "paragraf": 0,
+   "sarlavha": "O'rganish: rasmni buzib, qayta tiklash",
+   "vizual": "V3",
+   "ekran": "rasm va izoh juftliklari: millionlab misollar",
+   "boshi": 34.685,
+   "oxiri": 54.371
+  },
+  {
+   "bolim": 1,
+   "paragraf": 1,
+   "sarlavha": "O'rganish: rasmni buzib, qayta tiklash",
+   "vizual": "V4",
+   "ekran": "rasmga qadamma-qadam shovqin qo'shiladi",
+   "boshi": 54.371,
+   "oxiri": 79.712
+  },
+  {
+   "bolim": 1,
+   "paragraf": 2,
+   "sarlavha": "O'rganish: rasmni buzib, qayta tiklash",
+   "vizual": "V5",
+   "ekran": "sxema: shovqinli rasm va matn modelga kiradi, model shovqinni taxmin qiladi, tozaroq rasm chiqadi",
+   "boshi": 79.712,
+   "oxiri": 99.498
+  },
+  {
+   "bolim": 2,
+   "paragraf": 0,
+   "sarlavha": "Chizish: shovqindan rasmgacha",
+   "vizual": "V6",
+   "ekran": "haqiqiy qadamlar qatori: 0, 10, 13, 16, 25",
+   "boshi": 100.598,
+   "oxiri": 128.043
+  },
+  {
+   "bolim": 2,
+   "paragraf": 1,
+   "sarlavha": "Chizish: shovqindan rasmgacha",
+   "vizual": "V7",
+   "ekran": "jarayon animatsiyasi, qadam hisoblagichi va so'rov matni bilan",
+   "boshi": 128.043,
+   "oxiri": 150.692
+  },
+  {
+   "bolim": 2,
+   "paragraf": 2,
+   "sarlavha": "Chizish: shovqindan rasmgacha",
+   "vizual": "V8",
+   "ekran": "bitta so'rov, to'rt xil shovqin: to'rt xil irbis",
+   "boshi": 150.692,
+   "oxiri": 161.168
+  },
+  {
+   "bolim": 3,
+   "paragraf": 0,
+   "sarlavha": "Matn rasmni qanday boshqaradi?",
+   "vizual": "V9",
+   "ekran": "so'zlar sonlarga aylanadi, sonlar \"kompas\" bo'lib modelga beriladi",
+   "boshi": 162.152,
+   "oxiri": 182.088
+  },
+  {
+   "bolim": 3,
+   "paragraf": 1,
+   "sarlavha": "Matn rasmni qanday boshqaradi?",
+   "vizual": "V10",
+   "ekran": "bir xil shovqin, uch xil so'rov: fotosurat, akvarel, multfilm",
+   "boshi": 182.088,
+   "oxiri": 194.914
+  },
+  {
+   "bolim": 4,
+   "paragraf": 0,
+   "sarlavha": "O'zbekcha yozsak nima bo'ladi?",
+   "vizual": "V11",
+   "ekran": "chapda inglizcha so'rov natijasi, o'ngda xuddi shu so'rovning o'zbekchasi",
+   "boshi": 195.991,
+   "oxiri": 217.461
+  },
+  {
+   "bolim": 4,
+   "paragraf": 1,
+   "sarlavha": "O'zbekcha yozsak nima bo'ladi?",
+   "vizual": "V16",
+   "ekran": "model o'qigan to'plam: 5,85 mlrd juftlikdan 2,32 mlrd inglizcha; model hujjatidan iqtibos",
+   "boshi": 217.461,
+   "oxiri": 240.412
+  },
+  {
+   "bolim": 5,
+   "paragraf": 0,
+   "sarlavha": "Nega yozuv va barmoqlar qiyin?",
+   "vizual": "V12",
+   "ekran": "model chizgan \"TOSHKENT\" peshlavhasi: harflar buzilgan",
+   "boshi": 241.455,
+   "oxiri": 270.292
+  },
+  {
+   "bolim": 6,
+   "paragraf": 0,
+   "sarlavha": "Sun'iy rasmni qanday tanish mumkin?",
+   "vizual": "V13",
+   "ekran": "to'rtta maslahat kartochkasi",
+   "boshi": 271.274,
+   "oxiri": 300.731
+  },
+  {
+   "bolim": 7,
+   "paragraf": 0,
+   "sarlavha": "Xulosa",
+   "vizual": "V14",
+   "ekran": "uch qadam: o'rganish, chizish, kompas",
+   "boshi": 301.802,
+   "oxiri": 321.891
+  },
+  {
+   "bolim": 7,
+   "paragraf": 1,
+   "sarlavha": "Xulosa",
+   "vizual": "V15",
+   "ekran": "yakuniy kadr: obuna bo'ling, keyingi video, Telegram",
+   "boshi": 321.891,
+   "oxiri": 340.95
+  }
+ ],
+ "gaplar": [
+  {
+   "boshi": 0.335,
+   "oxiri": 2.223,
+   "matn": "Bu irbisni hech kim chizmagan."
+  },
+  {
+   "boshi": 2.223,
+   "oxiri": 7.47,
+   "matn": "Bir necha daqiqa oldin u mana shunday edi: rang-barang, tartibsiz shovqin."
+  },
+  {
+   "boshi": 7.47,
+   "oxiri": 12.416,
+   "matn": "Sun'iy intellekt bu shovqinni qadamma-qadam tozaladi va rasm paydo bo'ldi."
+  },
+  {
+   "boshi": 12.416,
+   "oxiri": 14.984,
+   "matn": "Ha, sun'iy intellekt rasmni chizmaydi."
+  },
+  {
+   "boshi": 14.984,
+   "oxiri": 16.739,
+   "matn": "U shovqinni tozalaydi."
+  },
+  {
+   "boshi": 16.739,
+   "oxiri": 20.185,
+   "matn": "O'tgan videoda sun'iy intellekt qanday o'rganishini ko'rdik."
+  },
+  {
+   "boshi": 20.185,
+   "oxiri": 23.952,
+   "matn": "Bugun va'da qilganimdek, u rasmni qanday chizishini ko'rsataman."
+  },
+  {
+   "boshi": 23.952,
+   "oxiri": 27.791,
+   "matn": "Buning uchun ochiq rasm modelini oddiy kompyuterda ishga tushirdim."
+  },
+  {
+   "boshi": 27.791,
+   "oxiri": 33.685,
+   "matn": "Videodagi rasmlarning hammasini shu model chizgan, har bir qadamini esa o'z ko'zingiz bilan ko'rasiz."
+  },
+  {
+   "boshi": 34.685,
+   "oxiri": 36.252,
+   "matn": "Avval o'rganish."
+  },
+  {
+   "boshi": 36.252,
+   "oxiri": 46.58,
+   "matn": "Rasm chizadigan modelga juda ko'p rasm ko'rsatiladi va har birining yonida izoh bo'ladi: \"tog'dagi irbis\", \"stoldagi olma\", \"kechki shahar\"."
+  },
+  {
+   "boshi": 46.58,
+   "oxiri": 54.371,
+   "matn": "Biz ishlatgan model ikki milliarddan ortiq shunday juftlikdan iborat to'plamdan tanlangan rasmlarda o'qitilgan."
+  },
+  {
+   "boshi": 54.371,
+   "oxiri": 56.694,
+   "matn": "O'qitish usuli g'alati ko'rinadi."
+  },
+  {
+   "boshi": 56.694,
+   "oxiri": 64.266,
+   "matn": "Har bir rasmga ozgina shovqin qo'shiladi, keyin yana va yana, toki rasm butunlay shovqinga aylanguncha."
+  },
+  {
+   "boshi": 64.266,
+   "oxiri": 71.253,
+   "matn": "Modelning vazifasi esa shovqinli rasmga qarab, unga qanday shovqin qo'shilganini taxmin qilish."
+  },
+  {
+   "boshi": 71.253,
+   "oxiri": 73.883,
+   "matn": "Taxmin xato bo'lsa, model tuzatiladi."
+  },
+  {
+   "boshi": 73.883,
+   "oxiri": 79.712,
+   "matn": "Xuddi o'tgan videodagidek: taxmin, xato, tuzatish, milliardlab marta."
+  },
+  {
+   "boshi": 79.712,
+   "oxiri": 87.07,
+   "matn": "Natijada model bitta ishni juda yaxshi o'rganadi: shovqinli rasmdan ozgina shovqinni olib tashlashni."
+  },
+  {
+   "boshi": 87.07,
+   "oxiri": 89.257,
+   "matn": "Bu o'qitish juda qimmat."
+  },
+  {
+   "boshi": 89.257,
+   "oxiri": 94.865,
+   "matn": "Biz ishlatgan modelning birinchi versiyasi uchun yuzlab kuchli videokartalar ishlagan."
+  },
+  {
+   "boshi": 94.865,
+   "oxiri": 99.498,
+   "matn": "Agar hammasini bitta videokartada qilganda, taxminan o'n yetti yil ketardi."
+  },
+  {
+   "boshi": 100.598,
+   "oxiri": 102.052,
+   "matn": "Endi chizish."
+  },
+  {
+   "boshi": 102.052,
+   "oxiri": 108.735,
+   "matn": "Biz modelga inglizcha yozdik: \"tog' cho'qqisida o'tirgan irbis, oltin rangli quyosh nuri\"."
+  },
+  {
+   "boshi": 108.735,
+   "oxiri": 109.984,
+   "matn": "Nega inglizcha?"
+  },
+  {
+   "boshi": 109.984,
+   "oxiri": 111.853,
+   "matn": "Buni birozdan keyin ko'rasiz."
+  },
+  {
+   "boshi": 111.853,
+   "oxiri": 116.082,
+   "matn": "Model bo'sh varaqdan emas, tasodifiy shovqindan boshlaydi."
+  },
+  {
+   "boshi": 116.082,
+   "oxiri": 123.323,
+   "matn": "Birinchi qadamda u shovqinga qarab o'zidan so'raydi: agar bu tog'dagi irbis bo'lsa, qaysi qismi ortiqcha?"
+  },
+  {
+   "boshi": 123.323,
+   "oxiri": 125.977,
+   "matn": "Va o'sha qismini ozgina olib tashlaydi."
+  },
+  {
+   "boshi": 125.977,
+   "oxiri": 128.043,
+   "matn": "Keyin yana va yana."
+  },
+  {
+   "boshi": 128.043,
+   "oxiri": 131.021,
+   "matn": "Bizning misolda yigirma besh qadam kerak bo'ldi."
+  },
+  {
+   "boshi": 131.021,
+   "oxiri": 140.644,
+   "matn": "Avval faqat ranglar va dog'lar paydo bo'ladi, keyin shakllar, eng oxirida mayda tafsilotlar: mo'ynadagi dog'lar, ko'zlar, toshlar."
+  },
+  {
+   "boshi": 140.644,
+   "oxiri": 143.916,
+   "matn": "Muhimi, model ichida rasmlar to'plami yo'q."
+  },
+  {
+   "boshi": 143.916,
+   "oxiri": 150.692,
+   "matn": "U yerda faqat sonlar, ya'ni o'tgan videodagi \"murvatlar\" bor, bu modelda ular taxminan bir milliard."
+  },
+  {
+   "boshi": 150.692,
+   "oxiri": 158.125,
+   "matn": "Boshlang'ich shovqin har safar boshqacha bo'lgani uchun, bitta so'rovdan har safar boshqa rasm chiqadi."
+  },
+  {
+   "boshi": 158.125,
+   "oxiri": 161.168,
+   "matn": "Mana gap bir xil, faqat shovqin to'rt xil: va to'rt xil irbis."
+  },
+  {
+   "boshi": 162.152,
+   "oxiri": 164.375,
+   "matn": "Model so'zlarni qanday tushunadi?"
+  },
+  {
+   "boshi": 164.375,
+   "oxiri": 167.947,
+   "matn": "Matnni avval boshqa bir model sonlarga aylantiradi."
+  },
+  {
+   "boshi": 167.947,
+   "oxiri": 174.761,
+   "matn": "U to'rt yuz million rasm va izoh ustida o'qitilgan va qaysi so'z qaysi rasmga mos kelishini biladi."
+  },
+  {
+   "boshi": 174.761,
+   "oxiri": 182.088,
+   "matn": "Bu sonlar har bir qadamda kompas vazifasini bajaradi: shovqinni aynan siz yozgan tomonga qarab tozalaydi."
+  },
+  {
+   "boshi": 182.088,
+   "oxiri": 183.687,
+   "matn": "Buni tekshirish oson."
+  },
+  {
+   "boshi": 183.687,
+   "oxiri": 186.499,
+   "matn": "Shovqinni o'zgartirmaymiz, faqat so'rovni."
+  },
+  {
+   "boshi": 186.499,
+   "oxiri": 192.54,
+   "matn": "\"Fotosurat\" desak fotosurat, \"akvarel\" desak akvarel, \"multfilm\" desak multfilm chiqadi."
+  },
+  {
+   "boshi": 192.54,
+   "oxiri": 194.914,
+   "matn": "Shovqin bir xil, kompas boshqa."
+  },
+  {
+   "boshi": 195.991,
+   "oxiri": 199.766,
+   "matn": "Endi va'da qilingan savol: nega inglizcha yozdik?"
+  },
+  {
+   "boshi": 199.766,
+   "oxiri": 204.33,
+   "matn": "Mana o'sha so'rovning o'zbekcha tarjimasi, shovqin ham aynan o'sha."
+  },
+  {
+   "boshi": 204.33,
+   "oxiri": 206.829,
+   "matn": "Natija: na irbis bor, na qor."
+  },
+  {
+   "boshi": 206.829,
+   "oxiri": 211.316,
+   "matn": "Model o'rniga cho'lda yurgan bir guruh odamlarni chizdi."
+  },
+  {
+   "boshi": 211.316,
+   "oxiri": 212.976,
+   "matn": "U so'zlarni tushunmadi."
+  },
+  {
+   "boshi": 212.976,
+   "oxiri": 217.461,
+   "matn": "Ehtimol, faqat matn qaysi tomonning tiliga o'xshashini sezgan, xolos."
+  },
+  {
+   "boshi": 217.461,
+   "oxiri": 220.385,
+   "matn": "Sababi o'tgan videodagi bilan bir xil."
+  },
+  {
+   "boshi": 220.385,
+   "oxiri": 224.728,
+   "matn": "Bu model asosan inglizcha izohli rasmlarda o'qitilgan."
+  },
+  {
+   "boshi": 224.728,
+   "oxiri": 230.594,
+   "matn": "Uni yaratganlarning o'zi ham boshqa tillarda natija ancha yomonroq bo'lishini yozib qo'ygan."
+  },
+  {
+   "boshi": 230.594,
+   "oxiri": 240.412,
+   "matn": "Yangi modellar o'zbekchani ancha yaxshi tushunadi, lekin qoida o'zgarmaydi: model qaysi tilda ko'proq o'qigan bo'lsa, o'sha tilni yaxshiroq tushunadi."
+  },
+  {
+   "boshi": 241.455,
+   "oxiri": 243.936,
+   "matn": "Bu modelning yana bir zaif joyi bor."
+  },
+  {
+   "boshi": 243.936,
+   "oxiri": 247.193,
+   "matn": "Undan \"TOSHKENT\" degan peshlavha chizishni so'radik."
+  },
+  {
+   "boshi": 247.193,
+   "oxiri": 251.599,
+   "matn": "Natija: harflarga o'xshaydi, lekin o'qib bo'lmaydi."
+  },
+  {
+   "boshi": 251.599,
+   "oxiri": 256.688,
+   "matn": "Sababi, model harf yozishni emas, rasmdagi naqshlarni o'rgangan."
+  },
+  {
+   "boshi": 256.688,
+   "oxiri": 263.575,
+   "matn": "Barmoqlar ham shunday: rasmlarda ular har xil holatda va ko'pincha yarim yashiringan bo'ladi."
+  },
+  {
+   "boshi": 263.575,
+   "oxiri": 270.292,
+   "matn": "Yangi modellar bu muammoni ancha kamaytirdi, lekin mayda tafsilotlar hali ham sun'iy rasmni fosh qiladi."
+  },
+  {
+   "boshi": 271.274,
+   "oxiri": 275.311,
+   "matn": "Shuning uchun internetdagi har bir rasmga darhol ishonmang."
+  },
+  {
+   "boshi": 275.311,
+   "oxiri": 280.136,
+   "matn": "Birinchi: yozuvlar, barmoqlar, ko'zlar va soyalarga diqqat qiling."
+  },
+  {
+   "boshi": 280.136,
+   "oxiri": 284.63,
+   "matn": "Ikkinchi: rasmni Google Lens orqali qidiring: uning asl manbasi bormi?"
+  },
+  {
+   "boshi": 284.63,
+   "oxiri": 294.498,
+   "matn": "Uchinchi: katta kompaniyalar o'z rasmlariga ko'rinmas belgi qo'shadi, masalan Google'ning belgisini Gemini ilovasida tekshirish mumkin."
+  },
+  {
+   "boshi": 294.498,
+   "oxiri": 300.731,
+   "matn": "To'rtinchi: shubhali yangilikni bir nechta ishonchli manbadan tekshiring."
+  },
+  {
+   "boshi": 301.802,
+   "oxiri": 307.492,
+   "matn": "Qisqacha: model milliardlab rasmni shovqin bilan buzib, qayta tiklashni o'rganadi."
+  },
+  {
+   "boshi": 307.492,
+   "oxiri": 312.538,
+   "matn": "Rasm chizganda esa tasodifiy shovqindan boshlab, uni qadamma-qadam tozalaydi."
+  },
+  {
+   "boshi": 312.538,
+   "oxiri": 317.013,
+   "matn": "Siz yozgan gap esa kompas bo'lib, qaysi tomonga tozalashni ko'rsatadi."
+  },
+  {
+   "boshi": 317.013,
+   "oxiri": 321.891,
+   "matn": "Shuning uchun so'rovni aniq va batafsil yozsangiz, natija ham yaxshiroq chiqadi."
+  },
+  {
+   "boshi": 321.891,
+   "oxiri": 325.655,
+   "matn": "Siz sun'iy intellektdan qanday rasm chizishni so'ragan bo'lardingiz?"
+  },
+  {
+   "boshi": 325.655,
+   "oxiri": 329.517,
+   "matn": "Izohda yozing, eng qiziqlarini keyingi videolarda chizib ko'ramiz."
+  },
+  {
+   "boshi": 329.517,
+   "oxiri": 336.541,
+   "matn": "Keyingi videoda esa sun'iy intellekt qanday gapirishni o'rganganini ko'rasiz: bu videodagi ovoz ham sun'iy intellektniki."
+  },
+  {
+   "boshi": 336.541,
+   "oxiri": 340.95,
+   "matn": "Obuna bo'ling, qisqa faktlar esa Telegram kanalimizda, havola tavsifda."
+  }
+ ]
+}

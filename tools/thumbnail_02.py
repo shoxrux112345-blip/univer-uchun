@@ -1,118 +1,150 @@
-"""2-video thumbnaillari (1280x720): A "qopqoq" va B "ikki kun".
+"""2-video ("SI rasmni qanday chizadi") thumbnaillari (1280x720).
 
-python3 tools/thumbnail_02.py      # 04-skriptlar/02-thumbnail.png va 02-thumbnail-b.png
+python3 tools/thumbnail_02.py --manba assets/02/diffuziya --irbis irbis-s42
 
-Qoidalar 1-video bilan bir xil: 2-3 so'z, katta harf, telefon ekranida ham o'qiladi, yuqori kontrast.
+  A: irbis chap tomonda shovqinga "eriydi" (haqiqiy 0-qadam shovqini), matn "SHOVQINDAN RASM?"
+  B: bir xil shovqin, ikki tilda so'rov: inglizcha va o'zbekcha natija yonma-yon, matn "O'ZBEKCHA YOZSAM?"
+
+1-video bilan bir seriya: tepada firuza "SUN'IY INTELLEKT", sariq va oq katta so'zlar, qizil stiker.
 YouTube "Test & Compare" bilan A va B sinaladi.
 """
+import argparse
+import glob
 import os
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H = 1280, 720
 F = "/usr/share/fonts/opentype/inter/"
-YELLOW, WHITE, RED, NAVY2 = (255, 200, 61), (255, 255, 255), (227, 38, 54), (6, 16, 34)
+YELLOW, WHITE, RED, NAVY2, TEAL = (255, 200, 61), (255, 255, 255), (227, 38, 54), (6, 16, 34), (45, 212, 191)
+GREEN = (22, 163, 74)
 ILDIZ = os.path.join(os.path.dirname(__file__), "..")
-RASMLAR = os.path.join(ILDIZ, "assets", "02", "rasmlar")
 
 
 def font(n, s):
     return ImageFont.truetype(F + n, s)
 
 
+def kattalashtir(im, w, h):
+    """Kichik rasmni (768x432) kattalashtirish: Lanczos + yengil keskinlik."""
+    return im.resize((w, h), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
+
+
 def soyali_matn(img, xy, matn, f, rang, soya=8, anchor="la"):
     s = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(s).text((xy[0] + 4, xy[1] + 6), matn, font=f, fill=(0, 0, 0, 210), anchor=anchor)
+    ImageDraw.Draw(s).text((xy[0] + 4, xy[1] + 6), matn, font=f, fill=(0, 0, 0, 220), anchor=anchor)
     img = Image.alpha_composite(img, s.filter(ImageFilter.GaussianBlur(soya)))
     ImageDraw.Draw(img).text(xy, matn, font=f, fill=rang, anchor=anchor)
     return img
 
 
-def sariq_quti(img, cx, y, matn, f):
-    """Markazlangan sariq fon ustidagi to'q matn: ko'z birinchi shu yerga tushadi."""
-    d = ImageDraw.Draw(img)
-    b = d.textbbox((0, 0), matn, font=f)
-    w, h = b[2] - b[0], b[3] - b[1]
-    s = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(s).rounded_rectangle([cx - w / 2 - 22, y + 6, cx + w / 2 + 30, y + h + 44], radius=18,
-                                        fill=(0, 0, 0, 170))
-    img = Image.alpha_composite(img, s.filter(ImageFilter.GaussianBlur(8)))
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle([cx - w / 2 - 26, y, cx + w / 2 + 26, y + h + 36], radius=18, fill=YELLOW)
-    d.text((cx - w / 2 - b[0], y + 18 - b[1]), matn, font=f, fill=NAVY2)
-    return img
-
-
-def stiker(img, xy, matn, burchak=-6, o=48):
+def stiker(img, xy, matn, burchak=-6, o=48, rang=RED):
     f = font("Inter-Black.otf", o)
     b = ImageDraw.Draw(img).textbbox((0, 0), matn, font=f)
     w, h = b[2] - b[0] + 56, b[3] - b[1] + 44
     st = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     sd = ImageDraw.Draw(st)
-    sd.rounded_rectangle([0, 0, w - 1, h - 1], radius=22, fill=RED)
+    sd.rounded_rectangle([0, 0, w - 1, h - 1], radius=22, fill=rang)
     sd.text((w / 2, h / 2), matn, font=f, fill=WHITE, anchor="mm")
     st = st.rotate(burchak, expand=True, resample=Image.BICUBIC)
+    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    sh.alpha_composite(Image.new("RGBA", st.size, (0, 0, 0, 150)), (xy[0] + 6, xy[1] + 10))
+    m = Image.new("L", img.size, 0)
+    m.paste(st.getchannel("A"), (xy[0] + 6, xy[1] + 10))
+    sh.putalpha(m.point(lambda v: v * 150 // 255).filter(ImageFilter.GaussianBlur(10)))
+    img = Image.alpha_composite(img, sh)
     img.alpha_composite(st, xy)
     return img
 
 
-def thumbnail_a(chiqish):
-    """Tunda tuman ostidagi shahar, ustida qopqoq; tepada savol."""
-    import random
-    import sys
-    sys.path.insert(0, os.path.dirname(__file__))
-    from rasmlar_02 import v3_qopqoq
-    fon = v3_qopqoq(None, oy=False).kichik().convert("RGB").resize((W, H), Image.LANCZOS)
-    # Rasm pastga suriladi: tepada matn uchun yulduzli osmon qo'shiladi, pastdagi yo'l kesiladi
-    sur = 170
-    img = Image.new("RGB", (W, H), fon.getpixel((W // 2, 1)))
-    d = ImageDraw.Draw(img)
-    rng = random.Random(5)
-    for _ in range(70):
-        x, y, r = rng.uniform(0, W), rng.uniform(0, sur), rng.choice((0.6, 0.9, 1.2))
-        d.ellipse([x - r, y - r, x + r, y + r], fill=(200, 210, 230))
-    img.paste(fon.crop((0, 0, W, H - sur)), (0, sur))
-    img = img.convert("RGBA")
-    # tepadan pastga qorong'i gradient (matn kontrasti)
-    q = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    qd = ImageDraw.Draw(q)
-    for y in range(300):
-        qd.line([(0, y), (W, y)], fill=NAVY2 + (int(150 * (1 - y / 300) ** 1.5),))
-    img = Image.alpha_composite(img, q)
-    img = soyali_matn(img, (W // 2, 40), "SHAHAR USTIDA", font("Inter-Black.otf", 104), WHITE, anchor="ma")
-    img = sariq_quti(img, W // 2, 172, "QOPQOQ?", font("Inter-Black.otf", 104))
-    img = stiker(img, (980, 560), "PM2.5", burchak=8, o=46)
+def qadam_kadri(manba, nom, i):
+    fayllar = sorted(glob.glob(os.path.join(manba, nom + "-qadamlar", "*.*")))
+    return Image.open(fayllar[i]).convert("RGB")
+
+
+def thumbnail_a(manba, nom, chiqish):
+    """Irbis (ko'zgu aksida: yuzi o'ngda), chap tomoni shovqinga eriydi; chapda matn."""
+    rasm = Image.open(os.path.join(manba, nom + ".png")).convert("RGB").transpose(Image.FLIP_LEFT_RIGHT)
+    shovqin = qadam_kadri(manba, nom, 0).transpose(Image.FLIP_LEFT_RIGHT)
+    # Rasm biroz kattalashtirilib o'ngga suriladi: yuz o'ng uchdan birda, chapda matn uchun joy
+    k = 1.18
+    rw, rh = round(W * k), round(H * k)
+    rasm, shovqin = kattalashtir(rasm, rw, rh), shovqin.resize((rw, rh), Image.NEAREST)
+    x0, y0 = rw - W, round((rh - H) * 0.35)
+    rasm = np.asarray(rasm.crop((x0, y0, x0 + W, y0 + H)), dtype=np.float32)
+    shovqin = np.asarray(shovqin.crop((x0, y0, x0 + W, y0 + H)), dtype=np.float32)
+    # Erish chegarasi to'g'ri chiziq emas: shovqinli, "piksellar sochilib ketayotgandek"
+    rng = np.random.default_rng(3)
+    xs = np.arange(W, dtype=np.float32)[None, :]
+    ys = np.arange(H, dtype=np.float32)[:, None]
+    chegara = 540 + 40 * np.sin(ys / 70.0) + rng.normal(0, 1, (H, W)).astype(np.float32) * 38
+    a = np.clip((xs - chegara) / 150.0 + 0.5, 0, 1)[..., None]
+    aralash = rasm * a + shovqin * (1 - a)
+    img = Image.fromarray(aralash.clip(0, 255).astype(np.uint8)).convert("RGBA")
+    # Chapdan qorong'i gradient: matn shovqin ustida ham o'qiladi
+    q = np.zeros((H, W, 4), np.uint8)
+    q[..., :3] = NAVY2
+    q[..., 3] = (np.clip(1 - xs / 760.0, 0, 1) ** 1.2 * 245).astype(np.uint8)
+    img = Image.alpha_composite(img, Image.fromarray(q, "RGBA"))
+    img = soyali_matn(img, (64, 70), "SUN’IY INTELLEKT", font("Inter-Black.otf", 54), TEAL)
+    img = soyali_matn(img, (56, 150), "SHOVQINDAN", font("Inter-Black.otf", 112), YELLOW)
+    img = soyali_matn(img, (56, 290), "RASM?", font("Inter-Black.otf", 150), WHITE)
+    img = stiker(img, (70, 540), "25 QADAM", burchak=5, o=50)
     img.convert("RGB").save(chiqish)
     return chiqish
 
 
-def thumbnail_b(chiqish):
-    """Bir shahar ikki holatda: chapda tiniq, o'ngda tuman; savol va stiker."""
-    fon = Image.open(os.path.join(RASMLAR, "V1-ikki-kun.jpg")).convert("RGB")
-    # Pastdagi bo'sh yo'lni biroz kesib, shahar kattaroq ko'rinsin
-    k = 1.12
-    fon = fon.resize((round(W * k), round(H * k)), Image.LANCZOS)
-    x0 = (fon.width - W) // 2
-    img = fon.crop((x0, 30, x0 + W, 30 + H)).convert("RGBA")
-    q = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    qd = ImageDraw.Draw(q)
-    for y in range(300):
-        qd.line([(0, y), (W, y)], fill=NAVY2 + (int(205 * (1 - y / 300) ** 1.3),))
-    img = Image.alpha_composite(img, q)
-    img = soyali_matn(img, (W // 2, 34), "NEGA QISHDA?", font("Inter-Black.otf", 122), WHITE, anchor="ma")
-    # yorliqlar: YOZ / QISH
-    for cx, matn, rang, yozuv in ((W // 4, "YOZ", WHITE, NAVY2), (3 * W // 4, "QISH", YELLOW, NAVY2)):
-        f = font("Inter-Black.otf", 54)
-        d = ImageDraw.Draw(img)
-        b = d.textbbox((0, 0), matn, font=f)
-        w = b[2] - b[0]
-        d.rounded_rectangle([cx - w / 2 - 28, 590, cx + w / 2 + 28, 676], radius=43, fill=rang)
-        d.text((cx, 633), matn, font=f, fill=yozuv, anchor="mm")
-    img = stiker(img, (930, 250), "3× ME’YOR", burchak=-7, o=46)
+def panel(img, im, x, y, w, h, yorliq, rang, belgi):
+    """Yumaloq burchakli rasm paneli, pastida til yorlig'i (yashil yoki qizil)."""
+    im = kattalashtir(im, w, h) if im.size != (w, h) else im
+    m = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], radius=26, fill=255)
+    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([x + 4, y + 12, x + w + 4, y + h + 12], radius=26, fill=(0, 0, 0, 170))
+    img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(14)))
+    ram = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(ram).rounded_rectangle([x - 6, y - 6, x + w + 6, y + h + 6], radius=31, fill=rang)
+    img = Image.alpha_composite(img, ram)
+    img.paste(im, (x, y), m)
+    d = ImageDraw.Draw(img)
+    f = font("Inter-Black.otf", 44)
+    matn = f"{belgi}  {yorliq}"
+    b = d.textbbox((0, 0), matn, font=f)
+    tw = b[2] - b[0]
+    cx, cy = x + w // 2, y + h
+    d.rounded_rectangle([cx - tw / 2 - 26, cy - 34, cx + tw / 2 + 26, cy + 38], radius=36, fill=rang)
+    d.text((cx, cy + 2), matn, font=f, fill=WHITE, anchor="mm")
+    return img
+
+
+def thumbnail_b(manba, nom, uz_nom, chiqish):
+    """Bir xil shovqin, ikki tilda so'rov: chapda inglizcha (yaxshi), o'ngda o'zbekcha natija."""
+    img = Image.new("RGBA", (W, H))
+    d = ImageDraw.Draw(img)
+    for y in range(H):
+        t = y / H
+        d.line([(0, y), (W, y)], fill=(int(15 * (1 - t) + 6 * t), int(39 * (1 - t) + 16 * t), int(71 * (1 - t) + 34 * t), 255))
+    img = soyali_matn(img, (W // 2, 26), "SUN’IY INTELLEKT", font("Inter-Black.otf", 46), TEAL, anchor="ma")
+    img = soyali_matn(img, (W // 2, 80), "O‘ZBEKCHA YOZSAM?", font("Inter-Black.otf", 104), YELLOW, anchor="ma")
+    en = Image.open(os.path.join(manba, nom + ".png")).convert("RGB")
+    uz = Image.open(os.path.join(manba, uz_nom + ".png")).convert("RGB")
+    pw, ph = 580, 326
+    img = panel(img, en, 40, 262, pw, ph, "ENGLISH", GREEN, "✓")
+    img = panel(img, uz, W - 40 - pw, 262, pw, ph, "O‘ZBEKCHA", RED, "✗")
     img.convert("RGB").save(chiqish)
     return chiqish
 
 
 if __name__ == "__main__":
-    print("saved", thumbnail_a(os.path.join(ILDIZ, "04-skriptlar", "02-thumbnail.png")))
-    print("saved", thumbnail_b(os.path.join(ILDIZ, "04-skriptlar", "02-thumbnail-b.png")))
+    p = argparse.ArgumentParser()
+    p.add_argument("--manba", default=os.path.join(ILDIZ, "assets", "02", "diffuziya"))
+    p.add_argument("--irbis", default="irbis-s42")
+    p.add_argument("--uz", default="irbis-uz-s42")
+    p.add_argument("--chiqish", default=os.path.join(ILDIZ, "04-skriptlar"))
+    p.add_argument("--faqat", nargs="*", default=["A", "B"])
+    a = p.parse_args()
+    if "A" in a.faqat:
+        print("saved", thumbnail_a(a.manba, a.irbis, os.path.join(a.chiqish, "02-thumbnail.png")))
+    if "B" in a.faqat:
+        print("saved", thumbnail_b(a.manba, a.irbis, a.uz, os.path.join(a.chiqish, "02-thumbnail-b.png")))

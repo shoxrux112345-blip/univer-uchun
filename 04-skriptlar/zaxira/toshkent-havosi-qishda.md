@@ -1,4 +1,4 @@
-# 2-video: Nega qishda Toshkent havosi ifloslanadi? (harorat inversiyasi va PM2.5)
+# Zaxira video: Nega qishda Toshkent havosi ifloslanadi? (harorat inversiyasi va PM2.5)
 
 - **Format:** uzun video, taxminan 5 daqiqa, ovoz ortida (yuz ko'rinmaydi), flat-vektor illyustratsiyalar
 - **Nega hozir:** dekabr boshida Toshkentda PM2.5 me'yordan bir necha baravar oshdi, mavzu har kuni muhokama qilinadi. Ko'pchilik "zavod va mashinalar" deb o'ylaydi, lekin asosiy sabab ob-havo va geografiyada: buni oddiy tilda tushuntiradigan o'zbekcha video yo'q.
@@ -13,7 +13,7 @@
 3. PM2.5 nima va nega u qishda oshadi?
 
 ## Thumbnail
-- Fayl: [`02-thumbnail.png`](02-thumbnail.png) (A) va [`02-thumbnail-b.png`](02-thumbnail-b.png) (B)
+- Fayl: [`havo-thumbnail.png`](havo-thumbnail.png) (A) va [`havo-thumbnail-b.png`](havo-thumbnail-b.png) (B)
 - A: tuman ostidagi shahar ustida shaffof "qopqoq", matn "SHAHAR USTIDA QOPQOQ?"
 - B: tiniq va tumanli shahar yonma-yon, matn "NEGA QISHDA?" va stiker "3× ME'YOR"
 
@@ -116,7 +116,7 @@ Kalit so'z aytilayotgan paytda ekranning chap yuqorisida yozuv chiqadi (faqat ra
 
 ## Vizuallar
 
-Bu videoning barcha rasmlari kod bilan chizilgan (`tools/rasmlar_02.py`, `tools/slaydlar_02.py`): Canva AI vaqtincha ishlamadi, kod bilan chizish esa inversiya sxemasi va shahar siluetini aniq kerakli ko'rinishda beradi. Uslub 1-video bilan bir xil: to'q ko'k, sariq va moviy urg'u, flat-vektor.
+Bu videoning barcha rasmlari kod bilan chizilgan (`tools/rasmlar_havo.py`, `tools/slaydlar_havo.py`): Canva AI vaqtincha ishlamadi, kod bilan chizish esa inversiya sxemasi va shahar siluetini aniq kerakli ko'rinishda beradi. Uslub 1-video bilan bir xil: to'q ko'k, sariq va moviy urg'u, flat-vektor.
 
 | # | Turi | Nima |
 |---|---|---|
@@ -158,7 +158,7 @@ Nega Toshkent havosi aynan qishda bunchalik ifloslanadi? Mashinalar va zavodlar 
 Toshkent havosi, havo ifloslanishi, PM2.5, harorat inversiyasi, Toshkent smog, havo sifati, ekologiya, ilm-fan o'zbek tilida, nega havo iflos, qishda havo
 
 ## Instagram Reels va Shorts
-Kirish (savol) + inversiya bo'limi ("qopqoq"). Fayllar: `assets/02/reel-02.mp4`, muqova `assets/02/reel-02-muqova.jpg`.
+Kirish (savol) + inversiya bo'limi ("qopqoq"). Fayllar: `assets/havo/reel-havo.mp4`, muqova `assets/havo/reel-havo-muqova.jpg`.
 
 **Instagram izohi:**
 ```

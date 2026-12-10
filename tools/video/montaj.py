@@ -13,7 +13,8 @@ Ishlatish (repozitoriy ildizidan):
     # Subtitrni videoga "yopishtirish" (Shorts uchun):  --subtitr-kuydirish
     # Yakuniy kadr uchun:  --kanal "Kanal nomi" --telegram @kanal --keyingi "SI rasmni qanday chizadi"
 
-Rasmlar nomi: V1.png, V2.jpg, V6-taxmin.png ... (kod bilan boshlanadi). Topilmagan rasm o'rniga
+Rasmlar nomi: V1.png, V2.jpg, V6-taxmin.png ... (kod bilan boshlanadi). Tayyor animatsiya ham bo'lishi mumkin:
+V1-jarayon.mp4 (sahna uzunligiga avtomatik moslanadi). Topilmagan rasm o'rniga
 "QORALAMA" belgili vaqtinchalik karta qo'yiladi va oxirida ro'yxati chiqariladi.
 """
 import argparse, glob, json, math, os, shutil, subprocess, sys
@@ -24,6 +25,7 @@ from . import kartalar
 FPS = 30
 OTISH = 0.6          # o'tish (crossfade) davomiyligi, soniya
 RASM_KENG = (".png", ".jpg", ".jpeg", ".webp")
+VIDEO_KENG = (".mp4", ".mov", ".webm")   # tayyor animatsiya (masalan, diffuziya jarayoni)
 
 # Ken Burns harakatlari: (kattalashtirish, gorizontal joy 0..1, vertikal joy 0..1), e = 0..1 silliq vaqt
 HARAKATLAR = {
@@ -58,7 +60,7 @@ def rasm_top(kod, papkalar):
     for p in papkalar:
         for yol in sorted(glob.glob(os.path.join(p, "*"))):
             nom, keng = os.path.splitext(os.path.basename(yol).lower())
-            if keng in RASM_KENG and (nom == k or nom.startswith(k + "-") or nom.startswith(k + "_")):
+            if keng in RASM_KENG + VIDEO_KENG and (nom == k or nom.startswith(k + "-") or nom.startswith(k + "_")):
                 return yol
     return None
 
@@ -128,7 +130,7 @@ def rakurslarga_bolish(seg, rasm_turi):
     natija = []
     for i, s in enumerate(seg):
         dav = s["oxiri"] - s["boshi"]
-        if dav <= BOLAK_MAX or i == len(seg) - 1:
+        if dav <= BOLAK_MAX or i == len(seg) - 1 or rasm_turi[i] == "video":
             natija.append(dict(s, asosiy=True))
             continue
         if rasm_turi[i] != "rasm":
@@ -188,8 +190,25 @@ def klip(rasm, harakat, kadrlar, chiqish, tez):
         raise RuntimeError(f"ffmpeg klip xatosi: {chiqish}")
 
 
+def video_klip(manba, kadrlar, chiqish, tez):
+    """Tayyor animatsiyani sahna uzunligiga moslaydi: uzun bo'lsa tezlashtiriladi (oxirgi kadr saqlanadi),
+    qisqa bo'lsa oxirgi kadr ushlab turiladi. Kadr 1920x1080 ga to'ldiriladi."""
+    dav = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", manba],
+                               capture_output=True, text=True, check=True).stdout.strip())
+    kerak = kadrlar / FPS
+    tezlik = min(1.0, kerak / dav) if dav > 0 else 1.0
+    ffmpeg("-i", manba, "-an", "-vf",
+           f"setpts=PTS*{tezlik:.6f},fps={FPS},scale=1920:1080:force_original_aspect_ratio=decrease,"
+           f"pad=1920:1080:(ow-iw)/2:(oh-ih)/2,tpad=stop_mode=clone:stop_duration={kerak + 1:.3f},setsar=1",
+           "-frames:v", str(kadrlar), "-c:v", "libx264", "-preset", "ultrafast" if tez else "veryfast",
+           "-crf", "14", "-pix_fmt", "yuv420p", chiqish)
+
+
 def _klip_ish(args):
-    klip(*args)
+    if args[1] == "video":
+        video_klip(args[0], args[2], args[3], args[4])
+    else:
+        klip(*args)
     return args[3]
 
 
@@ -234,7 +253,9 @@ def yig(a):
     for i, s in enumerate(asosiy):
         manba = rasm_top(s["kod"], a.rasmlar)
         oxirgi = i == len(asosiy) - 1
-        if manba:
+        if manba and manba.lower().endswith(VIDEO_KENG):
+            tur = "video"
+        elif manba:
             tur = "slayd" if "slayd" in manba.lower() else "rasm"
         elif oxirgi and s["ekran"] and any(w in s["ekran"].lower() for w in ("qr", "logotip", "obuna")):
             manba = kartalar.yakuniy_karta(os.path.join(ish, f"karta_{i:02}.png"), a.kanal, a.telegram, a.keyingi)
@@ -244,8 +265,8 @@ def yig(a):
                                             s["kod"], s["sarlavha"], s["ekran"])
             tur = "slayd"
             yoq.append(s["kod"] or f"#{i + 1}")
-        s["kadr"] = kartalar.moslash(manba, os.path.join(ish, f"kadr_{i:02}.png"))
-        s["harakat"] = "slayd" if tur == "slayd" else TARTIB[i % len(TARTIB)]
+        s["kadr"] = manba if tur == "video" else kartalar.moslash(manba, os.path.join(ish, f"kadr_{i:02}.png"))
+        s["harakat"] = {"slayd": "slayd", "video": "video"}.get(tur, TARTIB[i % len(TARTIB)])
         s["manba"] = os.path.basename(manba)
         manbalar.append(manba)
         turlar.append(tur)
@@ -270,13 +291,13 @@ def yig(a):
 
     # Ekran yozuvlari (raqamlar va asosiy fikrlar) va ularning vaqti
     yozuvlar = yozuv_vaqtlari(yozuvlar_jadvali(a.skript), vaqtlar.get("gaplar", []))
-    # Slaydlarda matn allaqachon bor: yozuvlar faqat rasm sahnalarida chiqadi
+    # Slaydlarda matn allaqachon bor: yozuvlar faqat rasm va animatsiya sahnalarida chiqadi
     def _turi(t):
         for s_, tur in zip(asosiy, turlar):
             if s_["boshi"] <= t < s_["oxiri"]:
                 return tur
         return "slayd"
-    yozuvlar = [y for y in yozuvlar if _turi(y[0]) == "rasm" and _turi(y[1] - 0.05) == "rasm"]
+    yozuvlar = [y for y in yozuvlar if _turi(y[0]) in ("rasm", "video") and _turi(y[1] - 0.05) in ("rasm", "video")]
     yozuv_png = [kartalar.yozuv(m, os.path.join(ish, f"yozuv_{j:02}.png")) for j, (_, _, m) in enumerate(yozuvlar)]
 
     # Ovoz yo'lagi: sahna almashganda "vush", yozuv chiqqanda "tiq"

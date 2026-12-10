@@ -1,7 +1,7 @@
-"""2-video (Toshkent havosi) illyustratsiyalari: tools/sahna.py bo'laklaridan, 2880x1620.
+"""Zaxira video (Toshkent havosi) illyustratsiyalari: tools/sahna.py bo'laklaridan, 2880x1620.
 
-python3 tools/rasmlar_02.py            # hammasi assets/02/rasmlar/ ga
-python3 tools/rasmlar_02.py V7 V9      # faqat tanlanganlari
+python3 tools/rasmlar_havo.py            # hammasi assets/havo/rasmlar/ ga
+python3 tools/rasmlar_havo.py V7 V9      # faqat tanlanganlari
 """
 import os
 import sys
@@ -13,7 +13,7 @@ from sahna import (DERAZA, ILIQ, MOVIY, NAVY, NAVY2, OQ, SARIQ, SOVUQ, W, H, Tuv
                    disk, gumbaz, iliq_qatlam, issiqxona, karkas, kran, mashina, strelka, termometr, toglar,
                    tuman, tutun, tv_minora, uy, yer, yomgir, yulduzlar, zarrachalar)
 
-PAPKA = os.path.join(os.path.dirname(__file__), "..", "assets", "02", "rasmlar")
+PAPKA = os.path.join(os.path.dirname(__file__), "..", "assets", "havo", "rasmlar")
 Y0 = 1300                       # shahar yer chizig'i
 MINORA_X, GUMBAZ_X = 1990, 760
 CHOQQILAR = [(2350, 1.0, 420), (1700, 0.8, 380), (900, 0.65, 360), (300, 0.55, 300)]
