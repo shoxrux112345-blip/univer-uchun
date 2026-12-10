@@ -619,6 +619,67 @@ body{background:var(--sky1);background-image:none}
 .gcard.wide .art{width:112px;flex:none}
 .gcard:active{translate:0 4px;box-shadow:0 3px 0 var(--card-edge)}
 @media (hover:hover){.gcard:hover,.wnode:hover .badge{translate:0 -3px}}
+/* Kunlik vazifalar */
+.dailycard{flex:none;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:24px;background:linear-gradient(160deg,#fff,#fff7e0);box-shadow:0 7px 0 #f0c869,0 14px 26px rgb(27 35 80 / .12)}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dhead b{font-family:var(--display);font-size:1.25rem}
+.chest{width:56px;height:56px;border:none;border-radius:16px;background:linear-gradient(180deg,#ffe896,#ffc83d);box-shadow:0 4px 0 #e8920c;font-size:1.9rem;line-height:1}
+.chest.ready{animation:chestWiggle 1s ease-in-out infinite;box-shadow:0 4px 0 #e8920c,0 0 0 6px rgb(255 200 61 / .4)}
+@keyframes chestWiggle{25%{rotate:-9deg}75%{rotate:9deg}}
+.qrow{display:grid;grid-template-columns:auto minmax(0,1fr) 54px auto;gap:8px;align-items:center;font-weight:800;font-size:.92rem}
+.qrow .qi{font-size:1.3rem}
+.qrow .qt{line-height:1.2}
+.qbar{height:10px;border-radius:999px;background:var(--sky-lo);overflow:hidden}
+.qbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--sun),#ff8a3d)}
+.qrow.ok .qbar i{background:var(--good)}
+.qv{min-width:2.2em;text-align:right;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 70px);translate:-50% 0;z-index:50;max-width:min(92vw,420px);padding:10px 16px;border-radius:16px;background:var(--ink);color:#fff;font-weight:800;box-shadow:0 10px 24px rgb(0 0 0 / .25);animation:toastIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes toastIn{from{opacity:0;translate:-50% -14px}}
+.reveal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgb(16 20 60 / .55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.rvcard{width:min(88vw,340px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 18px;border-radius:28px;background:linear-gradient(180deg,#fff,#fff6da);text-align:center;box-shadow:0 20px 50px rgb(0 0 0 / .3);animation:pop3 .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop3{from{scale:.5;opacity:0}}
+.rvcard p{margin:0;font-family:var(--display);font-weight:800;font-size:1.2rem}
+.rvico{position:relative;z-index:0;padding:18px;font-size:6rem;line-height:1}
+.rvico::before{content:"";position:absolute;inset:-20px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(rgb(255 200 61 / .45) 0 10deg,transparent 10deg 20deg);animation:spin 12s linear infinite}
+.rvcard b{font-family:var(--display);font-size:1.6rem}
+.album{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (min-width:600px){.album{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.stk{aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:18px;background:var(--card);box-shadow:0 4px 0 var(--card-edge);rotate:var(--r,0deg)}
+.stk .se{font-size:2.4rem;line-height:1;filter:drop-shadow(2px 2px 0 #fff) drop-shadow(-2px -2px 0 #fff) drop-shadow(0 4px 4px rgb(0 0 0 / .25))}
+.stk small{padding:0 4px;font-size:.72rem;font-weight:800;line-height:1.1;text-align:center}
+.stk.lock{rotate:0deg;background:rgb(255 255 255 / .55);box-shadow:inset 0 0 0 3px rgb(27 35 80 / .1)}
+.stk.lock .se{filter:brightness(0) opacity(.18)}
+/* Bozor */
+.stall{position:relative;display:grid;place-items:center;width:min(100%,320px);padding:34px 16px 16px;border-radius:20px;background:linear-gradient(180deg,#fff8ec,#ffe9c7);box-shadow:0 6px 0 #e3b77a}
+.awning{position:absolute;left:-6px;right:-6px;top:-8px;height:34px;border-radius:14px 14px 50% 50% / 14px 14px 18px 18px;background:repeating-linear-gradient(90deg,#ff5c6c 0 28px,#fff 28px 56px);box-shadow:0 4px 0 rgb(0 0 0 / .08)}
+.item{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.item .ie{font-size:2.6rem;line-height:1}
+.item.big .ie{font-size:4.6rem}
+.ptag{padding:2px 10px;border-radius:999px;background:var(--ink);color:#fff;font-family:var(--display);font-weight:800;font-size:1rem;white-space:nowrap}
+.item.sold{animation:sold .9s forwards}
+@keyframes sold{40%{scale:1.2}100%{scale:.2;translate:0 120px;opacity:0}}
+.tray{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;width:100%;min-height:72px;padding:8px 12px;border-radius:18px;background:rgb(255 255 255 / .85);border:3px dashed var(--card-edge)}
+.trlab{font-weight:800;color:var(--muted)}
+.trcoins{display:flex;flex-wrap:wrap;gap:4px}
+.tray b{margin-left:auto;font-family:var(--display);font-size:1.4rem}
+.wallet{display:flex;justify-content:center;gap:14px}
+.coinbtn{padding:0;border:none;border-radius:50%;background:none}
+.money{width:68px;height:68px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;line-height:1;font-family:var(--display);color:#5a3a00;box-shadow:inset 0 -5px 0 rgb(0 0 0 / .15),inset 0 3px 0 rgb(255 255 255 / .6),0 4px 0 rgb(0 0 0 / .18)}
+.money b{font-size:1.7rem}
+.money small{font-size:.62rem;font-weight:800}
+.money.m1{background:radial-gradient(circle at 35% 30%,#ffd9b3,#d98a4a 70%)}
+.money.m2{background:radial-gradient(circle at 35% 30%,#fff,#b9c3d6 70%);color:#3a4560}
+.money.m5{background:radial-gradient(circle at 35% 30%,#fff3b0,#f2b705 70%)}
+.coinbtn.sm .money{width:44px;height:44px}
+.coinbtn.sm .money b{font-size:1.1rem}
+.coinbtn.sm .money small{display:none}
+.bvis .money{width:54px;height:54px}
+/* Musiqa */
+.piano{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:6px;width:100%;height:min(46vh,300px);padding:8px;border-radius:22px;background:linear-gradient(180deg,#3b2a7a,#241a52);box-shadow:0 8px 0 #160f36}
+.pkey{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:0 0 12px;border:none;border-radius:12px 12px 18px 18px;background:var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 45%,#fff),var(--c));box-shadow:inset 0 -10px 0 rgb(0 0 0 / .15),0 4px 0 rgb(0 0 0 / .3);touch-action:none;transition:translate .08s,filter .08s}
+.pkey .pa{font-size:clamp(1.4rem,6vw,2rem)}
+.pkey .pn{font-family:var(--display);font-weight:800;font-size:1rem;color:#fff;text-shadow:0 2px 0 rgb(0 0 0 / .25)}
+.pkey.lit,.pkey:active{translate:0 5px;filter:brightness(1.25) saturate(1.2);box-shadow:inset 0 -4px 0 rgb(0 0 0 / .15),0 0 18px var(--c)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -903,12 +964,19 @@ body{background:var(--sky1);background-image:none}
     <button class="btn alt" id="set-close" type="button">← Orqaga</button>
   </section>
 
+  <section class="screen" id="s-album" hidden>
+    <h2 style="font-size:1.8rem">🏅 Stikerlar albomi</h2>
+    <p class="bubble" id="al-sub"></p>
+    <div class="album" id="album"></div>
+  </section>
+
   <section class="screen" id="s-cape" hidden>
     <h2 style="font-size:1.8rem">Super plashni tanla</h2>
     <p class="bubble">Yulduz yig'ib, yangi plashlarni och!</p>
     <div class="capes" id="capes"></div>
   </section>
 </div>
+<div class="reveal" id="reveal" hidden><div class="rvcard" role="dialog" aria-modal="true" aria-labelledby="rv-name"><p id="rv-title"></p><div class="rvico" id="rv-ico"></div><b id="rv-name"></b><button class="btn" id="rv-ok" type="button">Zo'r! 🎉</button></div></div>
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
@@ -1328,7 +1396,7 @@ const PRAISE = ["Barakalla!", "Zo'r!", "Ajoyib!", "Qoyil!", "To'g'ri!", "Super!"
 const TRY = ["Yana bir bor urinib ko'r!", "Shoshilma, yaxshilab qara!", "Hechqisi yo'q, yana urin!"];
 
 let cur = null;
-const SCREENS = ["s-start", "s-map", "s-play", "s-tank", "s-race", "s-quran", "s-sura", "s-qquiz", "s-qdone", "s-sky", "s-photo", "s-run", "s-maze", "s-write", "s-puzzle", "s-paint", "s-gate", "s-parent", "s-rest", "s-brain", "s-bgame", "s-settings", "s-win", "s-cape"];
+const SCREENS = ["s-start", "s-map", "s-play", "s-tank", "s-race", "s-quran", "s-sura", "s-qquiz", "s-qdone", "s-sky", "s-photo", "s-run", "s-maze", "s-write", "s-puzzle", "s-paint", "s-gate", "s-parent", "s-rest", "s-brain", "s-bgame", "s-settings", "s-album", "s-win", "s-cape"];
 function show(id) {
   if (overLimit() && !["s-start", "s-rest", "s-gate", "s-parent", "s-photo"].includes(id)) id = "s-rest";
   curScreen = id;
@@ -1347,7 +1415,10 @@ function show(id) {
   if (id !== "s-play" && "speechSynthesis" in window) speechSynthesis.cancel();
 }
 function renderTop() {
-  if (shownStars !== null && state.stars > shownStars) starFly();
+  if (shownStars !== null && state.stars > shownStars) {
+    starFly(); quest("star", state.stars - shownStars);
+    if (Math.floor(state.stars / 10) > Math.floor(shownStars / 10)) { const si = giveSticker(); if (si !== null) setTimeout(() => showSticker(si, "Yangi stiker:"), 1100); }
+  }
   shownStars = state.stars;
   $("star-count").textContent = state.stars;
   $("b-sound").textContent = state.sound ? "🔊" : "🔇";
@@ -1449,6 +1520,7 @@ function win() {
   const w = cur.w, before = state.stars;
   const got = cur.mistakes <= 1 ? 3 : cur.mistakes <= 3 ? 2 : 1;
   state.stars += got; state.best[w.id] = Math.max(state.best[w.id] || 0, got); save(); renderTop();
+  quest(WORLDS.includes(w) || w === BOSS ? "win" : "game");
   const unlocked = CAPES.find((c) => c.need > before && c.need <= state.stars);
   $("win-title").textContent = w === BOSS ? "Katta g'alaba!" : "G'alaba!";
   $("win-hero").innerHTML = w.winArt ? w.winArt() : heroSVG();
@@ -1852,7 +1924,7 @@ async function quizAnswer(b, o) {
 }
 function quizDone() {
   const got = QZ.mistakes <= 1 ? 3 : QZ.mistakes <= 3 ? 2 : 1, before = state.stars;
-  state.stars += got;
+  state.stars += got; quest("quran");
   if (QZ.s) { const st = (state.quran[QZ.s.id] = qs(QZ.s.id)); st.stars = Math.max(st.stars || 0, got); }
   save(); renderTop();
   const unlocked = CAPES.find((c) => c.need > before && c.need <= state.stars);
@@ -2872,7 +2944,7 @@ function wDone() {
   const g = wGlyph(), t = (state.traced = state.traced || {}), first = !t[g];
   t[g] = true;
   if (first) state.stars++;
-  save(); renderTop(); stat("Yozish", true);
+  save(); renderTop(); stat("Yozish", true); quest("write");
   sfx.good(); praise(); sparkle($("w-canvas"));
   speak(TR.set === "num" ? `Barakalla! ${cap(NUM_WORDS[+g])}!` : `Barakalla! ${g} harfi!`);
   wList();
@@ -3016,7 +3088,7 @@ function pzWin() {
   const pic = PZ.pics[PZ.pi], key = `${pic.id}-${PZ.lv}`, d = (state.puzzles = state.puzzles || {}), first = !d[key];
   d[key] = true;
   if (first) state.stars++;
-  save(); renderTop(); sfx.win(); confetti(); sparkle($("pz-board"));
+  save(); renderTop(); sfx.win(); confetti(); sparkle($("pz-board")); quest("puzzle");
   $("pz-board").classList.add("solved");
   const m = `Barakalla! Rasm yig'ildi!${first ? " ⭐ +1" : ""}`;
   $("pz-msg").textContent = m; $("pz-msg").hidden = false; speak("Barakalla! Rasm yig'ildi!");
@@ -3129,7 +3201,7 @@ function pSave() {
     const all = $("p-canvas").querySelectorAll(".rg"), filled = [...all].filter((el) => el.style.fill).length;
     if (filled < Math.ceil(all.length / 2)) { speak("Yana biroz bo'ya! Hali oq joylar ko'p."); $("p-msg").textContent = "Yana biroz bo'ya! Hali oq joylar ko'p."; $("p-msg").hidden = false; return; }
     const p = PAINT_PICS[PT.pi], d = (state.painted = state.painted || {}), first = !d[p.id];
-    d[p.id] = true; if (first) state.stars++;
+    d[p.id] = true; if (first) state.stars++; quest("paint");
     save(); renderTop(); pThumbs(); sfx.win(); confetti(); sparkle($("p-canvas"));
     const m = `Juda chiroyli! Haqiqiy rassom ekansan!${first ? " ⭐ +1" : ""}`;
     $("p-msg").textContent = m; $("p-msg").hidden = false; speak("Juda chiroyli! Haqiqiy rassom ekansan!");
@@ -3203,7 +3275,8 @@ function openParent() {
     ["✏️", "Yozilgan raqam va harflar", `${n(state.traced)} / ${W_SETS.num.length + W_SETS.abc.length}`],
     ["🖼️", "Yig'ilgan jumboqlar", n(state.puzzles)],
     ["🖍️", "Bo'yalgan rasmlar", `${n(state.painted)} / ${PAINT_PICS.length}`],
-    ["🧠", "Yechilgan boshqotirma bosqichlari", `${Object.values(state.brain || {}).reduce((a, b) => a + b, 0)} / ${BGAMES.reduce((a, g) => a + g.levels, 0)}`],
+    ["🏅", "Stikerlar", `${(state.stickers || []).length} / ${STICKERS.length}`],
+    ["🧠", "Yechilgan boshqotirma bosqichlari", `${BGAMES.reduce((a, g) => a + bgDone(g), 0)} / ${BGAMES.reduce((a, g) => a + g.levels, 0)}`],
   ].map(([e, l, v]) => `<li><span>${e} ${l}</span><b>${v}</b></li>`).join("");
   $("pp-reset2").hidden = true;
   show("s-parent");
@@ -3218,7 +3291,7 @@ function openParent() {
   $("pp-close").onclick = () => { sfx.tap(); show("s-start"); };
   $("pp-reset").onclick = () => { $("pp-reset2").hidden = false; };
   $("pp-reset2").onclick = () => {
-    Object.assign(state, { stars: 0, best: {}, quran: {}, traced: {}, puzzles: {}, painted: {}, paint: {}, stats: {}, time: {}, extraMin: {}, brain: {} });
+    Object.assign(state, { stars: 0, best: {}, quran: {}, traced: {}, puzzles: {}, painted: {}, paint: {}, stats: {}, time: {}, extraMin: {}, brain: {}, stickers: [], daily: null });
     save(); renderTop(); openParent();
   };
 })();
@@ -3226,7 +3299,7 @@ function openParent() {
 /* ---------- Boshqotirmalar: umumiy ---------- */
 const BG = { game: null, lv: 0, mistakes: 0, solved: false, tok: 0, say: "" };
 const BRAIN = { id: "brain", name: "Boshqotirmalar", sub: "6 xil mantiqiy o'yin", ico: "🧠", w: "#efe3ff", go: () => openBrain(),
-  status: () => `✓ ${Object.values(state.brain || {}).reduce((a, b) => a + b, 0)} ta bosqich yechildi` };
+  status: () => `✓ ${BGAMES.reduce((a, g) => a + bgDone(g), 0)} ta bosqich yechildi` };
 const bgDone = (g) => (state.brain || {})[g.id] || 0;
 function openBrain() {
   $("brain-list").innerHTML = BGAMES.map((g, i) => {
@@ -3252,12 +3325,13 @@ function bgMsg(text, ms = 1800) {
   const m = $("bg-msg"); m.textContent = text; m.hidden = false;
   clearTimeout(bgMsgTimer); if (ms) bgMsgTimer = setTimeout(() => { m.hidden = true; }, ms);
 }
-function bgWrong(text) { BG.mistakes++; stat("Boshqotirmalar", false); sfx.bad(); if (text) { bgMsg(text); speak(text); } }
+function bgWrong(text) { BG.mistakes++; stat(BG.game.topic || "Boshqotirmalar", false); sfx.bad(); if (text) { bgMsg(text); speak(text); } }
 function bgSolved() {
   if (BG.solved) return;
-  BG.solved = true; stat("Boshqotirmalar", true);
+  BG.solved = true; stat(BG.game.topic || "Boshqotirmalar", true);
   const b = (state.brain = state.brain || {}), g = BG.game, first = BG.lv + 1 > (b[g.id] || 0);
   if (first) { b[g.id] = BG.lv + 1; state.stars++; }
+  if (BGAMES.includes(g)) quest("brain");
   save(); renderTop(); sfx.win(); confetti(); praise();
   const last = BG.lv + 1 >= g.levels;
   bgMsg(`Barakalla! ${BG.lv + 1}-bosqich yechildi!${first ? " ⭐ +1" : ""}${last ? " Hamma bosqichlar yechildi! 🏆" : ""}`, 0);
@@ -3272,7 +3346,7 @@ function bgSolved() {
     const g = BGAMES[+c.dataset.i]; sfx.tap();
     bgOpen(g, Math.min(bgDone(g), g.levels - 1));
   });
-  $("bg-back").onclick = () => { sfx.tap(); openBrain(); };
+  $("bg-back").onclick = () => { sfx.tap(); if (BG.game && BG.game.hub === false) renderMap(); else openBrain(); };
   $("bg-next").onclick = () => { sfx.tap(); const g = BG.game; bgOpen(g, BG.lv + 1 >= g.levels ? rnd(Math.max(0, g.levels - 4), g.levels - 1) : BG.lv + 1); };
   $("bg-speak").onclick = () => { if (!voice) { bgMsg("Bu qurilmada o'zbekcha ovoz yo'q. Kattalardan o'qib berishni so'ra!", 3000); return; } if (!state.sound) { state.sound = true; save(); renderTop(); } speak(BG.say); };
 })();
@@ -3291,7 +3365,7 @@ function bgQuiz(total, gen) {
       b.onclick = () => {
         if (box.dataset.busy) return;
         if (o.ok) {
-          box.dataset.busy = "1"; b.classList.add("right"); sparkle(b); sfx.good(); stat("Boshqotirmalar", true); k++;
+          box.dataset.busy = "1"; b.classList.add("right"); sparkle(b); sfx.good(); stat(BG.game.topic || "Boshqotirmalar", true); k++;
           setTimeout(() => { if (tok !== BG.tok) return; if (k >= total) { $("bg-area").querySelector(".bqprog").innerHTML = Array.from({ length: total }, () => '<i class="on"></i>').join(""); bgSolved(); } else next(); }, 900);
         } else {
           b.classList.add("wrong"); qm++; bgWrong(pick(TRY));
@@ -3593,6 +3667,7 @@ const SCENE_OF = { "s-quran": "garden", "s-sura": "garden", "s-qquiz": "garden",
 function setScene(id) {
   let sc = SCENE_OF[id] || "day";
   if ((id === "s-play" || id === "s-win") && cur && cur.w === BOSS) sc = "dusk";
+  if (id === "s-bgame" && BG.game && BG.game.id === "shop") sc = "day";
   document.documentElement.dataset.scene = sc;
 }
 let shownStars = null;
@@ -3647,6 +3722,7 @@ function renderMap() {
   show("s-map");
   const head = (t) => { const s = document.createElement("h3"); s.className = "sect"; s.textContent = t; box.appendChild(s); };
   const rail = (list) => { const r = document.createElement("div"); r.className = "rail"; list.forEach((w) => r.appendChild(gameCard(w))); box.appendChild(r); };
+  MAP_TOP(box);
   head("🌍 Sarguzasht yo'li");
   renderJourney(box);
   (typeof MAP_EXTRA === "function") && MAP_EXTRA(box, head, rail);
@@ -3657,6 +3733,201 @@ function renderMap() {
 }
 $("b-settings").onclick = () => { sfx.tap(); show("s-settings"); };
 $("set-close").onclick = () => { sfx.tap(); show("s-start"); };
+
+/* ---------- Kunlik vazifalar va stikerlar ---------- */
+const QUESTS = [
+  { id: "win", ico: "⚔️", text: "Dunyolardan birida g'alaba qozon", n: 1 },
+  { id: "star", ico: "⭐", text: "5 ta yulduz yig'", n: 5 },
+  { id: "brain", ico: "🧠", text: "2 ta boshqotirma bosqichini yech", n: 2 },
+  { id: "write", ico: "✏️", text: "3 ta harf yoki raqam yoz", n: 3 },
+  { id: "game", ico: "🎮", text: "Katta o'yinlardan birida yut", n: 1 },
+  { id: "paint", ico: "🖍️", text: "Bitta rasmni bo'yab tugat", n: 1 },
+  { id: "puzzle", ico: "🖼️", text: "Bitta jumboq yig'", n: 1 },
+  { id: "quran", ico: "📖", text: "Suralar sinovidan o't", n: 1 },
+  { id: "shop", ico: "🛒", text: "Bozorda 3 marta to'g'ri to'la", n: 3 },
+  { id: "music", ico: "🎵", text: "Kuyni takrorla: 1 bosqich o't", n: 1 },
+];
+const STICKERS = [["🦄", "Sehrli ot"], ["🐉", "Ajdarcha"], ["🚀", "Raketa"], ["🦖", "Dinozavr"], ["🐙", "Sakkizoyoq"], ["🦁", "Arslon"],
+  ["🐼", "Panda"], ["🦊", "Tulki"], ["🐬", "Delfin"], ["🦋", "Kapalak"], ["🌈", "Kamalak"], ["🏆", "Kubok"], ["👑", "Toj"], ["🎈", "Shar"],
+  ["🍉", "Tarvuz"], ["🍦", "Muzqaymoq"], ["🎸", "Gitara"], ["⚽", "To'p"], ["🚂", "Poyezd"], ["🛸", "Uchar likopcha"], ["🐢", "Toshbaqa"],
+  ["🦜", "To'tiqush"], ["🌻", "Kungaboqar"], ["🐧", "Pingvin"]];
+function daily() {
+  const d = dayKey();
+  if (!state.daily || state.daily.day !== d) {
+    let seed = [...d].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7);
+    const ids = [];
+    while (ids.length < 3) { seed = (seed * 1103 + 12345) % 9973; const id = QUESTS[seed % QUESTS.length].id; if (!ids.includes(id)) ids.push(id); }
+    state.daily = { day: d, ids, prog: {}, claimed: false };
+  }
+  return state.daily;
+}
+const questOf = (id) => QUESTS.find((q) => q.id === id);
+const dailyDone = () => { const D = daily(); return D.ids.every((id) => (D.prog[id] || 0) >= questOf(id).n); };
+function quest(ev, n = 1) {
+  const D = daily();
+  if (!ev || !D.ids.includes(ev)) return;
+  const q = questOf(ev), before = D.prog[ev] || 0;
+  if (before >= q.n) return;
+  D.prog[ev] = Math.min(q.n, before + n); save();
+  if (D.prog[ev] >= q.n) toast(`✅ Vazifa bajarildi: ${q.text}`);
+}
+function toast(t) {
+  document.querySelectorAll(".toast").forEach((e) => e.remove());
+  const el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); el.textContent = t;
+  document.body.appendChild(el); setTimeout(() => el.remove(), 2800);
+  tone(988, 0, 0.1, "triangle", 0.1); tone(1319, 0.1, 0.14, "triangle", 0.1);
+}
+function giveSticker() {
+  const own = (state.stickers = state.stickers || []), left = STICKERS.map((_, i) => i).filter((i) => !own.includes(i));
+  if (!left.length) return null;
+  const i = pick(left); own.push(i); save(); return i;
+}
+function showSticker(i, title) {
+  const [e, n] = STICKERS[i];
+  $("rv-title").textContent = title; $("rv-ico").textContent = e; $("rv-name").textContent = n;
+  $("reveal").hidden = false; sfx.win(); confetti(); speak(`${title} ${n}!`);
+}
+function MAP_TOP(box) {
+  const D = daily(), done = dailyDone(), c = document.createElement("div");
+  c.className = "dailycard";
+  c.innerHTML = `<div class="dhead"><b>📅 Bugungi vazifalar</b><button type="button" class="chest${done && !D.claimed ? " ready" : ""}" aria-label="Sovg'a sandig'i">${D.claimed ? "📭" : "🎁"}</button></div>`
+    + D.ids.map((id) => {
+      const q = questOf(id), v = D.prog[id] || 0;
+      return `<div class="qrow${v >= q.n ? " ok" : ""}"><span class="qi">${q.ico}</span><span class="qt">${q.text}</span><span class="qbar"><i style="width:${(v / q.n) * 100}%"></i></span><span class="qv">${v >= q.n ? "✅" : `${v}/${q.n}`}</span></div>`;
+    }).join("");
+  box.appendChild(c);
+  c.querySelector(".chest").onclick = () => {
+    if (D.claimed) { toast("Ertaga yangi vazifalar bo'ladi!"); return; }
+    if (!done) { toast("Avval 3 ta vazifani bajar, keyin sandiq ochiladi!"); return; }
+    D.claimed = true; state.stars += 3; const i = giveSticker(); save(); renderTop(); renderMap();
+    if (i !== null) showSticker(i, "Sandiqdan yangi stiker:"); else toast("⭐ +3!");
+  };
+}
+const ALBUM = { id: "album", name: "Stikerlar", sub: "Kolleksiya albomi", ico: "🏅", w: "#fff0b8", go: () => openAlbum(),
+  status: () => `${(state.stickers || []).length} / ${STICKERS.length} ta` };
+function openAlbum() {
+  const own = state.stickers || [];
+  $("al-sub").textContent = `${own.length} / ${STICKERS.length} ta stiker yig'ilgan. Har kungi sovg'a sandig'idan va har 10 ta yulduzda yangi stiker chiqadi!`;
+  $("album").innerHTML = STICKERS.map(([e, n], i) => own.includes(i)
+    ? `<div class="stk" style="--r:${((i * 37) % 13) - 6}deg"><span class="se">${e}</span><small>${n}</small></div>`
+    : `<div class="stk lock"><span class="se shadow">${e}</span><small>?</small></div>`).join("");
+  show("s-album");
+  speak("Stikerlar albomi!");
+}
+$("rv-ok").onclick = () => { sfx.tap(); $("reveal").hidden = true; };
+/* ---------- Bozor ---------- */
+const SHOP_ITEMS = [["🍎", "olma"], ["🍌", "banan"], ["🍞", "non"], ["🥛", "sut"], ["🍉", "tarvuz"], ["🧸", "ayiqcha"], ["🎈", "shar"],
+  ["🍭", "konfet"], ["🥕", "sabzi"], ["⚽", "to'p"], ["🍦", "muzqaymoq"], ["✏️", "qalam"]];
+const SHOP_G = { id: "shop", name: "Bozor", ico: "🛒", w: "#ffe0c2", desc: "Pul bilan hisob", levels: 6, hub: false, topic: "Hisob",
+  start: (lv) => (lv >= 4 ? bgQuiz(4, () => shopQ(lv)) : payGame(lv)) };
+const SHOP = { id: "shopcard", name: "Bozor", sub: "Pul bilan hisob", ico: "🛒", w: "#ffe0c2",
+  go: () => bgOpen(SHOP_G, Math.min(bgDone(SHOP_G), SHOP_G.levels - 1)), status: () => `${bgDone(SHOP_G)} / ${SHOP_G.levels} bosqich` };
+const coinH = (c, cls = "") => `<span class="money m${c} ${cls}"><b>${c}</b><small>so'm</small></span>`;
+function shopQ(lv) {
+  if (lv === 4) {
+    const [e, n] = pick(SHOP_ITEMS), price = rnd(1, 8), paid = price < 5 && Math.random() < 0.6 ? 5 : 10, ch = paid - price;
+    return mk(`${cap(n)} ${price} so'm turadi. Sen ${paid} so'm berding. Qancha qaytim olasan?`,
+      `<div class="item"><span class="ie">${e}</span><span class="ptag">${price} so'm</span></div><span class="op">←</span>${coinH(paid >= 10 ? 5 : paid)}${paid >= 10 ? coinH(5) : ""}`, numOpts(ch, 0, 9));
+  }
+  const [a, b] = shuffle(SHOP_ITEMS), pa = rnd(1, 5), pb = rnd(1, 5);
+  return mk(`${cap(a[1])} ${pa} so'm, ${b[1]} ${pb} so'm. Ikkalasi birga necha so'm bo'ladi?`,
+    `<div class="item"><span class="ie">${a[0]}</span><span class="ptag">${pa} so'm</span></div><span class="op">+</span><div class="item"><span class="ie">${b[0]}</span><span class="ptag">${pb} so'm</span></div>`, numOpts(pa + pb, 2, 10));
+}
+function payGame(lv) {
+  const tok = BG.tok, coins = lv === 0 ? [1] : lv === 1 ? [1, 2] : [1, 2, 5], total = 4; let k = 0;
+  const next = () => {
+    if (tok !== BG.tok) return;
+    const [e, n] = pick(SHOP_ITEMS), price = [rnd(1, 4), rnd(2, 6), rnd(3, 9), rnd(5, 10)][lv];
+    let tray = [], busy = false;
+    bgTask(`${cap(n)} ${price} so'm turadi. Tangalarni bosib, rosa ${price} so'm to'la!`);
+    $("bg-area").innerHTML = `<div class="qprog bqprog">${Array.from({ length: total }, (_, i) => `<i class="${i < k ? "on" : ""}"></i>`).join("")}</div>
+      <div class="stall"><div class="awning" aria-hidden="true"></div><div class="item big"><span class="ie">${e}</span><span class="ptag">${price} so'm</span></div></div>
+      <div class="tray" id="sh-tray"><span class="trlab">To'lov:</span><span class="trcoins" id="sh-coins"></span><b id="sh-sum">0 so'm</b></div>
+      <div class="wallet">${coins.map((c) => `<button type="button" class="coinbtn" data-c="${c}" aria-label="${c} so'mlik tanga">${coinH(c)}</button>`).join("")}</div>
+      <div class="btnrow"><button class="btn alt sm" id="sh-clear" type="button">↩️ Qaytarish</button><button class="btn" id="sh-pay" type="button">💳 To'lash</button></div>`;
+    const sum = () => tray.reduce((a, b) => a + b, 0);
+    const draw = () => {
+      $("sh-coins").innerHTML = tray.map((c, i) => `<button type="button" class="coinbtn sm" data-i="${i}" aria-label="${c} so'mni qaytarish">${coinH(c)}</button>`).join("");
+      $("sh-sum").textContent = `${sum()} so'm`;
+    };
+    $("bg-area").querySelector(".wallet").onclick = (ev) => {
+      const b = ev.target.closest("[data-c]"); if (!b || busy || tray.length >= 12) return;
+      tray.push(+b.dataset.c); tone(1100 + tray.length * 60, 0, 0.06, "triangle", 0.08); draw();
+    };
+    $("sh-coins").onclick = (ev) => { const b = ev.target.closest("[data-i]"); if (b && !busy) { tray.splice(+b.dataset.i, 1); tone(500, 0, 0.05, "sine", 0.06); draw(); } };
+    $("sh-clear").onclick = () => { if (!busy) { tray = []; draw(); } };
+    $("sh-pay").onclick = () => {
+      if (busy) return;
+      const s = sum();
+      if (s === price) {
+        busy = true; sfx.good(); sparkle($("sh-tray")); stat("Hisob", true); quest("shop"); praise(); k++;
+        const it = $("bg-area").querySelector(".item"); it.classList.add("sold");
+        setTimeout(() => { if (tok !== BG.tok) return; if (k >= total) bgSolved(); else next(); }, 1000);
+      } else if (!s) bgWrong("Avval tangalarni bos!");
+      else if (s < price) bgWrong(`Yetmaydi! Yana ${price - s} so'm kerak.`);
+      else bgWrong(`Ko'p berding! ${s - price} so'mni qaytarib ol: tangani bos.`);
+    };
+    draw();
+  };
+  next();
+}
+/* ---------- Musiqa ---------- */
+const NOTES = [["do", 261.63, "#ff5c6c"], ["re", 293.66, "#ff9a3d"], ["mi", 329.63, "#ffcf33"], ["fa", 349.23, "#5fd068"],
+  ["sol", 392.0, "#3fc2e8"], ["lya", 440.0, "#4f7dff"], ["si", 493.88, "#9b6bff"], ["do", 523.25, "#ff6fb1"]];
+const NOTE_ANIM = ["🐱", "🐶", "🐤", "🐸", "🐰", "🐻", "🐼", "🦊"];
+function note(i, dur = 0.5) {
+  const c = ac(); if (!c || !state.sound) return;
+  [[1, "triangle", 0.22], [2, "sine", 0.05], [3, "sine", 0.02]].forEach(([m, type, v]) => {
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.value = NOTES[i][1] * m;
+    g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(v, c.currentTime + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + dur);
+    o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + dur + 0.05);
+  });
+}
+const MUSIC_G = { id: "music", name: "Kuyni takrorla", ico: "🎵", w: "#e6dcff", desc: "Eshit va takrorla", levels: 8, hub: false, topic: "Musiqa", start: (lv) => musicStart(lv) };
+const MUSIC = { id: "musiccard", name: "Musiqa", sub: "Pianino va kuy o'yini", ico: "🎹", w: "#e6dcff",
+  go: () => bgOpen(MUSIC_G, Math.min(bgDone(MUSIC_G), MUSIC_G.levels - 1)), status: () => `${bgDone(MUSIC_G)} / ${MUSIC_G.levels} bosqich` };
+const MU = { seq: [], pos: 0, listen: true, free: false, n: 4 };
+function musicStart(lv) {
+  const tok = BG.tok, n = lv < 3 ? 4 : lv < 6 ? 6 : 8;
+  Object.assign(MU, { seq: Array.from({ length: lv + 2 }, () => rnd(0, n - 1)), pos: 0, listen: true, free: false, n });
+  $("bg-area").innerHTML = `<div class="piano" style="--k:${n}">${NOTES.slice(0, n).map(([nm, , col], i) => `<button type="button" class="pkey" data-k="${i}" style="--c:${col}" aria-label="${nm}"><span class="pa">${NOTE_ANIM[i]}</span><span class="pn">${nm}</span></button>`).join("")}</div>
+    <p class="bgcount" id="mu-st"></p>
+    <div class="btnrow"><button class="btn alt sm" id="mu-again" type="button">🔁 Yana eshit</button><button class="btn alt sm" id="mu-free" type="button">🎹 Erkin chalish</button></div>`;
+  const keys = [...$("bg-area").querySelectorAll(".pkey")];
+  const light = (i) => { const k = keys[i]; k.classList.remove("lit"); void k.offsetWidth; k.classList.add("lit"); setTimeout(() => k.classList.remove("lit"), 380); };
+  const play = async () => {
+    MU.listen = true; MU.pos = 0;
+    $("mu-st").textContent = `👂 Tingla! ${MU.seq.length} ta nota`;
+    await sleep(600);
+    for (const i of MU.seq) { if (tok !== BG.tok || MU.free) return; note(i); light(i); await sleep(Math.max(380, 640 - lv * 30)); }
+    if (tok !== BG.tok || MU.free) return;
+    MU.listen = false; $("mu-st").textContent = "🎶 Endi sen chal!";
+  };
+  bgTask(`Kuyni tingla va xuddi shunday takrorla! (${MU.seq.length} ta nota)`);
+  keys.forEach((k) => k.addEventListener("pointerdown", (e) => {
+    e.preventDefault(); ac();
+    const i = +k.dataset.k; note(i); light(i);
+    if (MU.free || MU.listen || BG.solved) return;
+    if (i === MU.seq[MU.pos]) {
+      MU.pos++;
+      if (MU.pos >= MU.seq.length) { MU.listen = true; $("mu-st").textContent = "🎉 Ajoyib!"; quest("music"); setTimeout(() => { if (tok === BG.tok) bgSolved(); }, 500); }
+    } else {
+      MU.listen = true; bgWrong("Adashding! Yana bir bor tingla.");
+      setTimeout(() => { if (tok === BG.tok && !MU.free) play(); }, 1300);
+    }
+  }));
+  $("mu-again").onclick = () => { if (!MU.free) play(); };
+  $("mu-free").onclick = () => {
+    MU.free = !MU.free;
+    $("mu-free").textContent = MU.free ? "🎵 O'yinga qaytish" : "🎹 Erkin chalish";
+    if (MU.free) { $("mu-st").textContent = "🎹 Xohlagan kuyingni chal!"; bgTask("Erkin chalish: xohlagan klavishni bos!"); }
+    else { bgTask(`Kuyni tingla va xuddi shunday takrorla! (${MU.seq.length} ta nota)`); play(); }
+  };
+  setTimeout(() => { if (tok === BG.tok) play(); }, 900);
+}
+function MAP_EXTRA(box, head, rail) { head("🎪 Bozor, musiqa va stikerlar"); rail([SHOP, MUSIC, ALBUM]); }
 
 /* ---------- Ishga tushirish ---------- */
 function start(data) {
