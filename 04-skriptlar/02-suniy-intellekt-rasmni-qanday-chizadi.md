@@ -148,7 +148,7 @@ sun'iy intellekt, sun'iy intellekt rasm chizadi, AI rasm, Stable Diffusion, diff
 - **"Altered or synthetic content" (o'zgartirilgan yoki sun'iy kontent):** **Ha** ni tanlang. Videoda haqiqiyga o'xshash AI rasmlar (fotosurat uslubidagi irbis) bor. Videoning o'zida ham bu ochiq aytiladi.
 
 ## Instagram Reels va Shorts
-- **Fayllar:** `assets/02/reel-02.mp4` (1080×1920) va muqova `assets/02/reel-02-muqova.jpg`
+- **Fayllar:** `assets/02/reel-02.mp4` (1080×1920, 45,7 soniya) va muqova `assets/02/reel-02-muqova.jpg`
 - **Tuzilishi:** kirish: shovqindan irbis paydo bo'ladi (0:00–0:17) + "O'zbekcha yozsak nima bo'ladi?" (3:15–3:45): bir xil shovqin, inglizchada irbis, o'zbekchada esa cho'ldagi odamlar. O'zi tugal hikoya: mo'jiza, kutilmagan natija, sabab.
 - **Muqova:** tepada inglizcha natija (✓ ENGLISH), pastda o'zbekchasi (✗ O'ZBEKCHA), o'rtada "O'ZBEKCHA YOZSAM?". `python3 tools/thumbnail_02.py --faqat --reel-muqova assets/02/reel-02-muqova.jpg`
 
