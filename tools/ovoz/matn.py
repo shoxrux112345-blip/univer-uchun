@@ -59,12 +59,19 @@ OQILISH = [
 ]
 
 
+SON_SOZLARI = ["nol", "bir", "ikki", "uch", "to'rt", "besh", "olti", "yetti", "sakkiz", "to'qqiz", "o'n", "yigirma",
+               "o'ttiz", "qirq", "ellik", "oltmish", "yetmish", "sakson", "to'qson", "yuz", "ming", "million",
+               "milliard", "yarim"]
+
+
 def tts_uchun(matn: str) -> str:
     """TTS uchun: qisqartmalar o'qilishicha, raqamlar so'z bilan, qavslar va belgilar tabiiy pauzaga aylanadi."""
     t = matn
     for naqsh, oqilishi in OQILISH:
         t = re.sub(naqsh, oqilishi, t)
     t = matndagi_raqamlar(t)
+    # "15 dan", "PM2.5 ni": raqamdan keyin ajralib qolgan qo'shimcha so'zga qo'shiladi ("o'n beshdan")
+    t = re.sub(r"\b(" + "|".join(SON_SOZLARI) + r") (ni|ning|ga|da|dan|gacha)\b", r"\1\2", t)
     t = t.replace("…", "...").replace(" — ", ", ").replace(" – ", ", ")
     t = re.sub(r"\s*:\s*", ": ", t)
     t = t.replace('"', "").replace("“", "").replace("”", "").replace("«", "").replace("»", "")

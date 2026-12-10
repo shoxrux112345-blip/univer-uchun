@@ -16,8 +16,15 @@
 | [`tools/ovoz/`](tools/ovoz/) | Skriptdan tabiiy ovoz va subtitr: raqamlarni so'zga aylantirish, pauzalar, mastering (-14 LUFS) |
 | [`tools/video/`](tools/video/) | Ovoz, rasmlar va slaydlardan tayyor MP4: silliq harakat, o'tishlar, yakuniy kadr |
 | [`tools/`](tools/) | Thumbnail, slaydlar, logotip va banner (`brend.py`), Reels (`video/vertikal.py`) yaratadigan skriptlar |
-| [`assets/01/`](assets/01/) | 1-video materiallari: rasmlar, subtitr, vaqtlar (katta media fayllar gitda saqlanmaydi) |
+| [`assets/01/`](assets/01/), [`assets/02/`](assets/02/) | Har bir video materiallari: rasmlar, subtitr, vaqtlar (katta media fayllar gitda saqlanmaydi) |
 | [`arxiv/`](arxiv/) | Rad etilgan grant varianti (ma'lumot uchun saqlangan) |
+
+## Tayyor videolar
+
+| # | Mavzu | Skript, sarlavha, tavsif, teglar |
+|---|---|---|
+| 1 | Sun'iy intellekt qanday o'rganadi va nega o'zbekchada xato qiladi | [`04-skriptlar/01-suniy-intellekt-qanday-organadi.md`](04-skriptlar/01-suniy-intellekt-qanday-organadi.md) |
+| 2 | Nega qishda Toshkent havosi ifloslanadi? (harorat inversiyasi, PM2.5) | [`04-skriptlar/02-toshkent-havosi-qishda.md`](04-skriptlar/02-toshkent-havosi-qishda.md) |
 
 ## Ish taqsimoti
 

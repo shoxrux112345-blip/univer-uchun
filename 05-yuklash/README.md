@@ -1,6 +1,6 @@
 # Videoni yuklash: Instagram va YouTube (qadamma-qadam)
 
-Har bir video uchun matnlar (sarlavha, tavsif, teglar, Instagram izohi) skript faylida turadi, masalan `04-skriptlar/01-suniy-intellekt-qanday-organadi.md`. Bu yerda faqat tugmalar va sozlamalar.
+Har bir video uchun matnlar (sarlavha, tavsif, teglar, Instagram izohi) skript faylida turadi, masalan `04-skriptlar/01-suniy-intellekt-qanday-organadi.md`. Bu yerda faqat tugmalar va sozlamalar. Qadamlar 1-video misolida yozilgan: keyingi videolarda fayl nomidagi raqam o'zgaradi (`reel-02.mp4`, `02-thumbnail.png` va hokazo).
 
 Kanal nomi, foydalanuvchi nomi, bio, kanal tavsifi, logotip va banner: [`profil-malumotlari.md`](profil-malumotlari.md). Profillarni birinchi videodan **oldin** to'ldiring: yangi kelgan tomoshabin profilga kirib, nima haqida ekanini darhol tushunishi kerak.
 
