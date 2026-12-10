@@ -48,9 +48,23 @@ def gaplarga_bolish(matn: str) -> list:
     return [g.strip() for g in GAP_CHEGARASI.split(matn) if g.strip()]
 
 
+# Qisqartmalar va raqamli belgilar: subtitrda asl ko'rinishda qoladi, ovozda shunday o'qiladi
+OQILISH = [
+    (r"\bPM\s?2[.,]5\b", "pe-em ikki yarim"),
+    (r"\bPM\s?10\b", "pe-em o'n"),
+    (r"\bFFP2\b", "ef-ef-pe ikki"),
+    (r"\bN95\b", "en to'qson besh"),
+    (r"\bJSST\b", "Jahon sog'liqni saqlash tashkiloti"),
+    (r"\bIQAir\b", "ay-kyu-eyr"),
+]
+
+
 def tts_uchun(matn: str) -> str:
-    """TTS uchun: raqamlar so'z bilan, qavslar va belgilar tabiiy pauzaga aylanadi."""
-    t = matndagi_raqamlar(matn)
+    """TTS uchun: qisqartmalar o'qilishicha, raqamlar so'z bilan, qavslar va belgilar tabiiy pauzaga aylanadi."""
+    t = matn
+    for naqsh, oqilishi in OQILISH:
+        t = re.sub(naqsh, oqilishi, t)
+    t = matndagi_raqamlar(t)
     t = t.replace("…", "...").replace(" — ", ", ").replace(" – ", ", ")
     t = re.sub(r"\s*:\s*", ": ", t)
     t = t.replace('"', "").replace("“", "").replace("”", "").replace("«", "").replace("»", "")
