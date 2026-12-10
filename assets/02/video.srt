@@ -1,0 +1,442 @@
+1
+00:00:00,335 --> 00:00:02,183
+Bu irbisni hech kim chizmagan.
+
+2
+00:00:02,223 --> 00:00:07,430
+Bir necha daqiqa oldin u mana shunday edi:
+rang-barang, tartibsiz shovqin.
+
+3
+00:00:07,470 --> 00:00:11,901
+Sun'iy intellekt bu shovqinni
+qadamma-qadam tozaladi va rasm paydo
+
+4
+00:00:11,941 --> 00:00:12,376
+bo'ldi.
+
+5
+00:00:12,416 --> 00:00:14,944
+Ha, sun'iy intellekt rasmni chizmaydi.
+
+6
+00:00:14,984 --> 00:00:16,699
+U shovqinni tozalaydi.
+
+7
+00:00:16,739 --> 00:00:20,145
+O'tgan videoda sun'iy intellekt qanday
+o'rganishini ko'rdik.
+
+8
+00:00:20,185 --> 00:00:23,912
+Bugun va'da qilganimdek, u rasmni qanday
+chizishini ko'rsataman.
+
+9
+00:00:23,952 --> 00:00:27,751
+Buning uchun ochiq rasm modelini oddiy
+kompyuterda ishga tushirdim.
+
+10
+00:00:27,790 --> 00:00:30,698
+Videodagi rasmlarning hammasini shu model
+chizgan,
+
+11
+00:00:30,738 --> 00:00:33,645
+har bir qadamini esa o'z ko'zingiz bilan
+ko'rasiz.
+
+12
+00:00:34,685 --> 00:00:36,212
+Avval o'rganish.
+
+13
+00:00:36,252 --> 00:00:42,124
+Rasm chizadigan modelga juda ko'p rasm
+ko'rsatiladi va har birining yonida izoh
+
+14
+00:00:42,164 --> 00:00:42,723
+bo'ladi:
+
+15
+00:00:42,763 --> 00:00:46,540
+"tog'dagi irbis", "stoldagi olma", "kechki
+shahar".
+
+16
+00:00:46,580 --> 00:00:52,135
+Biz ishlatgan model ikki milliarddan ortiq
+shunday juftlikdan iborat to'plamdan
+
+17
+00:00:52,175 --> 00:00:54,331
+tanlangan rasmlarda o'qitilgan.
+
+18
+00:00:54,371 --> 00:00:56,654
+O'qitish usuli g'alati ko'rinadi.
+
+19
+00:00:56,694 --> 00:01:01,182
+Har bir rasmga ozgina shovqin qo'shiladi,
+keyin yana va yana,
+
+20
+00:01:01,222 --> 00:01:04,226
+toki rasm butunlay shovqinga aylanguncha.
+
+21
+00:01:04,266 --> 00:01:07,645
+Modelning vazifasi esa shovqinli rasmga
+qarab,
+
+22
+00:01:07,685 --> 00:01:11,213
+unga qanday shovqin qo'shilganini taxmin
+qilish.
+
+23
+00:01:11,253 --> 00:01:13,843
+Taxmin xato bo'lsa, model tuzatiladi.
+
+24
+00:01:13,883 --> 00:01:19,672
+Xuddi o'tgan videodagidek: taxmin, xato,
+tuzatish, milliardlab marta.
+
+25
+00:01:19,712 --> 00:01:23,277
+Natijada model bitta ishni juda yaxshi
+o'rganadi:
+
+26
+00:01:23,317 --> 00:01:27,030
+shovqinli rasmdan ozgina shovqinni olib
+tashlashni.
+
+27
+00:01:27,070 --> 00:01:29,217
+Bu o'qitish juda qimmat.
+
+28
+00:01:29,257 --> 00:01:34,232
+Biz ishlatgan modelning birinchi versiyasi
+uchun yuzlab kuchli videokartalar
+
+29
+00:01:34,272 --> 00:01:34,825
+ishlagan.
+
+30
+00:01:34,865 --> 00:01:39,458
+Agar hammasini bitta videokartada
+qilganda, taxminan o'n yetti yil ketardi.
+
+31
+00:01:40,598 --> 00:01:42,012
+Endi chizish.
+
+32
+00:01:42,052 --> 00:01:46,743
+Biz modelga inglizcha yozdik: "tog'
+cho'qqisida o'tirgan irbis,
+
+33
+00:01:46,783 --> 00:01:48,695
+oltin rangli quyosh nuri".
+
+34
+00:01:48,735 --> 00:01:49,944
+Nega inglizcha?
+
+35
+00:01:49,984 --> 00:01:51,813
+Buni birozdan keyin ko'rasiz.
+
+36
+00:01:51,853 --> 00:01:56,042
+Model bo'sh varaqdan emas, tasodifiy
+shovqindan boshlaydi.
+
+37
+00:01:56,082 --> 00:02:01,821
+Birinchi qadamda u shovqinga qarab o'zidan
+so'raydi: agar bu tog'dagi irbis bo'lsa,
+
+38
+00:02:01,861 --> 00:02:03,283
+qaysi qismi ortiqcha?
+
+39
+00:02:03,323 --> 00:02:05,937
+Va o'sha qismini ozgina olib tashlaydi.
+
+40
+00:02:05,977 --> 00:02:08,003
+Keyin yana va yana.
+
+41
+00:02:08,043 --> 00:02:10,981
+Bizning misolda yigirma besh qadam kerak
+bo'ldi.
+
+42
+00:02:11,021 --> 00:02:15,531
+Avval faqat ranglar va dog'lar paydo
+bo'ladi, keyin shakllar,
+
+43
+00:02:15,571 --> 00:02:20,604
+eng oxirida mayda tafsilotlar: mo'ynadagi
+dog'lar, ko'zlar, toshlar.
+
+44
+00:02:20,644 --> 00:02:23,876
+Muhimi, model ichida rasmlar to'plami
+yo'q.
+
+45
+00:02:23,916 --> 00:02:28,051
+U yerda faqat sonlar, ya'ni o'tgan
+videodagi "murvatlar" bor,
+
+46
+00:02:28,091 --> 00:02:30,652
+bu modelda ular taxminan bir milliard.
+
+47
+00:02:30,692 --> 00:02:34,733
+Boshlang'ich shovqin har safar boshqacha
+bo'lgani uchun,
+
+48
+00:02:34,773 --> 00:02:38,085
+bitta so'rovdan har safar boshqa rasm
+chiqadi.
+
+49
+00:02:38,125 --> 00:02:41,128
+Mana gap bir xil, faqat shovqin to'rt xil:
+va to'rt xil irbis.
+
+50
+00:02:42,152 --> 00:02:44,335
+Model so'zlarni qanday tushunadi?
+
+51
+00:02:44,375 --> 00:02:47,907
+Matnni avval boshqa bir model sonlarga
+aylantiradi.
+
+52
+00:02:47,947 --> 00:02:53,539
+U to'rt yuz million rasm va izoh ustida
+o'qitilgan va qaysi so'z qaysi rasmga mos
+
+53
+00:02:53,579 --> 00:02:54,721
+kelishini biladi.
+
+54
+00:02:54,761 --> 00:02:58,455
+Bu sonlar har bir qadamda kompas
+vazifasini bajaradi:
+
+55
+00:02:58,495 --> 00:03:02,048
+shovqinni aynan siz yozgan tomonga qarab
+tozalaydi.
+
+56
+00:03:02,088 --> 00:03:03,647
+Buni tekshirish oson.
+
+57
+00:03:03,687 --> 00:03:06,459
+Shovqinni o'zgartirmaymiz, faqat so'rovni.
+
+58
+00:03:06,499 --> 00:03:10,139
+"Fotosurat" desak fotosurat, "akvarel"
+desak akvarel,
+
+59
+00:03:10,179 --> 00:03:12,500
+"multfilm" desak multfilm chiqadi.
+
+60
+00:03:12,540 --> 00:03:14,874
+Shovqin bir xil, kompas boshqa.
+
+61
+00:03:15,991 --> 00:03:19,726
+Endi va'da qilingan savol: nega inglizcha
+yozdik?
+
+62
+00:03:19,766 --> 00:03:24,290
+Mana o'sha so'rovning o'zbekcha tarjimasi,
+shovqin ham aynan o'sha.
+
+63
+00:03:24,330 --> 00:03:26,789
+Natija: na irbis bor, na qor.
+
+64
+00:03:26,829 --> 00:03:31,276
+Model o'rniga cho'lda yurgan bir guruh
+odamlarni chizdi.
+
+65
+00:03:31,316 --> 00:03:32,936
+U so'zlarni tushunmadi.
+
+66
+00:03:32,976 --> 00:03:37,421
+Ehtimol, faqat matn qaysi tomonning tiliga
+o'xshashini sezgan, xolos.
+
+67
+00:03:37,461 --> 00:03:40,345
+Sababi o'tgan videodagi bilan bir xil.
+
+68
+00:03:40,385 --> 00:03:44,688
+Bu model asosan inglizcha izohli rasmlarda
+o'qitilgan.
+
+69
+00:03:44,728 --> 00:03:49,651
+Uni yaratganlarning o'zi ham boshqa
+tillarda natija ancha yomonroq bo'lishini
+
+70
+00:03:49,691 --> 00:03:50,554
+yozib qo'ygan.
+
+71
+00:03:50,594 --> 00:03:55,496
+Yangi modellar o'zbekchani ancha yaxshi
+tushunadi, lekin qoida o'zgarmaydi:
+
+72
+00:03:55,536 --> 00:04:00,372
+model qaysi tilda ko'proq o'qigan bo'lsa,
+o'sha tilni yaxshiroq tushunadi.
+
+73
+00:04:01,455 --> 00:04:03,896
+Bu modelning yana bir zaif joyi bor.
+
+74
+00:04:03,936 --> 00:04:07,153
+Undan "TOSHKENT" degan peshlavha chizishni
+so'radik.
+
+75
+00:04:07,193 --> 00:04:11,559
+Natija: harflarga o'xshaydi, lekin o'qib
+bo'lmaydi.
+
+76
+00:04:11,599 --> 00:04:16,648
+Sababi, model harf yozishni emas, rasmdagi
+naqshlarni o'rgangan.
+
+77
+00:04:16,688 --> 00:04:18,295
+Barmoqlar ham shunday:
+
+78
+00:04:18,335 --> 00:04:23,535
+rasmlarda ular har xil holatda va
+ko'pincha yarim yashiringan bo'ladi.
+
+79
+00:04:23,575 --> 00:04:26,404
+Yangi modellar bu muammoni ancha
+kamaytirdi,
+
+80
+00:04:26,444 --> 00:04:30,252
+lekin mayda tafsilotlar hali ham sun'iy
+rasmni fosh qiladi.
+
+81
+00:04:31,274 --> 00:04:35,271
+Shuning uchun internetdagi har bir rasmga
+darhol ishonmang.
+
+82
+00:04:35,311 --> 00:04:40,096
+Birinchi: yozuvlar, barmoqlar, ko'zlar va
+soyalarga diqqat qiling.
+
+83
+00:04:40,136 --> 00:04:44,590
+Ikkinchi: rasmni Google Lens orqali
+qidiring: uning asl manbasi bormi?
+
+84
+00:04:44,630 --> 00:04:49,671
+Uchinchi: katta kompaniyalar o'z
+rasmlariga ko'rinmas belgi qo'shadi,
+
+85
+00:04:49,711 --> 00:04:54,458
+masalan Google'ning belgisini Gemini
+ilovasida tekshirish mumkin.
+
+86
+00:04:54,498 --> 00:05:00,691
+To'rtinchi: shubhali yangilikni bir nechta
+ishonchli manbadan tekshiring.
+
+87
+00:05:01,802 --> 00:05:07,452
+Qisqacha: model milliardlab rasmni shovqin
+bilan buzib, qayta tiklashni o'rganadi.
+
+88
+00:05:07,492 --> 00:05:12,498
+Rasm chizganda esa tasodifiy shovqindan
+boshlab, uni qadamma-qadam tozalaydi.
+
+89
+00:05:12,538 --> 00:05:16,973
+Siz yozgan gap esa kompas bo'lib, qaysi
+tomonga tozalashni ko'rsatadi.
+
+90
+00:05:17,013 --> 00:05:21,851
+Shuning uchun so'rovni aniq va batafsil
+yozsangiz, natija ham yaxshiroq chiqadi.
+
+91
+00:05:21,891 --> 00:05:25,615
+Siz sun'iy intellektdan qanday rasm
+chizishni so'ragan bo'lardingiz?
+
+92
+00:05:25,655 --> 00:05:29,477
+Izohda yozing, eng qiziqlarini keyingi
+videolarda chizib ko'ramiz.
+
+93
+00:05:29,517 --> 00:05:33,984
+Keyingi videoda esa sun'iy intellekt
+qanday gapirishni o'rganganini ko'rasiz:
+
+94
+00:05:34,024 --> 00:05:36,501
+bu videodagi ovoz ham sun'iy
+intellektniki.
+
+95
+00:05:36,541 --> 00:05:40,910
+Obuna bo'ling, qisqa faktlar esa Telegram
+kanalimizda, havola tavsifda.

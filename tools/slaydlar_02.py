@@ -36,15 +36,15 @@ def qadamlar_soni(nom):
 def v2_tajriba(yol):
     img, d = fon()
     sarlavha(d, "Bugungi tajriba", y=100)
-    joylash(img, rasm(IRBIS), 100, 190, 1000, 563)
+    joylash(img, rasm(IRBIS), 110, 200, 940, 529)   # yaqin planda (≈1,1x) ham chetlar kesilmaydi
     qatorlar = [("Model", "Stable Diffusion 1.5 · ochiq"), ("Kompyuter", "oddiy protsessor, videokartasiz"),
                 ("Qadamlar", "25"), ("Vaqt", "≈ 3 daqiqa bitta rasmga"), ("O‘lcham", "768 × 432 piksel")]
-    x, y = 1170, 200
+    x, y = 1110, 200
     for nom, qiymat in qatorlar:
         d.ellipse([x, y + 14, x + 18, y + 32], fill=HILITE)
         d.text((x + 40, y), nom, font=font("Inter-SemiBold.otf", 32), fill=TEXT2)
-        d.text((x + 40, y + 42), qiymat, font=font("Inter-Bold.otf", 42), fill=TEXT)
-        y += 116
+        d.text((x + 40, y + 42), qiymat, font=font("Inter-Bold.otf", 40), fill=TEXT)
+        y += 112
     img.save(yol)
 
 
@@ -132,7 +132,7 @@ def v6_qadamlar(yol):
     n = qadamlar_soni(IRBIS) - 1
     sarlavha(d, "Shovqindan rasmgacha", f"haqiqiy qadamlar, jami {n} ta", y=100)
     tanlov = [0, 10, 13, 16, n]   # Karras jadvali: rasm 10-17-qadamlarda paydo bo'ladi
-    tw, th, g = 340, 191, 25
+    tw, th, g = 320, 180, 22          # jami 1688 px: yaqin planda ham chetlar ko'rinadi
     x0 = (W - 5 * tw - 4 * g) // 2
     for j, i in enumerate(tanlov):
         x = x0 + j * (tw + g)
@@ -333,7 +333,7 @@ def v14_xulosa(yol, shovqinli):
     plitkalar = [(shovqinli, "O‘rganadi", "rasmni buzib, qayta tiklash"),
                  (qadam(IRBIS, 14), "Chizadi", "shovqinni qadamma-qadam tozalash"),
                  (rasm(IRBIS), "Kompas", "siz yozgan gap yo‘l ko‘rsatadi")]
-    tw, th, g = 540, 304, 60
+    tw, th, g = 520, 293, 56
     x0 = (W - 3 * tw - 2 * g) // 2
     for i, (im, bosh, izoh) in enumerate(plitkalar):
         x = x0 + i * (tw + g)

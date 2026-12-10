@@ -104,7 +104,7 @@ Kalit so'z aytilayotgan paytda ekranning chap yuqorisida yozuv chiqadi (faqat ra
 
 | Gapdagi kalit so'z | Ekranda |
 |---|---|
-| shovqinni tozalaydi | Chizmaydi, shovqinni tozalaydi |
+| rasmni chizmaydi | Chizmaydi, shovqinni tozalaydi |
 | ozgina shovqin qo'shiladi | + shovqin, + shovqin... |
 | qanday shovqin qo'shilganini | Vazifa: shovqinni taxmin qilish |
 | taxmin, xato, tuzatish | Taxmin → xato → tuzatish |
@@ -121,7 +121,14 @@ Sun'iy intellekt rasmni qanday chizadi? U chizmaydi: shovqinni tozalaydi. Bu vid
 📌 Qisqa faktlar va yangiliklar: t.me/negavaqanday
 
 ⏱ Bo'limlar:
-[BOBLAR]
+0:00 Kirish
+0:34 O'rganish: rasmni buzib, qayta tiklash
+1:40 Chizish: shovqindan rasmgacha
+2:42 Matn rasmni qanday boshqaradi?
+3:15 O'zbekcha yozsak nima bo'ladi?
+4:01 Nega yozuv va barmoqlar qiyin?
+4:31 Sun'iy rasmni qanday tanish mumkin?
+5:01 Xulosa
 
 ℹ️ Videodagi rasmlar ochiq Stable Diffusion 1.5 modeli bilan yaratildi, ovoz ham sun'iy intellekt yordamida tayyorlandi. Faktlar manbalar bilan tekshirildi.
 
