@@ -98,10 +98,12 @@ def v1_ikki_kun(yol):
     img.convert("RGB").save(yol, quality=94)
 
 
-def v3_qopqoq(yol):
+def v3_qopqoq(yol, oy=True):
+    """yol=None bo'lsa saqlamaydi, Tuval qaytaradi (thumbnail uchun)."""
     t = Tuval(TUNGI_OSMON)
     yulduzlar(t, 220, 620, urug=21)
-    disk(t, 420, 230, 46, (240, 236, 210), nur=0.6)
+    if oy:
+        disk(t, 420, 230, 46, (240, 236, 210), nur=0.6)
     tog_fon(t, False)
     shahar(t, False, minora_bal=470)
     tuman(t, 760, 1330, (120, 100, 82), alfa=175, urug=31)
@@ -122,7 +124,7 @@ def v3_qopqoq(yol):
     ImageDraw.Draw(q).arc(t.p(x0 + 180, y_tepa + 40, x1 - 900, y_chet + (y_chet - y_tepa) - 60), 200, 255,
                           fill=(255, 255, 255, 170), width=14 * t.k)
     t.ustiga(q, blur=4)
-    t.saqla(yol)
+    return t.saqla(yol) if yol else t
 
 
 def v6_oddiy_kun(yol):
