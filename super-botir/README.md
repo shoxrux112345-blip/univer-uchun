@@ -28,3 +28,10 @@ Qatlamli vektor manzara (tog'lar, shahar, daraxtlar), bo'limga qarab o'zgaradiga
 
 ## Test
 `npx playwright` o'rnatilgan muhitda: `node tests/regression.js` — barcha rejimlarni avtomatik o'ynab chiqadi.
+
+## Android (APK)
+`android/build.sh` — Android SDK'siz APK yig'adi (Java 17+, Python 3, npm, curl kerak; kutubxonalar Maven Central va npm'dan olinadi):
+WebView'li ilova (`uz.superbotir.oyin`, Android 7.0+), shriftlar ichida (internetsiz ishlaydi), savollar telefonning
+TextToSpeech ovozi bilan o'qiladi, rasm qo'yish galereyadan, "Orqaga" tugmasi o'yin ichida qaytaradi.
+Manifest (AXML) va resurs jadvali (ARSC) `mkapk.py` da yoziladi, imzo — APK Signature Scheme v2 (apksig).
+Yangilanishlar uchun bir xil imzo kaliti kerak: `APK_KEYSTORE` va `APK_KEY_PASS` bilan bering (kalitni repoga qo'ymang).
