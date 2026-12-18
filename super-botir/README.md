@@ -35,3 +35,6 @@ WebView'li ilova (`uz.superbotir.oyin`, Android 7.0+), shriftlar ichida (interne
 TextToSpeech ovozi bilan o'qiladi, rasm qo'yish galereyadan, "Orqaga" tugmasi o'yin ichida qaytaradi.
 Manifest (AXML) va resurs jadvali (ARSC) `mkapk.py` da yoziladi, imzo — APK Signature Scheme v2 (apksig).
 Yangilanishlar uchun bir xil imzo kaliti kerak: `APK_KEYSTORE` va `APK_KEY_PASS` bilan bering (kalitni repoga qo'ymang).
+
+**Tayyor APK:** [`android/dist/SuperBotir-1.0.apk`](android/dist/SuperBotir-1.0.apk) — telefonda shu havolani ochib yuklab oling
+(Android 7.0+). SHA-256: `fecb4f33e3e9b53cb98087202f42b44ce95eb36b29da204950abba602010b6c2`
